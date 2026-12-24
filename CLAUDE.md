@@ -237,7 +237,11 @@ suluboya yıkamaları + grain. Dark "gece galerisi": `--bg #04070d`.
 - Form penceresi eylemleri `.modal-actions` (telefonda altta yapışkan, uzun formda Kaydet hep
   görünür); kısa alan çiftleri `min-[360px]:grid-cols-2`; onay kutusu `.check`. `Field` bir
   `<label>`dır: içine DÜĞME koyma, etikete dokunmak ilk düğmeyi basar (gider formunda KDV'yi siliyordu).
-- `.tap`: küçük düğmenin dokunma alanını yalnız dokunmatik ekranda büyütür (görünüm değişmez).
+- `.tap`: küçük düğmenin dokunma alanını yalnız dokunmatik ekranda ≥44px boya büyütür (görünüm
+  değişmez); ikon düğmesine `.tap-icon` da ekle, `truncate` metin bağlantısında `.tap-text` kullan
+  (`overflow-hidden` ::after'ı keser).
+- Genel Bakış `dashboard/(overview)/`da: `loading.tsx`i `dashboard/` köküne koyma, alt sayfalar
+  kendi iskeletinden önce Genel Bakış'ınkini gösteriyordu.
 - `PrintSheet` — üç yazdırma sayfasının ortak kâğıdı; telefonda alt alta, baskıda masaüstü düzeni.
 - `EmptyState icon title description action` — server bileşeni, `icon` lucide bileşeni alır.
 - Grafikler `charts/lazy.tsx` üzerinden (dynamic + iskelet): AreaTrendChart, CategoryDonut,

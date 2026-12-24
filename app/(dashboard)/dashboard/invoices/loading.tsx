@@ -10,7 +10,7 @@ export default function Loading() {
       <div className="mb-4">
         <TileStripSkeleton />
       </div>
-      <ToolbarSkeleton />
+      <ToolbarSkeleton filters={false} />
       <ListSkeleton rows={6} />
     </>
   )

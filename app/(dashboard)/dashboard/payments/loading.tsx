@@ -7,7 +7,7 @@ export default function Loading() {
       <div className="mb-6">
         <PanelSkeleton height={260} />
       </div>
-      <ToolbarSkeleton />
+      <ToolbarSkeleton filters={false} />
       <ListSkeleton rows={6} />
     </>
   )

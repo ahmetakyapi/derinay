@@ -100,7 +100,7 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6 sm:px-10">
-          <Link href="/" className="group relative z-70 flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
+          <Link href="/" className="tap group relative z-70 flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
             {/* Mürekkep damgası — orkide işareti + altın nokta */}
             <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 shadow-lg shadow-slate-900/20 transition-transform duration-500 group-hover:rotate-[8deg] dark:bg-slate-50">
               <BloomMark className="h-5 w-5 text-amber-50 transition-transform duration-700 group-hover:rotate-144 dark:text-slate-900" />

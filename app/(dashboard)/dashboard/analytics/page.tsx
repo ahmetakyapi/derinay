@@ -266,7 +266,7 @@ export default async function AnalyticsPage({
             <ul className="space-y-3.5">
               {a.topClients.map((c) => (
                 <li key={c.id}>
-                  <Link href={`/dashboard/clients/${c.id}`} className="group flex items-center gap-3">
+                  <Link href={`/dashboard/clients/${c.id}`} className="tap group flex items-center gap-3">
                     <Avatar name={c.name} color={c.color} src={c.avatar} size="sm" />
                     <div className="min-w-0 flex-1">
                       <div className="mb-1 flex items-center justify-between gap-2">

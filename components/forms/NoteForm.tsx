@@ -137,7 +137,7 @@ export function NoteForm({
               aria-pressed={kind === k}
               onClick={() => setKind(k)}
               className={cn(
-                'rounded-full border px-3.5 py-2 text-sm font-semibold transition-all',
+                'tap rounded-full border px-3.5 py-2 text-sm font-semibold transition-all',
                 kind === k
                   ? 'border-indigo-500/50 bg-indigo-500/10 text-indigo-700 shadow-xs dark:text-indigo-300'
                   : 'border-slate-500/20 bg-white/40 text-slate-500 dark:text-slate-400 hover:border-slate-500/40 hover:text-slate-700 dark:bg-white/2 dark:hover:text-slate-300',

@@ -304,10 +304,22 @@ h1.font-display {
 .dark .field::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.4; }
 
 /* Dokunma alanı: görünen boyu küçük düğmeler parmakla rahat tutulsun. Yalnız
-   dokunmatik ekranda, görünümü değiştirmeden dışa taşan görünmez alan. */
+   dokunmatik ekranda, görünümü değiştirmeden dışa taşan görünmez alan (≥44px boy).
+   `.tap-text`: taşması kesilen (truncate) metin bağlantıları — ::after kesileceği
+   için alan iç boşlukla büyür, eksi dış boşluk yerleşimi yerinde tutar. */
 @media (pointer: coarse) {
   :where(.tap) { position: relative; }
-  .tap::after { content: ''; position: absolute; inset: -8px -4px; }
+  .tap::after {
+    content: '';
+    position: absolute;
+    inset-inline: -4px;
+    top: 50%;
+    height: max(100%, 44px);
+    transform: translateY(-50%);
+  }
+  .tap-icon::after { inset-inline: -8px; }
+  .tap-text { position: relative; padding-block: 12px; margin-block: -12px; }
+  select.tap-select { min-height: 2.5rem; }
 }
 
 /* Onay kutusu — yerli kutunun yerine kâğıt + çam (iki tema) */

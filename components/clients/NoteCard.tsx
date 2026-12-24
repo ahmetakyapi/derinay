@@ -182,7 +182,7 @@ export function NoteCard({ note }: { note: NoteCardData }) {
             onClick={() => setEditing(true)}
             disabled={pending}
             aria-label="Düzenle"
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300 tap"
+            className="flex h-7 w-7 pointer-coarse:w-9 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300 tap"
           >
             <Pencil className="h-3.5 w-3.5" />
           </button>
@@ -191,7 +191,7 @@ export function NoteCard({ note }: { note: NoteCardData }) {
             disabled={pending}
             aria-label={note.pinned ? 'Sabitlemeyi Kaldır' : 'Notu Sabitle'}
             className={cn(
-              'flex h-7 w-7 items-center justify-center rounded-lg transition-colors tap',
+              'flex h-7 w-7 pointer-coarse:w-9 items-center justify-center rounded-lg transition-colors tap',
               note.pinned
                 ? 'text-amber-600 hover:bg-amber-500/10 dark:text-amber-400'
                 : 'text-slate-500 dark:text-slate-400 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400',
@@ -202,7 +202,7 @@ export function NoteCard({ note }: { note: NoteCardData }) {
           <button
             onClick={() => setConfirmOpen(true)}
             aria-label="Sil"
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 tap"
+            className="flex h-7 w-7 pointer-coarse:w-9 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 tap"
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>

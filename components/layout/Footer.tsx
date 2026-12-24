@@ -28,25 +28,25 @@ export default function Footer() {
               Psikologlar İçin Danışan, Seans ve Finans Takibi.
             </p>
           </div>
-          <nav className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm sm:col-span-6 sm:justify-self-end">
+          <nav className="grid grid-cols-2 gap-x-8 gap-y-6 text-sm sm:col-span-6 sm:gap-y-3 sm:justify-self-end">
             {[
               ['Neler Var', '#panel'],
               ['Seans Defteri', '#defter'],
               ['Finans', '#finans'],
               ['Güvenlik', '#guven'],
             ].map(([label, href]) => (
-              <a key={href} href={href} className="group font-semibold text-slate-300 transition-colors hover:text-white">
+              <a key={href} href={href} className="tap group font-semibold text-slate-300 transition-colors hover:text-white">
                 <span className="roll">
                   <span data-t={label}>{label}</span>
                 </span>
               </a>
             ))}
-            <Link href="/login" className="group font-semibold text-amber-300 transition-colors hover:text-amber-200">
+            <Link href="/login" className="tap group font-semibold text-amber-300 transition-colors hover:text-amber-200">
               <span className="roll">
                 <span data-t="Giriş Yap">Giriş Yap</span>
               </span>
             </Link>
-            <a href="#lp-main" className="group inline-flex items-center gap-1.5 font-semibold text-slate-300 hover:text-white">
+            <a href="#lp-main" className="tap group inline-flex items-center gap-1.5 font-semibold text-slate-300 hover:text-white">
               <span className="roll">
                 <span data-t="Başa Dön">Başa Dön</span>
               </span>

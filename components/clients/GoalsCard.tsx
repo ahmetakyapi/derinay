@@ -93,7 +93,7 @@ export function GoalsCard({ clientId, goals }: { clientId: string; goals: Goal[]
                 disabled={pending}
                 aria-label={g.status === 'achieved' ? 'Aktife Çevir' : 'Tamamlandı İşaretle'}
                 className={cn(
-                  'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all tap',
+                  'tap tap-icon flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all tap',
                   g.status === 'achieved'
                     ? 'border-emerald-500 bg-emerald-500 text-white'
                     : 'border-slate-400/40 text-transparent hover:border-emerald-500/60 hover:text-emerald-500/50',

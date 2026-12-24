@@ -9,13 +9,13 @@
 
 export function HeaderSkeleton({ action = true }: { action?: boolean }) {
   return (
-    <div className="mb-8 flex items-start justify-between gap-4">
+    <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div className="flex gap-3.5 sm:gap-4">
         {/* PageHeader'daki ölçü çizgisi */}
         <div className="skeleton mt-1 w-[2px] rounded-full" />
         <div className="space-y-2.5">
           <div className="skeleton h-8 w-56" />
-          <div className="skeleton h-3.5 w-72" />
+          <div className="skeleton h-3.5 w-64 sm:w-72" />
         </div>
       </div>
       {action && <div className="skeleton h-10 w-28 rounded-xl" />}
@@ -25,9 +25,9 @@ export function HeaderSkeleton({ action = true }: { action?: boolean }) {
 
 export function TileStripSkeleton({ count = 4 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <div className={`grid grid-cols-2 gap-3 sm:gap-4 ${count === 3 ? 'sm:grid-cols-3' : 'lg:grid-cols-4'}`}>
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="glass rounded-2xl p-4 sm:p-5">
+        <div key={i} className={`glass rounded-2xl p-4 sm:p-5 ${count === 3 && i === 2 ? 'col-span-2 sm:col-span-1' : ''}`}>
           <div className="skeleton mb-3 h-9 w-9 rounded-xl" />
           <div className="skeleton mb-2 h-3 w-20" />
           <div className="skeleton h-6 w-24" />
@@ -37,10 +37,10 @@ export function TileStripSkeleton({ count = 4 }: { count?: number }) {
   )
 }
 
-export function ToolbarSkeleton() {
+export function ToolbarSkeleton({ filters = true }: { filters?: boolean }) {
   return (
     <div className="mb-5 flex flex-wrap items-center gap-3">
-      <div className="skeleton h-9 w-56 rounded-xl" />
+      {filters && <div className="skeleton h-9 w-56 rounded-xl" />}
       <div className="skeleton ml-auto h-9 w-full rounded-xl sm:w-56" />
     </div>
   )

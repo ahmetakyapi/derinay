@@ -18,10 +18,13 @@ export function ThemeToggleButton({ className, iconClassName = 'h-4 w-4' }: { cl
       aria-label="Tema değiştir"
       title={isDark ? 'Açık Tema' : 'Koyu Tema'}
       className={cn(
-        'relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-slate-500/20 text-slate-500 transition-colors hover:border-amber-500/50 hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-400 tap',
+        'tap',
+        'relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 transition-colors hover:border-amber-500/50 hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-400 tap',
         className,
       )}
     >
+      {/* Kesme iç kapta: düğmede olsa dokunma alanını (.tap) da keserdi */}
+      <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-[inherit]">
       <AnimatePresence mode="wait" initial={false}>
         {mounted && (
           <m.span
@@ -36,6 +39,7 @@ export function ThemeToggleButton({ className, iconClassName = 'h-4 w-4' }: { cl
           </m.span>
         )}
       </AnimatePresence>
+      </span>
     </button>
   )
 }

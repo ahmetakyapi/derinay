@@ -163,7 +163,7 @@ export default async function DashboardPage({
                   {/* Kalan süre adın ALTINDA: yanında dururken telefonda adı tamamen ekrandan siliyordu */}
                   <span className="min-w-0 flex-1 text-sm font-medium leading-tight text-slate-800 dark:text-slate-100">
                     {s.clientId ? (
-                      <Link href={`/dashboard/clients/${s.clientId}`} className="sensitive block truncate transition-colors hover:text-indigo-600 dark:hover:text-indigo-300">
+                      <Link href={`/dashboard/clients/${s.clientId}`} className="tap-text sensitive block truncate transition-colors hover:text-indigo-600 dark:hover:text-indigo-300">
                         {s.clientName}
                       </Link>
                     ) : (
@@ -483,7 +483,7 @@ export default async function DashboardPage({
                   key={b.id}
                   className="group flex items-center gap-3 rounded-xl border border-slate-500/10 p-3 transition-all hover:-translate-y-0.5 hover:border-amber-500/40"
                 >
-                  <Link href={`/dashboard/clients/${b.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+                  <Link href={`/dashboard/clients/${b.id}`} className="tap flex min-w-0 flex-1 items-center gap-3">
                     <Avatar name={b.name} color={b.colorTag} src={b.avatarUrl} size="sm" />
                     <span className="min-w-0 flex-1">
                       <span className="sensitive block truncate text-sm font-medium text-slate-700 transition-colors group-hover:text-amber-700 dark:text-slate-200 dark:group-hover:text-amber-300">

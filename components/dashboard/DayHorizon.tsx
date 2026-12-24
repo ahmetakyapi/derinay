@@ -223,7 +223,7 @@ export function DayHorizon({
               return (
                 <li key={s.id} className="absolute top-0 -mt-1.5 -translate-x-1/2" style={{ left: `${x(hourOf(new Date(s.dateIso)))}%` }}>
                   {s.clientId ? (
-                    <Link href={`/dashboard/clients/${s.clientId}`} className="flex flex-col items-center rounded-lg">{body}</Link>
+                    <Link href={`/dashboard/clients/${s.clientId}`} className="tap tap-icon flex flex-col items-center rounded-lg">{body}</Link>
                   ) : (
                     <span className="flex flex-col items-center">{body}</span>
                   )}

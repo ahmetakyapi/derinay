@@ -88,7 +88,7 @@ export default async function LoginPage({
         </div>
 
         <div className="relative flex items-center justify-between text-[13px] font-medium text-slate-600 dark:text-slate-400">
-          <Link href="/" className="group inline-flex items-center gap-2 hover:text-slate-900 dark:hover:text-white">
+          <Link href="/" className="tap group inline-flex items-center gap-2 hover:text-slate-900 dark:hover:text-white">
             <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-500 group-hover:-translate-x-1" />
             Ana Sayfa
           </Link>

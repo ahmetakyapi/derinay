@@ -89,7 +89,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
     <>
       <Link
         href="/dashboard/clients"
-        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 transition-colors hover:text-slate-900 dark:hover:text-white"
+        className="tap mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 transition-colors hover:text-slate-900 dark:hover:text-white"
       >
         <ArrowLeft className="h-4 w-4" /> Danışanlar
       </Link>
@@ -321,7 +321,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
                     <ScoreTrend data={scoreSeries} max={scoreMax} />
                   </>
                 )}
-                <ul className="mt-3 space-y-1.5 border-t border-slate-500/10 pt-3">
+                <ul className="mt-3 space-y-1.5 pointer-coarse:space-y-4 border-t border-slate-500/10 pt-3">
                   {recentScores.map((s) => (
                     <li key={s.id} className="flex items-center gap-3 text-sm">
                       <span className="font-mono text-[13px] font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
@@ -329,7 +329,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
                       </span>
                       <span className="min-w-0 flex-1 truncate text-slate-600 dark:text-slate-300">{s.label}</span>
                       <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{formatDate(s.date)}</span>
-                      <DeleteButton action={deleteScore.bind(null, s.id, client.id)} className="h-7 w-7" />
+                      <DeleteButton action={deleteScore.bind(null, s.id, client.id)} className="h-7 w-7 tap-icon" />
                     </li>
                   ))}
                 </ul>
@@ -414,7 +414,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
               <Receipt className="h-4 w-4 text-amber-500 dark:text-amber-400" /> Makbuzlar
             </h2>
             {invoices.length ? (
-              <ul className="space-y-2.5">
+              <ul className="space-y-2.5 pointer-coarse:space-y-5">
                 {invoices.slice(0, LEDGER_PREVIEW).map((i) => (
                   <li key={i.id} className="flex items-center justify-between text-sm">
                     <span className="font-mono text-xs text-slate-500 dark:text-slate-400">{i.number}</span>
@@ -425,7 +425,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
                         href={`/invoices/${i.id}/print`}
                         target="_blank"
                         aria-label="PDF / Yazdır"
-                        className="text-slate-500 dark:text-slate-400 transition-colors hover:text-indigo-600 dark:hover:text-indigo-300"
+                        className="tap tap-icon text-slate-500 dark:text-slate-400 transition-colors hover:text-indigo-600 dark:hover:text-indigo-300"
                       >
                         <Printer className="h-4 w-4" />
                       </Link>
@@ -465,7 +465,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
                       href={doc.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group min-w-0 flex-1"
+                      className="tap group min-w-0 flex-1"
                     >
                       <p className="flex items-center gap-1 truncate text-sm font-semibold text-slate-800 transition-colors group-hover:text-indigo-600 dark:text-slate-100 dark:group-hover:text-indigo-300">
                         <span className="truncate">{doc.name}</span>
@@ -475,7 +475,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
                         {doc.type ? doc.type : 'Belge'}{doc.note ? ` · ${doc.note}` : ''}
                       </p>
                     </a>
-                    <DeleteButton action={deleteDocument.bind(null, doc.id, client.id)} className="h-7 w-7" />
+                    <DeleteButton action={deleteDocument.bind(null, doc.id, client.id)} className="h-7 w-7 tap-icon" />
                   </li>
                 ))}
               </ul>

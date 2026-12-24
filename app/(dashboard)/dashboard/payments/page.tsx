@@ -191,7 +191,7 @@ export default async function PaymentsPage({
                       {p.clientId ? (
                         <Link
                           href={`/dashboard/clients/${p.clientId}`}
-                          className="block truncate text-sm font-semibold text-slate-800 transition-colors hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-300"
+                          className="tap-text block truncate text-sm font-semibold text-slate-800 transition-colors hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-300"
                         >
                           <span className="sensitive">{p.clientName}</span>
                         </Link>
