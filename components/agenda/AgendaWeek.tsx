@@ -377,13 +377,13 @@ export function AgendaWeek({
             key={d.key}
             className={cn('glass rounded-2xl p-4', d.key === todayKey && 'ring-1 ring-indigo-500/40')}
           >
-            <h3 className="mb-2.5 flex items-baseline gap-2">
+            <h2 className="mb-2.5 flex items-baseline gap-2">
               <span className={cn('text-sm font-semibold', d.key === todayKey ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400')}>
                 {d.label}
               </span>
               <span className="text-sm font-bold text-slate-800 dark:text-slate-100">{d.dayNum}</span>
               {d.key === todayKey && <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400">Bugün</span>}
-            </h3>
+            </h2>
             {d.items.length ? (
               <ul className="space-y-1.5">
                 {d.items.map((it) => {
@@ -483,7 +483,7 @@ export function AgendaWeek({
               <button
                 onClick={() => setConfirmDelete(true)}
                 disabled={pending}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-400"
+                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-400 tap"
               >
                 <Trash2 className="h-3.5 w-3.5" /> Seansı Sil
               </button>

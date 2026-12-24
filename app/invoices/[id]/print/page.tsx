@@ -1,8 +1,5 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft } from 'lucide-react'
-import { PrintButton } from '@/components/invoice/PrintButton'
-import { BloomMark } from '@/components/brand/BloomMark'
+import { PrintSheet } from '@/components/invoice/PrintSheet'
 import { getInvoiceDetail, getBusinessInfo } from '@/lib/queries'
 import { INVOICE_STATUS_LABEL, OWNER_PLACEHOLDER } from '@/lib/constants'
 import { formatTRY, formatDate } from '@/lib/format'
@@ -22,59 +19,36 @@ export default async function InvoicePrintPage({
   if (!inv) notFound()
 
   return (
-    <div className="min-h-screen bg-slate-100 px-4 py-8 print:bg-white print:p-0">
-      {/* Araç çubuğu — yazdırmada gizli */}
-      <div className="mx-auto mb-6 flex max-w-[820px] items-center justify-between print:hidden">
-        <Link
-          href="/dashboard/invoices"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
-        >
-          <ArrowLeft className="h-4 w-4" /> Makbuzlar
-        </Link>
-        <PrintButton auto={searchParams.auto === '1'} />
-      </div>
-
-      {/* Fatura kağıdı (A4 oranı, her zaman açık tema) */}
-      <div className="mx-auto max-w-[820px] rounded-2xl bg-white p-10 text-slate-900 shadow-xl print:max-w-none print:rounded-none print:p-0 print:shadow-none sm:p-14">
-        {/* Üst başlık */}
-        <div className="flex items-start justify-between border-b border-slate-200 pb-8">
-          <div>
-            <div className="flex items-center gap-2.5">
-              {/* Mürekkep damgası — uygulama markasıyla aynı kimlik */}
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900">
-                <BloomMark className="h-[22px] w-[22px] text-amber-50" />
-              </div>
-              <span className="font-display text-2xl font-semibold tracking-tight">{BUSINESS.name}</span>
-            </div>
-            <div className="mt-3 text-xs leading-relaxed text-slate-500">
-              <p className="font-semibold text-slate-700">{BUSINESS.owner || OWNER_PLACEHOLDER}</p>
-              <p>{BUSINESS.title}</p>
-              <p>{BUSINESS.address}</p>
-              <p>{BUSINESS.phone} · {BUSINESS.email}</p>
-            </div>
-          </div>
-
-          <div className="text-right">
-            <h1 className="text-base font-extrabold uppercase leading-tight tracking-wide text-slate-400">
-              Serbest Meslek<br />Makbuzu
-            </h1>
-            <p className="mt-1 font-mono text-sm font-semibold">{inv.number}</p>
-            <span className="mt-3 inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-              {INVOICE_STATUS_LABEL[inv.status]}
-            </span>
-          </div>
-        </div>
-
+    <PrintSheet
+      back={{ href: '/dashboard/invoices', label: 'Makbuzlar' }}
+      auto={searchParams.auto === '1'}
+      brand={BUSINESS.name}
+      identity={
+        <>
+          <p className="font-semibold text-slate-700">{BUSINESS.owner || OWNER_PLACEHOLDER}</p>
+          <p>{BUSINESS.title}</p>
+          <p>{BUSINESS.address}</p>
+          <p>{[BUSINESS.phone, BUSINESS.email].filter(Boolean).join(' · ')}</p>
+        </>
+      }
+      title="Serbest Meslek Makbuzu"
+      meta={
+        <p className="flex items-center gap-3 print:justify-end sm:justify-end">
+          <span className="font-mono text-sm font-semibold">{inv.number}</span>
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{INVOICE_STATUS_LABEL[inv.status]}</span>
+        </p>
+      }
+    >
         {/* Taraflar + tarihler */}
-        <div className="mt-8 grid grid-cols-2 gap-8 text-sm">
+        <div className="mt-8 grid gap-6 text-sm print:grid-cols-2 sm:grid-cols-2 sm:gap-8">
           <div>
             <p className="mb-1 text-[13px] font-semibold text-slate-600">Makbuz Edilen</p>
-            <p className="font-bold">{inv.clientName ?? 'Genel müşteri'}</p>
+            <p className="font-bold">{inv.clientName ?? 'Genel Müşteri'}</p>
             {inv.clientEmail && <p className="text-slate-500">{inv.clientEmail}</p>}
             {inv.clientPhone && <p className="text-slate-500">{inv.clientPhone}</p>}
           </div>
-          <div className="text-right">
-            <div className="mb-2">
+          <div className="flex gap-8 print:justify-end sm:justify-end sm:text-right">
+            <div>
               <p className="text-[13px] font-semibold text-slate-600">Düzenleme Tarihi</p>
               <p className="font-semibold">{formatDate(inv.issueDate)}</p>
             </div>
@@ -111,25 +85,25 @@ export default async function InvoicePrintPage({
           <div className="w-full max-w-xs space-y-2 text-sm">
             <div className="flex justify-between text-slate-500">
               <span>Brüt ücret</span>
-              <span>{formatTRY(inv.subtotal)}</span>
+              <span className="font-mono tabular-nums">{formatTRY(inv.subtotal)}</span>
             </div>
             {inv.stopajAmount > 0 && (
               <div className="flex justify-between text-slate-500">
                 <span>Gelir vergisi stopajı (%{inv.stopajRate})</span>
-                <span>−{formatTRY(inv.stopajAmount)}</span>
+                <span className="font-mono tabular-nums">−{formatTRY(inv.stopajAmount)}</span>
               </div>
             )}
             <div className="flex justify-between text-slate-500">
               <span>Net ücret</span>
-              <span>{formatTRY(inv.subtotal - inv.stopajAmount)}</span>
+              <span className="font-mono tabular-nums">{formatTRY(inv.subtotal - inv.stopajAmount)}</span>
             </div>
             <div className="flex justify-between text-slate-500">
               <span>Hesaplanan KDV (%{inv.kdvRate})</span>
-              <span>+{formatTRY(inv.kdvAmount)}</span>
+              <span className="font-mono tabular-nums">+{formatTRY(inv.kdvAmount)}</span>
             </div>
             <div className="flex justify-between border-t-2 border-slate-200 pt-3 text-base font-extrabold">
-              <span>Tahsil edilen</span>
-              <span>{formatTRY(inv.total)}</span>
+              <span>{inv.status === 'paid' ? 'Tahsil Edilen' : 'Tahsil Edilecek'}</span>
+              <span className="font-mono tabular-nums">{formatTRY(inv.total)}</span>
             </div>
           </div>
         </div>
@@ -142,11 +116,10 @@ export default async function InvoicePrintPage({
         )}
 
         {/* Alt bilgi */}
-        <div className="mt-14 border-t border-slate-200 pt-6 text-center text-xs text-slate-500 dark:text-slate-400">
-          <p>{BUSINESS.taxOffice} V.D. · VKN/TCKN: {BUSINESS.taxId}</p>
+        <div className="mt-14 border-t border-slate-200 pt-6 text-center text-xs text-slate-500">
+          <p>{[BUSINESS.taxOffice && `${BUSINESS.taxOffice} V.D.`, BUSINESS.taxId && `VKN/TCKN: ${BUSINESS.taxId}`].filter(Boolean).join(' · ')}</p>
           <p className="mt-1">Bu belge {BUSINESS.name} üzerinden oluşturulmuştur. Bizi tercih ettiğiniz için teşekkürler.</p>
         </div>
-      </div>
-    </div>
+    </PrintSheet>
   )
 }

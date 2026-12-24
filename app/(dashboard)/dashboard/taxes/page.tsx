@@ -189,7 +189,7 @@ export default async function TaxesPage() {
         <h2 className="border-b border-slate-500/10 px-5 py-4 text-[15px] font-semibold text-slate-700 dark:text-slate-200">
           Aylık Döküm
         </h2>
-        <div className="overflow-x-auto">
+        <div tabIndex={0} role="region" aria-label="Aylık vergi dökümü" className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr className="text-left text-[13px] text-slate-600 dark:text-slate-400">

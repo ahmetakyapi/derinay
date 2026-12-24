@@ -62,9 +62,12 @@ export function CategoryDonut({ data }: { data: Slice[] }) {
         {!mounted ? (
           <div className="skeleton h-full w-full rounded-full" aria-hidden />
         ) : (
+        /* Aynı bilgi yandaki listede yazılı; ekran okuyucu dilimleri tek tek okumaz */
+        <div aria-hidden className="h-full w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
+          <PieChart accessibilityLayer={false}>
             <Pie
+              rootTabIndex={-1}
               data={data}
               dataKey="amount"
               nameKey="category"
@@ -85,6 +88,7 @@ export function CategoryDonut({ data }: { data: Slice[] }) {
             />
           </PieChart>
         </ResponsiveContainer>
+        </div>
         )}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-xs text-slate-500 dark:text-slate-400">Toplam</span>

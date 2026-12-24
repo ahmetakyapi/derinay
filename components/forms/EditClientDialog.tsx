@@ -96,8 +96,8 @@ export function EditClientDialog({
             </Field>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Field label="Statü">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
+            <Field label="Durum">
               <Select name="status" defaultValue={client.status}>
                 {CLIENT_STATUSES.map((s) => (
                   <option key={s} value={s}>{CLIENT_STATUS_LABEL[s]}</option>
@@ -109,7 +109,7 @@ export function EditClientDialog({
             </Field>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <Field label="Başlangıç Tarihi">
               <Input name="startDate" type="date" defaultValue={client.startDate.slice(0, 10)} />
             </Field>
@@ -121,7 +121,7 @@ export function EditClientDialog({
           <TagInput value={tags} onChange={setTags} />
 
           <div>
-            <span className="field-label">Etiket rengi</span>
+            <span className="field-label">Etiket Rengi</span>
             <div className="flex flex-wrap gap-2">
               {CLIENT_COLORS.map((c) => (
                 <button
@@ -131,7 +131,7 @@ export function EditClientDialog({
                   aria-label={CLIENT_COLOR_LABEL[c]}
                   aria-pressed={color === c}
                   className={cn(
-                    'h-8 w-8 rounded-lg bg-linear-to-br transition-all',
+                    'h-8 w-8 rounded-lg bg-linear-to-br transition-all tap',
                     CLIENT_COLOR_BG[c],
                     color === c
                       ? 'scale-110 ring-2 ring-slate-900/60 ring-offset-2 ring-offset-(--bg) dark:ring-white/70'
@@ -143,7 +143,7 @@ export function EditClientDialog({
           </div>
 
           <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-500/15 px-3 py-2.5 text-sm text-slate-600 transition-colors hover:border-indigo-500/30 dark:text-slate-300">
-            <input type="checkbox" name="consentGiven" defaultChecked={client.consentGiven} className="h-4 w-4 rounded-sm accent-indigo-600" />
+            <input type="checkbox" name="consentGiven" defaultChecked={client.consentGiven} className="check" />
             <span>
               <span className="font-semibold">KVKK aydınlatma / onam alındı</span>
               <span className="block text-xs text-slate-500 dark:text-slate-400">danışan onayını kayda geç</span>
@@ -152,7 +152,7 @@ export function EditClientDialog({
 
           {error && <p role="alert" className="text-sm text-rose-500">{error}</p>}
 
-          <div className="flex justify-end gap-2 pt-1">
+          <div className="modal-actions">
             <button type="button" onClick={() => setOpen(false)} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">
               İptal
             </button>

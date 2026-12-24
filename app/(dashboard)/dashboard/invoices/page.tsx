@@ -155,7 +155,7 @@ export default async function InvoicesPage({
         {filtered && (
           <Link
             href="/dashboard/invoices"
-            className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/[0.07] px-3 py-1.5 text-xs font-semibold text-indigo-700 transition-colors hover:border-indigo-500/60 dark:text-indigo-300"
+            className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/[0.07] px-3 py-1.5 text-xs font-semibold text-indigo-700 transition-colors hover:border-indigo-500/60 dark:text-indigo-300 tap"
           >
             <X className="h-3.5 w-3.5" />
             {status ? STATUS_META[status].label : 'Arama'} filtresini kaldır
@@ -247,7 +247,7 @@ export default async function InvoicesPage({
                           href={`/invoices/${i.id}/print`}
                           target="_blank"
                           aria-label="PDF / Yazdır"
-                          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors dark:text-slate-400 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors dark:text-slate-400 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300 tap"
                         >
                           <Printer className="h-4 w-4" />
                         </Link>

@@ -98,7 +98,7 @@ export function ReminderButton({
         aria-label={kind === 'debt' ? 'Tahsilat hatırlatması gönder' : 'Seans hatırlatması gönder'}
         title={kind === 'debt' ? 'Tahsilat Hatırlatması Gönder' : 'Seans Hatırlatması Gönder'}
         className={cn(
-          'flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400',
+          'flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 tap',
           className,
         )}
       >
@@ -130,7 +130,7 @@ export function ReminderButton({
                 type="button"
                 onClick={saveTemplate}
                 disabled={pending}
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-slate-500/25 px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-indigo-500/50 hover:text-indigo-600 disabled:opacity-60 dark:text-slate-300 dark:hover:text-indigo-300"
+                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-slate-500/25 px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-indigo-500/50 hover:text-indigo-600 disabled:opacity-60 dark:text-slate-300 dark:hover:text-indigo-300 tap"
               >
                 {saved ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Save className="h-3.5 w-3.5" />}
                 {saved ? 'Şablon Kaydedildi' : pending ? 'Kaydediliyor…' : 'Şablon Olarak Kaydet'}

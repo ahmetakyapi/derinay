@@ -25,8 +25,10 @@ export function TaxRadial({ kdv, incomeTax }: { kdv: number; incomeTax: number }
       {!mounted ? (
         <div className="skeleton h-full w-full rounded-2xl" aria-hidden />
       ) : (
+      <div aria-hidden className="h-full w-full">
       <ResponsiveContainer width="100%" height="100%">
         <RadialBarChart
+          accessibilityLayer={false}
           innerRadius="78%"
           outerRadius="96%"
           data={data}
@@ -37,6 +39,7 @@ export function TaxRadial({ kdv, incomeTax }: { kdv: number; incomeTax: number }
           <RadialBar background={{ fill: CHART.track }} dataKey="value" cornerRadius={999} />
         </RadialBarChart>
       </ResponsiveContainer>
+      </div>
       )}
 
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1">

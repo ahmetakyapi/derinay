@@ -112,7 +112,7 @@ export function NoteForm({
           <button
             type="button"
             onClick={restoreDraft}
-            className="rounded-lg border border-amber-500/40 px-2.5 py-1 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-500/10 dark:text-amber-300"
+            className="rounded-lg border border-amber-500/40 px-2.5 py-1 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-500/10 dark:text-amber-300 tap"
           >
             Geri Yükle
           </button>
@@ -182,7 +182,7 @@ export function NoteForm({
                 if (body.trim()) return setPendingTemplate(t.body)
                 setBody(t.body)
               }}
-              className="rounded-full border border-slate-500/20 px-3 py-1.5 text-xs font-semibold text-slate-500 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300"
+              className="rounded-full border border-slate-500/20 px-3 py-1.5 text-xs font-semibold text-slate-500 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300 tap"
             >
               {t.label}
             </button>
@@ -203,7 +203,7 @@ export function NoteForm({
                 title={MOOD_LABEL[m]}
                 aria-label={MOOD_LABEL[m]}
                 className={cn(
-                  'h-9 w-9 rounded-full transition-all',
+                  'h-9 w-9 rounded-full transition-all tap',
                   MOOD_BG[m],
                   mood === m
                     ? 'scale-110 ring-2 ring-slate-900/50 ring-offset-2 ring-offset-(--bg) dark:ring-white/70'

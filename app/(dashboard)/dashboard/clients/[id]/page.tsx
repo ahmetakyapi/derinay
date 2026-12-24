@@ -156,7 +156,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
                       <Link
                         key={t}
                         href={`/dashboard/clients?tag=${encodeURIComponent(t)}`}
-                        className="rounded-full bg-indigo-500/10 px-2.5 py-1 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-500/20 dark:text-indigo-300"
+                        className="rounded-full bg-indigo-500/10 px-2.5 py-1 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-500/20 dark:text-indigo-300 tap"
                       >
                         #{t}
                       </Link>
@@ -176,7 +176,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
                   target="_blank"
                   aria-label="Danışan dosyasını yazdır"
                   title="Danışan Dosyası (PDF)"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300 tap"
                 >
                   <Printer className="h-4 w-4" />
                 </Link>

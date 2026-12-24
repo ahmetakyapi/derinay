@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { Plus } from 'lucide-react'
+import { todayInput } from '@/lib/format'
 import { Modal } from '@/components/ui/Modal'
 import { SubmitButton } from '@/components/ui/SubmitButton'
 import { Field, Input } from '@/components/ui/Field'
@@ -39,7 +40,7 @@ export function NewScoreDialog({ clientId, lastLabel }: { clientId: string; last
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 rounded-xl border border-slate-500/20 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-all hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300"
+        className="inline-flex items-center gap-2 rounded-xl border border-slate-500/20 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-all hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300 tap"
       >
         <Plus className="h-3.5 w-3.5" /> Ölçüm Ekle
       </button>
@@ -53,7 +54,7 @@ export function NewScoreDialog({ clientId, lastLabel }: { clientId: string; last
             </datalist>
           </Field>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <Field label="Puan">
               <Input name="value" type="number" step="0.5" required placeholder="7" autoFocus />
             </Field>
@@ -63,7 +64,7 @@ export function NewScoreDialog({ clientId, lastLabel }: { clientId: string; last
           </div>
 
           <Field label="Tarih">
-            <Input name="date" type="date" defaultValue={new Date().toISOString().slice(0, 10)} />
+            <Input name="date" type="date" defaultValue={todayInput()} />
           </Field>
 
           <Field label="Not (opsiyonel)">
@@ -72,7 +73,7 @@ export function NewScoreDialog({ clientId, lastLabel }: { clientId: string; last
 
           {error && <p role="alert" className="text-sm text-rose-500">{error}</p>}
 
-          <div className="flex justify-end gap-2 pt-1">
+          <div className="modal-actions">
             <button type="button" onClick={() => setOpen(false)} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">
               İptal
             </button>

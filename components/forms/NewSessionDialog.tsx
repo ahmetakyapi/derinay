@@ -62,7 +62,9 @@ export function NewSessionDialog({
     })
   }
 
-  const nowLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+  // Sıradaki yarım saat: 15.28'de açılan form 15.28 değil 15.30 önerir
+  const HALF = 30 * 60000
+  const nowLocal = new Date(Math.ceil(Date.now() / HALF) * HALF - new Date().getTimezoneOffset() * 60000)
     .toISOString()
     .slice(0, 16)
 
@@ -71,7 +73,7 @@ export function NewSessionDialog({
       {!hideTrigger && (
         <button
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-500/20 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-all hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-500/20 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-all hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300 tap"
         >
           <CalendarPlus className="h-3.5 w-3.5" /> Seans Ekle
         </button>
@@ -102,7 +104,7 @@ export function NewSessionDialog({
             <Input name="date" type="datetime-local" required defaultValue={nowLocal} />
           </Field>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <Field label="Süre (dk)">
               <Input name="durationMin" type="number" min="0" defaultValue={50} />
             </Field>
@@ -120,7 +122,7 @@ export function NewSessionDialog({
           </Field>
 
           {/* Tekrarlayan seans — haftalık sabit slot */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <Field label="Tekrar">
               <Select value={everyWeeks} onChange={(e) => setEveryWeeks(Number(e.target.value))}>
                 <option value={0}>Tek seferlik</option>
@@ -153,7 +155,7 @@ export function NewSessionDialog({
 
           {error && <p role="alert" className="sensitive text-sm text-rose-500">{error}</p>}
 
-          <div className="flex justify-end gap-2 pt-1">
+          <div className="modal-actions">
             <button type="button" onClick={() => setOpen(false)} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">
               İptal
             </button>

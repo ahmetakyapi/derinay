@@ -93,7 +93,7 @@ export function GoalsCard({ clientId, goals }: { clientId: string; goals: Goal[]
                 disabled={pending}
                 aria-label={g.status === 'achieved' ? 'Aktife Çevir' : 'Tamamlandı İşaretle'}
                 className={cn(
-                  'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all',
+                  'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all tap',
                   g.status === 'achieved'
                     ? 'border-emerald-500 bg-emerald-500 text-white'
                     : 'border-slate-400/40 text-transparent hover:border-emerald-500/60 hover:text-emerald-500/50',
@@ -104,7 +104,7 @@ export function GoalsCard({ clientId, goals }: { clientId: string; goals: Goal[]
               <span
                 className={cn(
                   'min-w-0 flex-1 text-sm text-slate-700 dark:text-slate-200',
-                  g.status === 'achieved' && 'text-slate-400 line-through dark:text-slate-500',
+                  g.status === 'achieved' && 'text-slate-500 line-through dark:text-slate-400',
                 )}
               >
                 {g.title}
@@ -115,7 +115,7 @@ export function GoalsCard({ clientId, goals }: { clientId: string; goals: Goal[]
                   disabled={pending}
                   aria-label={g.status === 'paused' ? 'Devam Et' : 'Duraklat'}
                   title={g.status === 'paused' ? 'Devam Et' : 'Duraklat'}
-                  className="shrink-0 text-slate-300 opacity-100 transition-all hover:text-amber-500 dark:text-slate-600 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+                  className="tap flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-500 opacity-100 transition-all hover:text-amber-500 dark:text-slate-400 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
                 >
                   {g.status === 'paused' ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
                 </button>
@@ -124,7 +124,7 @@ export function GoalsCard({ clientId, goals }: { clientId: string; goals: Goal[]
                 onClick={() => setToDelete(g)}
                 disabled={pending}
                 aria-label="Sil"
-                className="shrink-0 text-slate-300 opacity-100 transition-all hover:text-rose-500 dark:text-slate-600 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+                className="tap flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-500 opacity-100 transition-all hover:text-rose-500 dark:text-slate-400 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -147,7 +147,7 @@ export function GoalsCard({ clientId, goals }: { clientId: string; goals: Goal[]
           disabled={pending}
           aria-busy={pending}
           aria-label="Hedef ekle"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 transition-all hover:bg-indigo-500 disabled:opacity-60"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 transition-all hover:bg-indigo-500 disabled:opacity-60 tap"
         >
           {pending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Plus className="h-4 w-4" />}
         </button>

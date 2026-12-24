@@ -9,7 +9,7 @@ import { SubmitButton } from '@/components/ui/SubmitButton'
 import { createTransaction } from '@/app/actions/transactions'
 import { CATEGORY_BY_TYPE, KDV_RATE_OPTIONS, type TxType } from '@/lib/constants'
 import { extractKdv } from '@/lib/finance'
-import { formatTRY } from '@/lib/format'
+import { formatTRY, todayInput } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 export function NewTransactionDialog({
@@ -96,7 +96,7 @@ export function NewTransactionDialog({
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <Field label="Tutar (₺)">
               <Input
                 name="amount"
@@ -110,7 +110,7 @@ export function NewTransactionDialog({
               />
             </Field>
             <Field label="Tarih">
-              <Input name="date" type="date" defaultValue={new Date().toISOString().slice(0, 10)} />
+              <Input name="date" type="date" defaultValue={todayInput()} />
             </Field>
           </div>
 
@@ -131,14 +131,13 @@ export function NewTransactionDialog({
 
           <Field label="Danışan (opsiyonel)">
             <Select name="clientId" defaultValue="">
-              <option value="">—</option>
+              <option value="">Seçilmedi</option>
               {clients.map((c) => (
                 <option key={c.id} value={c.id}>{c.name}</option>
               ))}
             </Select>
           </Field>
 
-          <Field label="Açıklama (opsiyonel)">
           {/* İndirilecek KDV — gider belgesindeki KDV, beyanda hesaplanandan düşülür */}
           {type === 'expense' && (
             <div className="rounded-xl border border-slate-500/12 bg-[rgba(var(--paper),0.5)] px-3.5 py-3">
@@ -153,7 +152,7 @@ export function NewTransactionDialog({
                     aria-pressed={kdvRate === r}
                     onClick={() => setKdvRate(r)}
                     className={cn(
-                      'rounded-full border px-2.5 py-1 font-mono text-xs font-semibold tabular-nums transition-colors',
+                      'rounded-full border px-2.5 py-1 font-mono text-xs font-semibold tabular-nums transition-colors tap',
                       kdvRate === r
                         ? 'border-indigo-500/50 bg-indigo-500/12 text-indigo-700 dark:text-indigo-300'
                         : 'border-slate-500/20 text-slate-500 hover:border-slate-500/40 dark:text-slate-400',
@@ -179,6 +178,7 @@ export function NewTransactionDialog({
             </div>
           )}
 
+          <Field label="Açıklama (opsiyonel)">
             <Textarea name="description" rows={2} placeholder="Kısa not…" />
           </Field>
 
@@ -187,7 +187,7 @@ export function NewTransactionDialog({
             <input
               type="checkbox"
               name="recurring"
-              className="h-4 w-4 rounded-sm accent-indigo-600"
+              className="check"
             />
             <span>
               <span className="font-semibold">Her ay tekrarlanır</span>
@@ -197,7 +197,7 @@ export function NewTransactionDialog({
 
           {error && <p role="alert" className="text-sm text-rose-500">{error}</p>}
 
-          <div className="flex justify-end gap-2 pt-1">
+          <div className="modal-actions">
             <button
               type="button"
               onClick={() => setOpen(false)}

@@ -14,10 +14,10 @@ export const metadata = { title: 'Ajanda' }
 function SummaryStrip({ tiles }: { tiles: { label: string; value: string; hint?: string; icon: typeof Clock; tone: string; bg: string; sensitive?: boolean }[] }) {
   return (
     // Kart sayısına göre ızgara — 3 kart 4 sütuna sabitlenince son hücre boş kalıyordu
-    <div className={cn('mb-5 grid gap-3', tiles.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2 lg:grid-cols-4')}>
+    <div className={cn('mb-5 grid gap-3', tiles.length === 3 ? 'grid-cols-3' : 'grid-cols-2 lg:grid-cols-4')}>
       {tiles.map((t) => (
-        <div key={t.label} className="glass rounded-2xl p-4">
-          <span className={cn('mb-2.5 flex h-8 w-8 items-center justify-center rounded-lg', t.bg, t.tone)}>
+        <div key={t.label} className={cn('glass rounded-2xl p-4', tiles.length === 3 && 'max-sm:p-3')}>
+          <span className={cn('mb-2.5 flex h-8 w-8 items-center justify-center rounded-lg', tiles.length === 3 && 'max-sm:hidden', t.bg, t.tone)}>
             <t.icon className="h-4 w-4" />
           </span>
           <p className="text-[13px] font-medium text-slate-600 dark:text-slate-400">{t.label}</p>
@@ -64,7 +64,7 @@ export default async function AgendaPage({
     const monthTiles = [
       { label: 'Toplam Seans', value: String(m.total), hint: formatMonth(monthDate), icon: CalendarDays, tone: 'text-indigo-600 dark:text-indigo-400', bg: 'bg-indigo-500/10' },
       { label: 'Dolu Gün', value: String(filledDays), hint: `${daysInMonth} günde`, icon: CalendarCheck2, tone: 'text-sky-600 dark:text-sky-400', bg: 'bg-sky-500/10' },
-      { label: 'Günde Ortalama', value: avgPerFilled.toFixed(1).replace('.', ','), hint: 'dolu günlerde', icon: Clock, tone: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500/10' },
+      { label: 'Günlük Ort.', value: avgPerFilled.toFixed(1).replace('.', ','), hint: 'dolu günlerde', icon: Clock, tone: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500/10' },
     ]
 
     return (
@@ -75,7 +75,7 @@ export default async function AgendaPage({
           action={
             <div className="flex flex-wrap items-center gap-2">
               <ViewToggle view="month" />
-              <Link href={`/dashboard/agenda?view=month&month=${prev}`} aria-label="Önceki ay" className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300">
+              <Link href={`/dashboard/agenda?view=month&month=${prev}`} aria-label="Önceki ay" className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300 tap">
                 <ChevronLeft className="h-4 w-4" />
               </Link>
               <span className="min-w-[110px] text-center text-sm font-bold text-slate-900 dark:text-white">
@@ -84,12 +84,12 @@ export default async function AgendaPage({
               {!isCurrentMonthView && (
                 <Link
                   href="/dashboard/agenda?view=month"
-                  className="rounded-xl border border-slate-500/20 px-2.5 py-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300"
+                  className="rounded-xl border border-slate-500/20 px-2.5 py-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300 tap"
                 >
                   Bu Ay
                 </Link>
               )}
-              <Link href={`/dashboard/agenda?view=month&month=${next}`} aria-label="Sonraki ay" className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300">
+              <Link href={`/dashboard/agenda?view=month&month=${next}`} aria-label="Sonraki ay" className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300 tap">
                 <ChevronRight className="h-4 w-4" />
               </Link>
               <NewSessionDialog clients={clients} />
@@ -192,15 +192,15 @@ export default async function AgendaPage({
         action={
           <div className="flex flex-wrap items-center gap-2">
             <ViewToggle view="week" />
-            <Link href={`/dashboard/agenda?view=week&date=${week.prevAnchor}`} aria-label="Önceki hafta" className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300">
+            <Link href={`/dashboard/agenda?view=week&date=${week.prevAnchor}`} aria-label="Önceki hafta" className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300 tap">
               <ChevronLeft className="h-4 w-4" />
             </Link>
             {!isCurrentWeek && (
-              <Link href="/dashboard/agenda" className="rounded-xl border border-slate-500/20 px-2.5 py-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300">
+              <Link href="/dashboard/agenda" className="rounded-xl border border-slate-500/20 px-2.5 py-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300 tap">
                 Bugün
               </Link>
             )}
-            <Link href={`/dashboard/agenda?view=week&date=${week.nextAnchor}`} aria-label="Sonraki hafta" className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300">
+            <Link href={`/dashboard/agenda?view=week&date=${week.nextAnchor}`} aria-label="Sonraki hafta" className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300 tap">
               <ChevronRight className="h-4 w-4" />
             </Link>
             <NewSessionDialog clients={clients} />
@@ -221,7 +221,7 @@ function ViewToggle({ view }: { view: 'week' | 'month' }) {
         href="/dashboard/agenda?view=week"
         aria-current={view === 'week' ? 'true' : undefined}
         className={cn(
-          'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+          'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors tap',
           view === 'week' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white',
         )}
       >
@@ -231,7 +231,7 @@ function ViewToggle({ view }: { view: 'week' | 'month' }) {
         href="/dashboard/agenda?view=month"
         aria-current={view === 'month' ? 'true' : undefined}
         className={cn(
-          'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+          'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors tap',
           view === 'month' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white',
         )}
       >

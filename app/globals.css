@@ -303,6 +303,47 @@ h1.font-display {
 .field::-webkit-calendar-picker-indicator:hover { opacity: 0.8; }
 .dark .field::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.4; }
 
+/* Dokunma alanı: görünen boyu küçük düğmeler parmakla rahat tutulsun. Yalnız
+   dokunmatik ekranda, görünümü değiştirmeden dışa taşan görünmez alan. */
+@media (pointer: coarse) {
+  :where(.tap) { position: relative; }
+  .tap::after { content: ''; position: absolute; inset: -8px -4px; }
+}
+
+/* Onay kutusu — yerli kutunun yerine kâğıt + çam (iki tema) */
+.check {
+  appearance: none;
+  flex-shrink: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 1.5px solid rgba(var(--line), 0.35);
+  border-radius: 0.45rem;
+  background: rgb(var(--paper)) center / 0 no-repeat;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.check:checked {
+  border-color: rgb(var(--pine));
+  background: rgb(var(--pine)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center / 0.95rem no-repeat;
+}
+
+/* Form eylemleri: telefonda uzun formda Kaydet hep görünür kalır */
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.25rem; }
+@media (max-width: 639px) {
+  .modal-actions {
+    position: sticky;
+    /* Chrome yapışkan öğeyi kabın İÇ boşluğuna dayar; eksi pay onu kenara indirir */
+    bottom: calc(-1 * max(1.25rem, env(safe-area-inset-bottom)));
+    z-index: 10;
+    margin-inline: -1.25rem;
+    margin-bottom: calc(-1 * max(1.25rem, env(safe-area-inset-bottom)));
+    padding: 0.75rem 1.25rem max(1rem, env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(var(--line), 0.12);
+    background: rgb(var(--paper));
+  }
+  .modal-actions > :last-child { flex: 1; min-height: 2.875rem; }
+}
+
 /* iOS Safari, 16px altındaki input'a odaklanınca sayfayı zoom'lar —
    mobilde alan yazısını 16px'e sabitleyerek istenmeyen zoom'u engelle */
 @media (max-width: 640px) {

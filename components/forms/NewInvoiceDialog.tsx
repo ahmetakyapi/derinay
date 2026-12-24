@@ -8,7 +8,7 @@ import { SubmitButton } from '@/components/ui/SubmitButton'
 import { Field, Input, Select } from '@/components/ui/Field'
 import { createInvoice } from '@/app/actions/invoices'
 import { calcMakbuz } from '@/lib/finance'
-import { formatTRY } from '@/lib/format'
+import { formatTRY, todayInput } from '@/lib/format'
 import { INVOICE_STATUSES, INVOICE_STATUS_LABEL, TAX, type InvoiceStatus } from '@/lib/constants'
 
 export function NewInvoiceDialog({
@@ -93,7 +93,7 @@ export function NewInvoiceDialog({
             />
           </Field>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <Field label="KDV Oranı (%)">
               <Select value={kdvRate} onChange={(e) => setKdvRate(Number(e.target.value))}>
                 {[...new Set([0, 1, 10, 20, defaultKdvRate])].sort((a, b) => a - b).map((r) => (
@@ -110,16 +110,16 @@ export function NewInvoiceDialog({
             </Field>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <Field label="Düzenleme Tarihi">
-              <Input name="issueDate" type="date" defaultValue={new Date().toISOString().slice(0, 10)} />
+              <Input name="issueDate" type="date" defaultValue={todayInput()} />
             </Field>
             <Field label="Vade Tarihi">
               <Input name="dueDate" type="date" />
             </Field>
           </div>
 
-          <Field label="Statü">
+          <Field label="Durum">
             <Select name="status" defaultValue="sent">
               {INVOICE_STATUSES.map((s) => (
                 <option key={s} value={s}>{INVOICE_STATUS_LABEL[s]}</option>
@@ -150,7 +150,7 @@ export function NewInvoiceDialog({
 
           {error && <p role="alert" className="text-sm text-rose-500">{error}</p>}
 
-          <div className="flex justify-end gap-2 pt-1">
+          <div className="modal-actions">
             <button type="button" onClick={() => setOpen(false)} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">
               İptal
             </button>

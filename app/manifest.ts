@@ -7,10 +7,10 @@ import type { MetadataRoute } from 'next'
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Derinay — Atölye',
+    name: 'Derinay',
     short_name: 'Derinay',
     description:
-      'Psikologlar için gelir-gider, fatura, vergi ve danışan takibini tek panelde toplayan sakin finans yönetimi.',
+      'Psikologlar için danışan, seans, makbuz ve gelir-gider takibini tek yerde toplayan panel.',
     // Ana ekrandan açılınca önce landing; giriş kişinin kendi seçimi
     start_url: '/',
     display: 'standalone',

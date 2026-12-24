@@ -89,7 +89,7 @@ export function AvatarPicker({
             type="button"
             onClick={() => onChange(null)}
             aria-label="Fotoğrafı kaldır"
-            className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-rose-500 text-white shadow-sm transition-transform hover:scale-110"
+            className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-rose-500 text-white shadow-sm transition-transform hover:scale-110 tap"
           >
             <X className="h-3 w-3" />
           </button>

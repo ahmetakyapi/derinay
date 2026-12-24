@@ -6,10 +6,11 @@ export default function Loading() {
       <HeaderSkeleton />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <ChartSkeleton height={200} />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-2">
-          <PanelSkeleton height={170} />
-          <PanelSkeleton height={170} />
-          <PanelSkeleton height={170} />
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-2">
+          <PanelSkeleton height={118} />
+          <PanelSkeleton height={118} />
+          <PanelSkeleton height={118} />
+          <PanelSkeleton height={118} />
         </div>
       </div>
       <div className="mt-6">

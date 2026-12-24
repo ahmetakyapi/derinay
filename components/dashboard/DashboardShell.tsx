@@ -482,7 +482,7 @@ export function DashboardShell({
           <button
             onClick={() => window.dispatchEvent(new Event('derinay:open-command'))}
             aria-label="Ara"
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 dark:text-slate-400"
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 tap"
           >
             <Search className="h-5 w-5" />
           </button>
@@ -490,7 +490,7 @@ export function DashboardShell({
             onClick={togglePrivacy}
             aria-label="Gizlilik modu"
             aria-pressed={privacy}
-            className={cn('flex h-9 w-9 items-center justify-center rounded-xl', privacy ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400')}
+            className={cn('flex h-9 w-9 items-center justify-center rounded-xl tap', privacy ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400')}
           >
             {privacy ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
           </button>
@@ -498,7 +498,7 @@ export function DashboardShell({
           <button
             onClick={() => setOpen(true)}
             aria-label="Menü"
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 dark:text-slate-400"
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 tap"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -532,7 +532,7 @@ export function DashboardShell({
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Kapat"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 tap"
                 >
                   <X className="h-4 w-4" />
                 </button>

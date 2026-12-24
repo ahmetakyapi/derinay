@@ -55,7 +55,7 @@ export function NewWaitlistDialog() {
             <Field label="E-posta"><Input name="email" type="email" placeholder="ornek@mail.com" /></Field>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <Field label="Kaynak">
               <Input name="source" placeholder="Instagram, tavsiye…" list="wl-source" autoComplete="off" />
               <datalist id="wl-source">
@@ -76,7 +76,7 @@ export function NewWaitlistDialog() {
 
           {error && <p role="alert" className="text-sm text-rose-500">{error}</p>}
 
-          <div className="flex justify-end gap-2 pt-1">
+          <div className="modal-actions">
             <button type="button" onClick={() => setOpen(false)} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">
               İptal
             </button>

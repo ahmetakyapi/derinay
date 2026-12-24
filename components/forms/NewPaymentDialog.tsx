@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { Plus } from 'lucide-react'
+import { todayInput } from '@/lib/format'
 import { Modal } from '@/components/ui/Modal'
 import { SubmitButton } from '@/components/ui/SubmitButton'
 import { Field, Input, Select } from '@/components/ui/Field'
@@ -68,12 +69,12 @@ export function NewPaymentDialog({
             </Field>
           )}
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <Field label="Tutar (₺)">
               <Input name="amount" type="number" step="0.01" min="0" required placeholder="0,00" />
             </Field>
             <Field label="Tarih">
-              <Input name="date" type="date" defaultValue={new Date().toISOString().slice(0, 10)} />
+              <Input name="date" type="date" defaultValue={todayInput()} />
             </Field>
           </div>
 
@@ -91,7 +92,7 @@ export function NewPaymentDialog({
 
           {error && <p role="alert" className="text-sm text-rose-500">{error}</p>}
 
-          <div className="flex justify-end gap-2 pt-1">
+          <div className="modal-actions">
             <button type="button" onClick={() => setOpen(false)} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">
               İptal
             </button>

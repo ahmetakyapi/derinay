@@ -107,7 +107,7 @@ export async function restoreBackup(formData: FormData) {
     console.error('Restore hatası:', e)
     return {
       ok: false as const,
-      error: 'Geri yükleme başarısız — hiçbir veri değiştirilmedi. Dosya eski bir sürümden olabilir.',
+      error: 'Geri yükleme başarısız, hiçbir veri değiştirilmedi. Dosya eski bir sürümden olabilir.',
     }
   }
 

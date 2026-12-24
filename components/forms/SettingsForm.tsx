@@ -220,7 +220,7 @@ export function SettingsForm({
               key={ph}
               type="button"
               onClick={() => setTpl((t) => `${t}${t.endsWith(' ') || !t ? '' : ' '}${ph}`)}
-              className="rounded-full border border-slate-500/20 px-2.5 py-1 font-mono text-xs font-semibold text-slate-500 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300"
+              className="rounded-full border border-slate-500/20 px-2.5 py-1 font-mono text-xs font-semibold text-slate-500 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300 tap"
             >
               {ph}
             </button>
@@ -254,7 +254,7 @@ export function SettingsForm({
               key={ph}
               type="button"
               onClick={() => setDebtTpl((t) => `${t}${t.endsWith(' ') || !t ? '' : ' '}${ph}`)}
-              className="rounded-full border border-slate-500/20 px-2.5 py-1 font-mono text-xs font-semibold text-slate-500 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300"
+              className="rounded-full border border-slate-500/20 px-2.5 py-1 font-mono text-xs font-semibold text-slate-500 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300 tap"
             >
               {ph}
             </button>

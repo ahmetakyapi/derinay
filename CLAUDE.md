@@ -234,6 +234,11 @@ suluboya yıkamaları + grain. Dark "gece galerisi": `--bg #04070d`.
 - Giriş gece panelinin yırtık kenarı `.ink-seam-mask` — panelin KENDİ maskesi
   (`public/ink-seam-mask.svg`, `lib/ink.ts` dalgası); panel `--seam` kadar sağ sütuna taşar.
   Ayrı düz renkli şerit KOYMA: panelin içi (orkide, ışık) yanında düz kesilip "kesik kart" gibi duruyordu.
+- Form penceresi eylemleri `.modal-actions` (telefonda altta yapışkan, uzun formda Kaydet hep
+  görünür); kısa alan çiftleri `min-[360px]:grid-cols-2`; onay kutusu `.check`. `Field` bir
+  `<label>`dır: içine DÜĞME koyma, etikete dokunmak ilk düğmeyi basar (gider formunda KDV'yi siliyordu).
+- `.tap`: küçük düğmenin dokunma alanını yalnız dokunmatik ekranda büyütür (görünüm değişmez).
+- `PrintSheet` — üç yazdırma sayfasının ortak kâğıdı; telefonda alt alta, baskıda masaüstü düzeni.
 - `EmptyState icon title description action` — server bileşeni, `icon` lucide bileşeni alır.
 - Grafikler `charts/lazy.tsx` üzerinden (dynamic + iskelet): AreaTrendChart, CategoryDonut,
   MonthlyBar, CumulativeArea, TaxRadial, TaxBars, ScoreTrend. Yeni grafik → bileşen + lazy export.
@@ -245,6 +250,7 @@ suluboya yıkamaları + grain. Dark "gece galerisi": `--bg #04070d`.
   hepsi baştan inince telefonda ilk yük 583 KB'tı, 183 KB oldu.
 - Para ekseni `formatAxisTRY`; "şu an" gereken her yerde `wallClockNow()` (Vercel UTC'de koşar,
   `new Date()` günü ve saati 3 saat geri gösterir). Süreç saat dilimini değiştirme.
+  Tarih alanı varsayılanı `todayInput()` (`toISOString` gece 00–03 arası dünü verir).
 
 ### Marka ve Yerleşim
 - **Marka**: mürekkep damgası — `bg-slate-900` kare + orkide `BloomMark` + altın nokta

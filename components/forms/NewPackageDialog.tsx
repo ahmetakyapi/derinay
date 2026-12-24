@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { PackagePlus } from 'lucide-react'
+import { todayInput } from '@/lib/format'
 import { Modal } from '@/components/ui/Modal'
 import { SubmitButton } from '@/components/ui/SubmitButton'
 import { Field, Input, Textarea } from '@/components/ui/Field'
@@ -46,14 +47,14 @@ export function NewPackageDialog({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 rounded-xl border border-slate-500/20 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-all hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300"
+        className="inline-flex items-center gap-2 rounded-xl border border-slate-500/20 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-all hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300 tap"
       >
         <PackagePlus className="h-3.5 w-3.5" /> {label}
       </button>
 
       <Modal open={open} onClose={() => setOpen(false)} title="Seans Paketi" description="Ön ödemeli paket. Kullanım, tamamlanan seanslardan sayılır.">
         <form onSubmit={onSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <Field label="Seans Sayısı">
               <Input name="totalSessions" type="number" min="1" step="1" required placeholder="10" autoFocus />
             </Field>
@@ -63,7 +64,7 @@ export function NewPackageDialog({
           </div>
 
           <Field label="Satın Alma Tarihi">
-            <Input name="purchaseDate" type="date" defaultValue={new Date().toISOString().slice(0, 10)} />
+            <Input name="purchaseDate" type="date" defaultValue={todayInput()} />
           </Field>
 
           <Field label="Not (opsiyonel)">
@@ -71,7 +72,7 @@ export function NewPackageDialog({
           </Field>
 
           <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-500/15 px-3 py-2.5 text-sm text-slate-600 transition-colors hover:border-indigo-500/30 dark:text-slate-300">
-            <input type="checkbox" name="recordIncome" defaultChecked className="h-4 w-4 rounded-sm accent-indigo-600" />
+            <input type="checkbox" name="recordIncome" defaultChecked className="check" />
             <span>
               <span className="font-semibold">Tutarı gelir olarak da kaydet</span>
               <span className="block text-xs text-slate-500 dark:text-slate-400">finans & vergiye yansısın (ayrıca ödeme eklemeyeceksen işaretle)</span>
@@ -80,7 +81,7 @@ export function NewPackageDialog({
 
           {error && <p role="alert" className="text-sm text-rose-500">{error}</p>}
 
-          <div className="flex justify-end gap-2 pt-1">
+          <div className="modal-actions">
             <button type="button" onClick={() => setOpen(false)} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">
               İptal
             </button>

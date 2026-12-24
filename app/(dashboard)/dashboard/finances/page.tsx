@@ -137,7 +137,7 @@ export default async function FinancesPage({
           <Link
             href={buildHref({ month: prevKey })}
             aria-label="Önceki ay"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300 tap"
           >
             <ChevronLeft className="h-4 w-4" />
           </Link>
@@ -147,8 +147,7 @@ export default async function FinancesPage({
           {/* pointer-events-none klavyeyi engellemez — kapalıyken bağlantı hiç render edilmez */}
           {isCurrentMonth ? (
             <span
-              aria-disabled="true"
-              aria-label="Sonraki ay (bu ay son ay)"
+              aria-hidden="true"
               className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 opacity-40"
             >
               <ChevronRight className="h-4 w-4" />
@@ -157,7 +156,7 @@ export default async function FinancesPage({
             <Link
               href={buildHref({ month: nextKey })}
               aria-label="Sonraki ay"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300 tap"
             >
               <ChevronRight className="h-4 w-4" />
             </Link>
@@ -173,7 +172,7 @@ export default async function FinancesPage({
                 href={buildHref({ type: f.value })}
                 aria-current={active ? 'true' : undefined}
                 className={cn(
-                  'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+                  'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors tap',
                   active
                     ? 'bg-indigo-600 text-white shadow-xs'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white',
@@ -188,7 +187,7 @@ export default async function FinancesPage({
         {q && (
           <Link
             href={buildHref({ q: '' })}
-            className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/[0.07] px-3 py-1.5 text-xs font-semibold text-indigo-700 transition-colors hover:border-indigo-500/60 dark:text-indigo-300"
+            className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/[0.07] px-3 py-1.5 text-xs font-semibold text-indigo-700 transition-colors hover:border-indigo-500/60 dark:text-indigo-300 tap"
           >
             <X className="h-3.5 w-3.5" /> “{q}” aramasını temizle
           </Link>
@@ -360,7 +359,7 @@ function SummaryCard({
           </span>
         )}
       </div>
-      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">geçen aya göre</p>
+      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{change == null ? 'geçen ay kayıt yok' : 'geçen aya göre'}</p>
     </div>
   )
 }

@@ -51,7 +51,7 @@ export default async function ClientsPage({
             href={statusHref()}
             aria-current={!status ? 'true' : undefined}
             className={cn(
-              'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+              'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors tap',
               !status ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white',
             )}
           >
@@ -63,7 +63,7 @@ export default async function ClientsPage({
               href={statusHref(st)}
               aria-current={status === st ? 'true' : undefined}
               className={cn(
-                'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+                'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors tap',
                 status === st ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white',
               )}
             >
@@ -112,7 +112,7 @@ export default async function ClientsPage({
               <div className="flex items-start gap-3.5">
                 <Avatar name={c.name} color={c.colorTag} src={c.avatarUrl} size="lg" />
                 <div className="min-w-0 flex-1 pt-0.5">
-                  <h3 className="sensitive truncate font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-white">{c.name}</h3>
+                  <h2 className="sensitive truncate font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-white">{c.name}</h2>
                   <p className="sensitive truncate text-[13px] text-slate-500 dark:text-slate-400">{c.email || c.phone || 'İletişim bilgisi yok'}</p>
                 </div>
                 {!c.consentGiven && c.status === 'active' && (

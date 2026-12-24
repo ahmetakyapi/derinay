@@ -64,7 +64,7 @@ export function LoginForm({
             aria-label={reveal ? 'Şifreyi gizle' : 'Şifreyi göster'}
             aria-pressed={reveal}
             title={reveal ? 'Şifreyi Gizle' : 'Şifreyi Göster'}
-            className="absolute right-1.5 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-500/10 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100"
+            className="absolute right-1.5 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-500/10 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 tap"
           >
             {reveal ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
           </button>

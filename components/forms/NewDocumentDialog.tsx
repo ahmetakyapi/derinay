@@ -38,14 +38,14 @@ export function NewDocumentDialog({ clientId }: { clientId: string }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 rounded-xl border border-slate-500/20 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-all hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300"
+        className="inline-flex items-center gap-2 rounded-xl border border-slate-500/20 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-all hover:border-indigo-500/40 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300 tap"
       >
         <Paperclip className="h-3.5 w-3.5" /> Belge Ekle
       </button>
 
       <Modal open={open} onClose={() => setOpen(false)} title="Belge Bağlantısı" description="Dosya kendi deponda (Drive/iCloud) kalır, buraya yalnız bağlantısını ekle.">
         <form onSubmit={onSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <Field label="Belge Adı">
               <Input name="name" required placeholder="Onam formu" autoFocus />
             </Field>
@@ -67,7 +67,7 @@ export function NewDocumentDialog({ clientId }: { clientId: string }) {
 
           {error && <p role="alert" className="text-sm text-rose-500">{error}</p>}
 
-          <div className="flex justify-end gap-2 pt-1">
+          <div className="modal-actions">
             <button type="button" onClick={() => setOpen(false)} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">
               İptal
             </button>

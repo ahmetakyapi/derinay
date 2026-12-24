@@ -1,14 +1,14 @@
-import { HeaderSkeleton, PanelSkeleton, CardGridSkeleton } from '@/components/dashboard/Skeletons'
+import { HeaderSkeleton, PanelSkeleton } from '@/components/dashboard/Skeletons'
 
 export default function Loading() {
   return (
     <>
       <HeaderSkeleton />
-      <div className="mb-6">
-        <PanelSkeleton height={112} />
-      </div>
-      <div className="skeleton mb-3 h-3 w-52" />
-      <CardGridSkeleton count={6} />
+      <PanelSkeleton height={92} />
+      <div className="skeleton mb-3 mt-6 h-4 w-52" />
+      <PanelSkeleton height={330} />
+      <div className="skeleton mb-3 mt-8 h-4 w-32" />
+      <PanelSkeleton height={190} />
     </>
   )
 }

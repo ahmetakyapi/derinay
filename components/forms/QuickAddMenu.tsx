@@ -62,7 +62,7 @@ export function QuickAddMenu({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.16, ease: EASE }}
-            className="surface absolute right-0 z-50 mt-2 w-60 origin-top-right rounded-2xl p-1.5 shadow-xl"
+            className="surface absolute left-0 z-50 mt-2 w-60 origin-top-left sm:left-auto sm:right-0 sm:origin-top-right rounded-2xl p-1.5 shadow-xl"
           >
             {items.map((it) => (
               <button

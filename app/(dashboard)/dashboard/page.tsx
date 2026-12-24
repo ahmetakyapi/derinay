@@ -244,7 +244,7 @@ export default async function DashboardPage({
                 <Link
                   key={b.id}
                   href={`/dashboard/clients/${b.id}`}
-                  className="group inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-[rgba(var(--paper),0.7)] py-1 pl-1 pr-3 shadow-xs transition-all hover:-translate-y-0.5 hover:border-amber-500/50 hover:shadow-md"
+                  className="group inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-[rgba(var(--paper),0.7)] py-1 pl-1 pr-3 shadow-xs transition-all hover:-translate-y-0.5 hover:border-amber-500/50 hover:shadow-md tap"
                 >
                   <Avatar name={b.name} color={b.colorTag} src={b.avatarUrl} size="sm" />
                   <span className="sensitive text-xs font-semibold text-slate-700 dark:text-slate-200">{b.name.split(' ')[0]}</span>
@@ -361,7 +361,7 @@ export default async function DashboardPage({
               href={`/dashboard?week=${weekOffset - 1}`}
               scroll={false}
               aria-label="Önceki hafta"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300 tap"
             >
               <ChevronLeft className="h-4 w-4" />
             </Link>
@@ -369,7 +369,7 @@ export default async function DashboardPage({
               <Link
                 href="/dashboard"
                 scroll={false}
-                className="rounded-lg border border-slate-500/20 px-2.5 py-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300"
+                className="rounded-lg border border-slate-500/20 px-2.5 py-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300 tap"
               >
                 Bugün
               </Link>
@@ -378,7 +378,7 @@ export default async function DashboardPage({
               href={`/dashboard?week=${weekOffset + 1}`}
               scroll={false}
               aria-label="Sonraki hafta"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-500/20 text-slate-500 dark:text-slate-400 transition-colors hover:border-indigo-500/40 hover:text-indigo-600 dark:hover:text-indigo-300 tap"
             >
               <ChevronRight className="h-4 w-4" />
             </Link>

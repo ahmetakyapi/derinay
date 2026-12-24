@@ -1,8 +1,5 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft } from 'lucide-react'
-import { PrintButton } from '@/components/invoice/PrintButton'
-import { BloomMark } from '@/components/brand/BloomMark'
+import { PrintSheet } from '@/components/invoice/PrintSheet'
 import { getClientDetail, getBusinessInfo } from '@/lib/queries'
 import {
   CLIENT_STATUS_LABEL,
@@ -12,7 +9,7 @@ import {
   PAYMENT_METHOD_LABEL,
   OWNER_PLACEHOLDER,
 } from '@/lib/constants'
-import { formatTRY, formatDate, formatDateTimeLong } from '@/lib/format'
+import { formatTRY, formatDate, formatDateTimeLong, todayInput } from '@/lib/format'
 
 export const dynamic = 'force-dynamic'
 
@@ -37,69 +34,44 @@ export default async function ClientFilePrintPage({
   const GOAL_LABEL = { active: 'Devam ediyor', achieved: 'Tamamlandı', paused: 'Duraklatıldı' } as const
 
   return (
-    <div className="min-h-screen bg-slate-100 px-4 py-8 print:bg-white print:p-0">
-      {/* Araç çubuğu — yazdırmada gizli */}
-      <div className="mx-auto mb-6 flex max-w-[860px] items-center justify-between print:hidden">
-        <Link
-          href={`/dashboard/clients/${client.id}`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
-        >
-          <ArrowLeft className="h-4 w-4" /> Danışan Profili
-        </Link>
-        <PrintButton auto={searchParams.auto === '1'} />
-      </div>
-
-      {/* Dosya kağıdı — her zaman açık tema */}
-      <div className="mx-auto max-w-[860px] rounded-2xl bg-white p-10 text-slate-900 shadow-xl print:max-w-none print:rounded-none print:p-0 print:shadow-none sm:p-12">
-        {/* Başlık */}
-        <div className="flex items-start justify-between border-b border-slate-200 pb-6">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900">
-                <BloomMark className="h-[22px] w-[22px] text-amber-50" />
-              </div>
-              <span className="font-display text-2xl font-semibold tracking-tight">{BUSINESS.name}</span>
-            </div>
-            <p className="mt-2 text-xs text-slate-500">
-              {BUSINESS.owner || OWNER_PLACEHOLDER} · {BUSINESS.title}
-            </p>
-          </div>
-          <div className="text-right">
-            <h1 className="text-lg font-extrabold uppercase tracking-wide text-slate-400">Danışan Dosyası</h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{formatDate(new Date().toISOString())} itibarıyla</p>
-          </div>
-        </div>
-
+    <PrintSheet
+      back={{ href: `/dashboard/clients/${client.id}`, label: 'Danışan Profili' }}
+      auto={searchParams.auto === '1'}
+      brand={BUSINESS.name}
+      identity={<p>{BUSINESS.owner || OWNER_PLACEHOLDER} · {BUSINESS.title}</p>}
+      title="Danışan Dosyası"
+      meta={<p className="text-xs text-slate-500">{formatDate(todayInput())} itibarıyla</p>}
+    >
         {/* Kimlik */}
-        <div className="mt-6 grid grid-cols-2 gap-6 text-sm">
+        <div className="mt-6 grid gap-5 text-sm print:grid-cols-2 sm:grid-cols-2 sm:gap-6">
           <div>
             <p className="mb-1 text-[13px] font-semibold text-slate-600">Danışan</p>
             <p className="text-xl font-bold">{client.name}</p>
             <p className="mt-1 text-slate-500">
-              {[client.email, client.phone].filter(Boolean).join(' · ') || '—'}
+              {[client.email, client.phone].filter(Boolean).join(' · ') || 'İletişim bilgisi yok'}
             </p>
             {client.tags.length > 0 && (
               <p className="mt-1 text-xs text-slate-500">{client.tags.map((t) => `#${t}`).join('  ')}</p>
             )}
           </div>
-          <div className="text-right text-sm">
+          <div className="text-sm print:text-right sm:text-right">
             <p>
-              <span className="text-slate-400">Durum: </span>
+              <span className="text-slate-500">Durum: </span>
               <span className="font-semibold">{CLIENT_STATUS_LABEL[client.status]}</span>
             </p>
             <p className="mt-0.5">
-              <span className="text-slate-400">Başlangıç: </span>
+              <span className="text-slate-500">Başlangıç: </span>
               <span className="font-semibold">{formatDate(client.startDate)}</span>
             </p>
             <p className="mt-0.5">
-              <span className="text-slate-400">KVKK onamı: </span>
+              <span className="text-slate-500">KVKK onamı: </span>
               <span className="font-semibold">{client.consentGiven ? 'Alındı' : 'Eksik'}</span>
             </p>
           </div>
         </div>
 
         {/* Özet sayılar */}
-        <div className="mt-6 grid grid-cols-4 gap-3 rounded-xl bg-slate-50 p-4 text-center text-sm">
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-5 print:grid-cols-4 sm:grid-cols-4 rounded-xl bg-slate-50 p-4 text-center text-sm">
           <div>
             <p className="font-mono text-xl font-bold tabular-nums">{stats.completedSessions}</p>
             <p className="text-xs text-slate-500">tamamlanan seans</p>
@@ -155,7 +127,7 @@ export default async function ClientFilePrintPage({
               </tbody>
             </table>
             {scores.length > 12 && (
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">… ve {scores.length - 12} eski ölçüm</p>
+              <p className="mt-1 text-xs text-slate-500">… ve {scores.length - 12} eski ölçüm</p>
             )}
           </section>
         )}
@@ -177,7 +149,7 @@ export default async function ClientFilePrintPage({
             </tbody>
           </table>
           {sessions.length > 40 && (
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">… ve {sessions.length - 40} eski seans</p>
+            <p className="mt-1 text-xs text-slate-500">… ve {sessions.length - 40} eski seans</p>
           )}
         </section>
 
@@ -190,7 +162,7 @@ export default async function ClientFilePrintPage({
             <div className="space-y-4">
               {notes.map((n) => (
                 <div key={n.id} className="break-inside-avoid rounded-lg border border-slate-100 p-3.5">
-                  <p className="mb-1 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mb-1 text-xs text-slate-500">
                     {formatDateTimeLong(String(n.createdAt))} · {NOTE_KIND_LABEL[n.kind]}
                     {n.mood ? ` · ruh hali: ${MOOD_LABEL[n.mood]}` : ''}
                   </p>
@@ -220,20 +192,19 @@ export default async function ClientFilePrintPage({
               </tbody>
             </table>
             {payments.length > 20 && (
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">… ve {payments.length - 20} eski ödeme</p>
+              <p className="mt-1 text-xs text-slate-500">… ve {payments.length - 20} eski ödeme</p>
             )}
           </section>
         )}
 
         {/* Alt bilgi — gizlilik */}
-        <div className="mt-12 border-t border-slate-200 pt-5 text-center text-xs text-slate-500 dark:text-slate-400">
-          <p className="font-semibold text-slate-500">GİZLİ — Bu dosya özel nitelikli kişisel veri içerir.</p>
+        <div className="mt-12 border-t border-slate-200 pt-5 text-center text-xs text-slate-500">
+          <p className="font-semibold text-slate-500">Gizli: Bu dosya özel nitelikli kişisel veri içerir.</p>
           <p className="mt-1">
-            {BUSINESS.name} · {BUSINESS.owner || OWNER_PLACEHOLDER} tarafından {formatDate(new Date().toISOString())} tarihinde oluşturulmuştur.
+            {BUSINESS.name} · {BUSINESS.owner || OWNER_PLACEHOLDER} tarafından {formatDate(todayInput())} tarihinde oluşturulmuştur.
             KVKK kapsamında yalnızca yetkili kişilerle paylaşılabilir.
           </p>
         </div>
-      </div>
-    </div>
+    </PrintSheet>
   )
 }

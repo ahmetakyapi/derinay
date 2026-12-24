@@ -140,6 +140,15 @@ export function wallClockNow(at = new Date()): Date {
   return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second)
 }
 
+/**
+ * Tarih alanının varsayılanı: İstanbul'un bugünü ("2026-12-24").
+ * `new Date().toISOString()` UTC gününü verir; gece 00.00–03.00 arası form
+ * bir önceki günle açılıyordu.
+ */
+export function todayInput(): string {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date())
+}
+
 /** 47 → "47 dk", 128 → "2 sa 8 dk", 120 → "2 sa" */
 export function formatMinutes(total: number): string {
   const h = Math.floor(total / 60)

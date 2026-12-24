@@ -88,7 +88,7 @@ export function NoteCard({ note }: { note: NoteCardData }) {
               type="button"
               onClick={() => setKind(k)}
               className={cn(
-                'rounded-full border px-2.5 py-1 text-xs font-semibold transition-all',
+                'rounded-full border px-2.5 py-1 text-xs font-semibold transition-all tap',
                 kind === k
                   ? 'border-indigo-500/50 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300'
                   : 'border-slate-500/20 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300',
@@ -114,7 +114,7 @@ export function NoteCard({ note }: { note: NoteCardData }) {
               title={MOOD_LABEL[m]}
               aria-label={MOOD_LABEL[m]}
               className={cn(
-                'h-5 w-5 rounded-full transition-all',
+                'h-5 w-5 rounded-full transition-all tap',
                 MOOD_BG[m],
                 mood === m
                   ? 'scale-110 ring-2 ring-slate-900/50 ring-offset-1 ring-offset-(--bg) dark:ring-white/70'
@@ -128,7 +128,7 @@ export function NoteCard({ note }: { note: NoteCardData }) {
           <button
             type="button"
             onClick={() => setEditing(false)}
-            className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
+            className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 tap"
           >
             <X className="h-3.5 w-3.5" /> Vazgeç
           </button>
@@ -182,7 +182,7 @@ export function NoteCard({ note }: { note: NoteCardData }) {
             onClick={() => setEditing(true)}
             disabled={pending}
             aria-label="Düzenle"
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300"
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300 tap"
           >
             <Pencil className="h-3.5 w-3.5" />
           </button>
@@ -191,7 +191,7 @@ export function NoteCard({ note }: { note: NoteCardData }) {
             disabled={pending}
             aria-label={note.pinned ? 'Sabitlemeyi Kaldır' : 'Notu Sabitle'}
             className={cn(
-              'flex h-7 w-7 items-center justify-center rounded-lg transition-colors',
+              'flex h-7 w-7 items-center justify-center rounded-lg transition-colors tap',
               note.pinned
                 ? 'text-amber-600 hover:bg-amber-500/10 dark:text-amber-400'
                 : 'text-slate-500 dark:text-slate-400 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400',
@@ -202,7 +202,7 @@ export function NoteCard({ note }: { note: NoteCardData }) {
           <button
             onClick={() => setConfirmOpen(true)}
             aria-label="Sil"
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 tap"
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>
