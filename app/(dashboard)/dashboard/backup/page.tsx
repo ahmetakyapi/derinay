@@ -22,9 +22,9 @@ import { cn } from '@/lib/utils'
 export const metadata = { title: 'Yedekleme' }
 
 const CSV_EXPORTS = [
-  { type: 'clients', label: 'Danışanlar', desc: 'İsim, iletişim, statü, ücret, etiketler', icon: Users, tone: 'text-indigo-600 dark:text-indigo-400', bg: 'bg-indigo-500/10' },
+  { type: 'clients', label: 'Danışanlar', desc: 'İsim, iletişim, durum, ücret, etiketler', icon: Users, tone: 'text-indigo-600 dark:text-indigo-400', bg: 'bg-indigo-500/10' },
   { type: 'sessions', label: 'Seanslar', desc: 'Tarih, süre, durum, ücret', icon: CalendarCheck2, tone: 'text-sky-600 dark:text-sky-400', bg: 'bg-sky-500/10' },
-  { type: 'notes', label: 'Seans Defteri', desc: 'Notlar, türler, duygu kayıtları', icon: StickyNote, tone: 'text-violet-600 dark:text-violet-400', bg: 'bg-violet-500/10' },
+  { type: 'notes', label: 'Seans Defteri', desc: 'Notlar, türler, ruh hali', icon: StickyNote, tone: 'text-violet-600 dark:text-violet-400', bg: 'bg-violet-500/10' },
   { type: 'transactions', label: 'Gelir & Gider', desc: 'Tüm finansal hareketler', icon: ArrowLeftRight, tone: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-500/10' },
   { type: 'invoices', label: 'Makbuzlar', desc: 'Numara, brüt, stopaj, KDV, durum', icon: FileText, tone: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500/10' },
   { type: 'payments', label: 'Ödemeler', desc: 'Tahsilatlar ve yöntemler', icon: CreditCard, tone: 'text-rose-600 dark:text-rose-400', bg: 'bg-rose-500/10' },
@@ -41,7 +41,7 @@ export default async function BackupPage() {
     <>
       <PageHeader
         title="Yedekleme"
-        subtitle="Verilerin Senin — İstediğin An İndir, Güvende Hisset"
+        subtitle="Verilerin Senin, İstediğin An İndir"
         action={
           <span
             className={cn(
@@ -75,28 +75,27 @@ export default async function BackupPage() {
         </span>
         <div className="min-w-0 flex-1 basis-[calc(100%-4rem)] sm:basis-auto">
           <h2 className="font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
-            Tam Yedek (JSON)
+            Tam Yedek
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Tüm tabloların eksiksiz kopyası — danışanlar, seanslar, notlar, finans, makbuzlar, ödemeler,
-            paketler, ölçümler, belgeler, hedefler, bekleme listesi ve ayarlar
+            Panelindeki bütün kayıtlar tek dosyada. Bir sorun olursa bu dosyayla her şeyi geri yüklersin.
           </p>
         </div>
         <span className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all group-hover:bg-indigo-500 sm:w-auto">
-          <Download className="h-4 w-4" /> İndir
+          <Download className="h-4 w-4" /> Yedeği İndir
         </span>
       </a>
 
       {/* CSV'ler */}
       <h2 className="mb-3 text-[15px] font-semibold text-slate-700 dark:text-slate-200">
-        Tablo Bazlı CSV (Excel Uyumlu)
+        Excel İçin Tek Tek İndir
       </h2>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="glass grid grid-cols-1 gap-x-6 rounded-2xl p-2 sm:p-3 md:grid-cols-2">
         {CSV_EXPORTS.map((e) => (
           <a
             key={e.type}
             href={`/api/export?type=${e.type}`}
-            className="glass group flex items-center gap-3 rounded-2xl p-4 transition-all hover:-translate-y-0.5 hover:shadow-lg"
+            className="group flex min-h-16 items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-slate-500/7 active:bg-slate-500/12"
           >
             <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${e.bg} ${e.tone}`}>
               <e.icon className="h-5 w-5" />
@@ -105,7 +104,7 @@ export default async function BackupPage() {
               <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{e.label}</p>
               <p className="truncate text-xs text-slate-500 dark:text-slate-400">{e.desc}</p>
             </div>
-            <Download className="h-4 w-4 shrink-0 text-slate-300 transition-colors group-hover:text-indigo-500 dark:text-slate-600 dark:group-hover:text-indigo-400" />
+            <Download className="h-4 w-4 shrink-0 text-slate-400 transition-[color,transform] duration-300 group-hover:translate-y-0.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-300" />
           </a>
         ))}
       </div>
@@ -121,9 +120,9 @@ export default async function BackupPage() {
       <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-slate-500/15 bg-slate-500/4 p-4 text-xs text-slate-500 dark:text-slate-400">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
         <p>
-          Dosyalar yalnızca giriş yapmış kullanıcıya sunulur ve tarayıcına doğrudan iner — hiçbir yere
-          yüklenmez. Düzenli aralıklarla tam yedek almanı öneririz. CSV&apos;ler Excel&apos;in Türkçe
-          sürümüyle uyumludur (UTF-8 BOM + noktalı virgül).
+          Dosyalar yalnızca giriş yapmış kullanıcıya sunulur ve doğrudan bilgisayarına iner, başka hiçbir yere
+          yüklenmez. Düzenli aralıklarla tam yedek almanı öneririz. CSV dosyaları Türkçe Excel&apos;de
+          doğrudan açılır.
         </p>
       </div>
     </>

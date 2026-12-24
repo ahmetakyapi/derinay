@@ -27,7 +27,7 @@ import { NewTransactionDialog } from '@/components/forms/NewTransactionDialog'
 import { CopyRecurringButton } from '@/components/forms/CopyRecurringButton'
 import { listTransactions, clientOptions, type TxRow } from '@/lib/queries'
 import { deleteTransaction } from '@/app/actions/transactions'
-import { formatTRY, monthKey, formatMonth, formatDayHeading, pctChange } from '@/lib/format'
+import { formatTRY, monthKey, formatMonth, formatDayHeading, pctChange, wallClockNow } from '@/lib/format'
 import type { TxType } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
@@ -64,7 +64,7 @@ export default async function FinancesPage({
   searchParams: Promise<{ month?: string; type?: string; q?: string }>
 }) {
   const searchParams = await searchParamsPromise
-  const now = new Date()
+  const now = wallClockNow()
   const month = /^\d{4}-\d{2}$/.test(searchParams.month ?? '') ? searchParams.month! : monthKey(now)
   const type = searchParams.type === 'income' || searchParams.type === 'expense' ? (searchParams.type as TxType) : undefined
   const q = searchParams.q?.trim() || undefined
@@ -122,7 +122,7 @@ export default async function FinancesPage({
     <>
       <PageHeader
         title="Gelir & Gider"
-        subtitle="Kliniğin Finansal Hareketleri — Ay Ay, Gün Gün"
+        subtitle="Kliniğin Bütün Gelir ve Gider Hareketleri"
         action={
           <div className="flex flex-wrap items-center gap-2">
             <CopyRecurringButton month={month} />
@@ -210,7 +210,7 @@ export default async function FinancesPage({
       </div>
 
       {/* Ay özeti */}
-      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         <SummaryCard label="Ay Geliri" value={income} change={pctChange(income, prevIncome)} tone="income" />
         <SummaryCard label="Ay Gideri" value={expense} change={pctChange(expense, prevExpense)} tone="expense" />
         <SummaryCard label="Net" value={income - expense} change={pctChange(income - expense, prevIncome - prevExpense)} tone="net" />
@@ -218,12 +218,12 @@ export default async function FinancesPage({
 
       {/* Gün gruplu liste */}
       {dayKeys.length ? (
-        <div className="space-y-4">
+        <div className="glass overflow-hidden rounded-2xl">
           {dayKeys.map((day) => {
             const rows = byDay.get(day)!
             const dayNet = rows.reduce((s, r) => s + (r.type === 'income' ? r.amount : -r.amount), 0)
             return (
-              <section key={day} className="glass overflow-hidden rounded-2xl">
+              <section key={day} className="border-slate-500/10 not-first:border-t">
                 <header className="flex items-center justify-between border-b border-slate-500/10 bg-slate-500/4 px-4 py-2.5 sm:px-5">
                   <span className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
                     {dayLabel(day)}
@@ -241,8 +241,9 @@ export default async function FinancesPage({
                   {rows.map((t) => {
                     const inc = t.type === 'income'
                     const Icon = categoryIcon(t.category, t.type)
+                    const note = withoutClientName(t.description, t.clientName)
                     return (
-                      <div key={t.id} className="flex items-center gap-3 px-4 py-3 sm:gap-4 sm:px-5">
+                      <div key={t.id} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-slate-500/4 sm:gap-4 sm:px-5">
                         <span
                           className={cn(
                             'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
@@ -265,9 +266,9 @@ export default async function FinancesPage({
                               </span>
                             )}
                             {t.clientName && <span className="sensitive">{t.clientName}</span>}
-                            {t.clientName && t.description ? ' · ' : ''}
-                            {t.description}
-                            {!t.clientName && !t.description && (inc ? 'Gelir' : 'Gider')}
+                            {t.clientName && note ? ' · ' : ''}
+                            {note}
+                            {!t.clientName && !note && (inc ? 'Gelir' : 'Gider')}
                           </p>
                         </div>
                         <span
@@ -311,6 +312,14 @@ export default async function FinancesPage({
   )
 }
 
+/** Seans geliri "Deniz Koç — seans" açıklamasıyla yazılır; yanında danışan adı
+ *  zaten duruyor, aynı ad satırda iki kez okunmasın. */
+function withoutClientName(description: string | null, clientName: string | null): string {
+  const text = description?.trim() ?? ''
+  if (!clientName || !text.startsWith(clientName)) return text
+  return text.slice(clientName.length).replace(/^[\s—–·:-]+/, '')
+}
+
 function SummaryCard({
   label,
   value,
@@ -333,10 +342,10 @@ function SummaryCard({
   const goodChange = tone === 'expense' ? !positive : positive
 
   return (
-    <div className="glass rounded-2xl p-5">
+    <div className={cn('glass rounded-2xl p-4 sm:p-5', tone === 'net' && 'col-span-2 sm:col-span-1')}>
       <p className="text-[13px] font-medium text-slate-600 dark:text-slate-400">{label}</p>
       <div className="mt-2 flex flex-wrap items-baseline gap-2">
-        <p className={cn('sensitive font-mono text-xl font-bold tabular-nums', valueCls)}>{formatTRY(value)}</p>
+        <p className={cn('sensitive whitespace-nowrap font-mono text-[clamp(1.05rem,5vw,1.25rem)] font-bold tabular-nums', valueCls)}>{formatTRY(value)}</p>
         {change !== null && (
           <span
             className={cn(

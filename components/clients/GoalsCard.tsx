@@ -137,7 +137,7 @@ export function GoalsCard({ clientId, goals }: { clientId: string; goals: Goal[]
         <input
           ref={inputRef}
           required
-          placeholder="Yeni hedef — örn. uyku düzenini iyileştirmek"
+          placeholder="Örn. uyku düzenini iyileştirmek"
           className="field flex-1 py-2! text-sm"
         />
         {/* İkon-only: SubmitButton metin sözleşmesine uymuyor, meşguliyet
@@ -155,7 +155,7 @@ export function GoalsCard({ clientId, goals }: { clientId: string; goals: Goal[]
       {error && <p role="alert" className="mt-2 text-sm text-rose-500">{error}</p>}
       {!goals.length && (
         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-          Danışanla birlikte belirlediğin hedefleri ekle — tamamlandıkça ilerleme görünür.
+          Danışanla birlikte belirlediğin hedefleri ekle, tamamlandıkça ilerleme görünür.
         </p>
       )}
 

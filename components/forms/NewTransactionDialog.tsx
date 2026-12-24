@@ -166,7 +166,7 @@ export function NewTransactionDialog({
               <p className="mt-2 text-xs leading-snug text-slate-500 dark:text-slate-400">
                 {kdvRate > 0 && Number(amount) > 0 ? (
                   <>
-                    Girdiğin tutar KDV dahil sayılır — içinden{' '}
+                    Girdiğin tutar KDV dahil sayılır, içinden{' '}
                     <span className="font-mono font-semibold tabular-nums text-amber-600 dark:text-amber-400">
                       {formatTRY(extractKdv(Number(amount), kdvRate))}
                     </span>{' '}
@@ -191,7 +191,7 @@ export function NewTransactionDialog({
             />
             <span>
               <span className="font-semibold">Her ay tekrarlanır</span>
-              <span className="block text-xs text-slate-500 dark:text-slate-400">kira, abonelik gibi sabit kalemler — tek tıkla sonraki aya kopyalanır</span>
+              <span className="block text-xs text-slate-500 dark:text-slate-400">kira, abonelik gibi sabit kalemler, tek tıkla sonraki aya kopyalanır</span>
             </span>
           </label>
 

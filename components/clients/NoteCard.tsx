@@ -105,7 +105,7 @@ export function NoteCard({ note }: { note: NoteCardData }) {
           <Textarea name="body" rows={4} required defaultValue={note.body} />
         </Field>
         <div className="flex items-center gap-1.5">
-          <span className="mr-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Duygu:</span>
+          <span className="mr-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Ruh Hali</span>
           {MOODS.map((m) => (
             <button
               key={m}

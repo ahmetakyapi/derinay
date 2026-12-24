@@ -38,14 +38,14 @@ export function AvatarPicker({
     // Guard'lar: `accept` yalnız dosya seçiciyi filtreler; sürükle-bırak veya
     // yanlış uzantılı dosya buraya düşebilir ve eskiden SESSİZCE hiçbir şey olmuyordu.
     if (!file.type.startsWith('image/')) return setError('Yalnızca görsel dosyası seçebilirsin.')
-    if (file.size > MAX_FILE_BYTES) return setError('Görsel çok büyük — 12 MB altında bir dosya seç.')
+    if (file.size > MAX_FILE_BYTES) return setError('Görsel çok büyük. 12 MB altında bir dosya seç.')
 
     const reader = new FileReader()
     reader.onerror = () => setError('Dosya okunamadı.')
     reader.onload = () => {
       const img = new Image()
       // HEIC gibi tarayıcının çözemediği biçimlerde onload hiç çalışmaz
-      img.onerror = () => setError('Bu görsel biçimi açılamadı — JPEG veya PNG dene.')
+      img.onerror = () => setError('Bu görsel biçimi açılamadı. JPEG veya PNG dene.')
       img.onload = () => {
         // Kare kırp (cover) + küçült
         const side = Math.min(img.width, img.height)
@@ -110,7 +110,7 @@ export function AvatarPicker({
             {error}
           </p>
         ) : (
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Opsiyonel — yoksa baş harfler görünür</p>
+          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">İsteğe bağlı, yoksa baş harfler görünür</p>
         )}
       </div>
 

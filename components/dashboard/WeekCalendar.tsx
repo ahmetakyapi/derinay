@@ -15,14 +15,14 @@ type Day = { key: string; label: string; dayNum: number; items: Item[] }
 
 export function WeekCalendar({ days, todayKey }: { days: Day[]; todayKey: string }) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+    <div className="grid grid-cols-2 gap-2 max-sm:[&>*:last-child]:col-span-2 max-sm:[&>*:last-child]:min-h-16 sm:grid-cols-4 lg:grid-cols-7">
       {days.map((d) => {
         const isToday = d.key === todayKey
         return (
           <div
             key={d.key}
             className={cn(
-              'flex min-h-[120px] flex-col rounded-xl border p-2.5 transition-colors',
+              'flex min-h-[96px] flex-col rounded-xl border p-2.5 transition-colors sm:min-h-[120px]',
               isToday ? 'border-indigo-500/40 bg-indigo-500/6 shadow-lg shadow-indigo-500/5' : 'border-slate-500/10',
             )}
           >
@@ -64,7 +64,7 @@ export function WeekCalendar({ days, todayKey }: { days: Day[]; todayKey: string
                   )
                 })
               ) : (
-                <span className="mt-auto text-center text-xs text-slate-300 dark:text-slate-600">—</span>
+                <span className="mt-auto text-center text-xs text-slate-500 dark:text-slate-400">Boş</span>
               )}
             </div>
           </div>

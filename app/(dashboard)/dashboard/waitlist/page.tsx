@@ -20,7 +20,7 @@ export default async function WaitlistPage() {
     <>
       <PageHeader
         title="Bekleme Listesi"
-        subtitle={`${entries.length} Başvuru${highCount ? ` · ${highCount} Yüksek Öncelik` : ''} — Uygun Slot Açıldığında Danışana Çevir`}
+        subtitle={`${entries.length} Başvuru${highCount ? ` · ${highCount} Yüksek Öncelik` : ''}`}
         action={<NewWaitlistDialog />}
       />
 

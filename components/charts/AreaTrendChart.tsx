@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { formatTRY } from '@/lib/format'
+import { formatTRY, formatAxisTRY } from '@/lib/format'
 import { CHART } from '@/lib/palette'
 import { useMounted } from '@/hooks/useMounted'
 
@@ -80,7 +80,7 @@ export function AreaTrendChart({ data }: { data: Point[] }) {
   const mounted = useMounted()
   if (!mounted) return <div className="skeleton rounded-xl" style={{ height: 300 }} aria-hidden />
   return (
-    <ResponsiveContainer width="100%" height={300}>
+    <ResponsiveContainer width="100%" height={360}>
       <AreaChart data={data} margin={{ top: 12, right: 6, left: -4, bottom: 0 }}>
         <defs>
           <linearGradient id="gIncome" x1="0" y1="0" x2="0" y2="1">
@@ -106,9 +106,9 @@ export function AreaTrendChart({ data }: { data: Point[] }) {
           tick={{ fill: CHART.axis, fontSize: 12 }}
           axisLine={false}
           tickLine={false}
-          width={52}
+          width={68}
           tickCount={5}
-          tickFormatter={(v) => formatTRY(v, { compact: true })}
+          tickFormatter={formatAxisTRY}
         />
         <Tooltip
           content={<FlowTooltip />}

@@ -19,7 +19,7 @@ import { Avatar } from '@/components/ui/Avatar'
 import { AreaTrendChart, MonthlyBar, CumulativeArea, CategoryDonut } from '@/components/charts/lazy'
 import { getYearAnalytics, getSessionRhythm } from '@/lib/queries'
 import { SessionHeatmap } from '@/components/analytics/SessionHeatmap'
-import { formatTRY } from '@/lib/format'
+import { formatTRY, wallClockNow } from '@/lib/format'
 import { PAYMENT_METHOD_LABEL, type PaymentMethod } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
@@ -46,7 +46,7 @@ export default async function AnalyticsPage({
 }) {
   // Next 16: searchParams Promise (§10) — await edilmeden filtre/yıl hep boş geliyordu
   const searchParams = await searchParamsPromise
-  const currentYear = new Date().getFullYear()
+  const currentYear = wallClockNow().getFullYear()
   const parsed = Number(searchParams.year)
   const year = Number.isInteger(parsed) && parsed >= 2000 && parsed <= currentYear + 1 ? parsed : currentYear
   const [a, rhythm] = await Promise.all([getYearAnalytics(year), getSessionRhythm(52)])
@@ -82,7 +82,7 @@ export default async function AnalyticsPage({
     <>
       <PageHeader
         title="Analiz"
-        subtitle={`${year} Yılının Finansal Hikâyesi — Ay Ay, Kalem Kalem`}
+        subtitle={`${year} Yılının Gelir, Gider ve Seans Özeti`}
         action={
           <div className="flex items-center gap-2">
             <Link

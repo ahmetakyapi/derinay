@@ -192,7 +192,7 @@ export function NoteForm({
 
       <div className={cn('rounded-2xl border border-slate-500/12 bg-[rgba(var(--paper),0.52)] px-4 py-3', compact && 'px-3.5 py-2.5')}>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Seans Duygusu:</span>
+          <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Ruh Hali</span>
           <div className="flex items-center gap-2">
             {MOODS.map((m) => (
               <button
@@ -203,20 +203,16 @@ export function NoteForm({
                 title={MOOD_LABEL[m]}
                 aria-label={MOOD_LABEL[m]}
                 className={cn(
-                  'h-7 w-7 rounded-full transition-all',
+                  'h-9 w-9 rounded-full transition-all',
                   MOOD_BG[m],
                   mood === m
                     ? 'scale-110 ring-2 ring-slate-900/50 ring-offset-2 ring-offset-(--bg) dark:ring-white/70'
-                    : 'opacity-50 hover:scale-105 hover:opacity-90',
+                    : 'opacity-60 hover:scale-105 hover:opacity-90',
                 )}
               />
             ))}
           </div>
-          {mood && (
-            <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">
-              {MOOD_LABEL[mood]}
-            </span>
-          )}
+          <span className="text-sm text-slate-600 dark:text-slate-300">{mood ? MOOD_LABEL[mood] : 'Seçilmedi'}</span>
         </div>
       </div>
 
@@ -228,7 +224,7 @@ export function NoteForm({
           disabled={pending}
           aria-busy={pending}
           className={cn(
-            'inline-flex min-w-[148px] items-center justify-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-slate-900/15 transition-all hover:-translate-y-0.5 hover:bg-[rgb(var(--pine))] disabled:opacity-60 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100',
+            'inline-flex min-w-[148px] items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition-[background-color,transform] hover:bg-indigo-500 active:scale-[0.97] disabled:opacity-60',
             compact && 'min-w-[132px] rounded-xl px-4 py-2.5 text-[13px]',
           )}
         >

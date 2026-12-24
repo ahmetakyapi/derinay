@@ -53,7 +53,7 @@ export function RestoreCard() {
               Yedekten Geri Yükle
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Tam JSON yedeği geri yükler — mevcut TÜM veriler yedektekilerle değiştirilir
+              Paneldeki bütün veriler silinir, yerine yedekteki veriler gelir
             </p>
           </div>
         </div>

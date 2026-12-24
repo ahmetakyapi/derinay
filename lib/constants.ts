@@ -263,7 +263,7 @@ export const BUSINESS_FIELD_LABELS: Partial<Record<keyof BusinessInfo, string>> 
 // ─── Hatırlatma mesajı şablonu ───────────────────────────────────────────────
 // Yer tutucular: {ad} = danışanın adı, {tarih} = seans tarihi+saati, {terapist} = terapist adı
 export const REMINDER_TEMPLATE_DEFAULT =
-  'Merhaba {ad} 🌿 {tarih} saatindeki seansımızı hatırlatmak isterim. Görüşmek üzere! — {terapist}'
+  'Merhaba {ad}, {tarih} saatindeki seansımızı hatırlatmak isterim. Görüşmek üzere, {terapist}'
 
 /**
  * Tahsilat hatırlatması — bekleyen bakiye için ayrı, daha ölçülü bir metin.
@@ -273,12 +273,12 @@ export const REMINDER_TEMPLATE_DEFAULT =
  */
 export const DEBT_REMINDER_TEMPLATE_DEFAULT =
   'Merhaba {ad}, bekleyen bir ödemeniz göründüğünü fark ettim. Uygun olduğunuzda ' +
-  'birlikte bakabiliriz. İyi günler — {terapist}'
+  'birlikte bakabiliriz. İyi günler, {terapist}'
 
 // Uygulama kimliği — panelde/oturumda görünen sabit marka adı.
 // Kullanıcının kendi adı Ayarlar → İşletme Kimliği'nden gelir (BUSINESS.owner),
 // burada KİŞİ adı tutulmaz.
 export const APP = {
   name: 'Derinay',
-  tagline: 'Atölye',
+  tagline: 'Klinik Paneli',
 } as const

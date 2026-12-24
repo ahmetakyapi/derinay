@@ -50,7 +50,7 @@ function BlockSkeleton({ height }: { height: number }) {
 
 const AreaTrendChartLazy = dynamic(
   () => import('./AreaTrendChart').then((m) => m.AreaTrendChart),
-  { ssr: false, loading: () => <BlockSkeleton height={300} /> },
+  { ssr: false, loading: () => <BlockSkeleton height={360} /> },
 )
 
 const MonthlyBarLazy = dynamic(
@@ -99,7 +99,7 @@ const ScoreTrendLazy = dynamic(
   { ssr: false, loading: () => <BlockSkeleton height={200} /> },
 )
 
-export const AreaTrendChart = whenVisible(AreaTrendChartLazy, () => <BlockSkeleton height={300} />)
+export const AreaTrendChart = whenVisible(AreaTrendChartLazy, () => <BlockSkeleton height={360} />)
 export const MonthlyBar = whenVisible(MonthlyBarLazy, () => <BlockSkeleton height={280} />)
 export const CumulativeArea = whenVisible(CumulativeAreaLazy, () => <BlockSkeleton height={260} />)
 export const TaxBars = whenVisible(TaxBarsLazy, () => <BlockSkeleton height={240} />)

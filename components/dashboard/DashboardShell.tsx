@@ -281,10 +281,10 @@ function OwnerCard({ owner, onNavigate, children }: { owner: Owner; onNavigate?:
         </span>
         <div className="min-w-0 text-xs">
           <p className="truncate font-semibold text-slate-700 dark:text-slate-200">
-            {owner.isSet ? owner.name : 'Adını ekle'}
+            {owner.isSet ? owner.name : 'Adını Ekle'}
           </p>
           <p className="truncate text-slate-500 dark:text-slate-400">
-            {owner.isSet ? owner.title : 'Ayarlar → İşletme Kimliği'}
+            {owner.isSet ? owner.title : 'Makbuzlarında görünür'}
           </p>
         </div>
       </Link>

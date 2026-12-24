@@ -6,7 +6,7 @@ import { CategoryDonut } from '@/components/charts/lazy'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { personalCategoryIcon } from '@/components/personal/categoryIcon'
 import { getPersonalMonth } from '@/lib/queries'
-import { formatTRY, formatMonth, formatDayHeading, monthKey } from '@/lib/format'
+import { formatTRY, formatMonth, formatDayHeading, monthKey, wallClockNow } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 export const metadata = { title: 'Kişisel Harcamalar' }
@@ -23,7 +23,7 @@ export default async function PersonalPage({
   const monthDate = new Date(year, month, 1)
   const prev = monthKey(new Date(year, month - 1, 1))
   const next = monthKey(new Date(year, month + 1, 1))
-  const now = new Date()
+  const now = wallClockNow()
   const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
   const isCurrentMonth = monthKey(monthDate) === monthKey(now)
 
@@ -76,7 +76,7 @@ export default async function PersonalPage({
     <>
       <PageHeader
         title="Kişisel Harcamalar"
-        subtitle="İş Dışı Günlük Harcamaların — Takvimden Bir Güne Dokun ve Ekle"
+        subtitle="Takvimden Bir Güne Dokun, Harcamanı Ekle"
         action={
           <div className="flex items-center gap-2">
             <Link

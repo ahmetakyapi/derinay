@@ -121,7 +121,7 @@ export function SettingsForm({
   return (
     <div className="space-y-6">
       {/* İşletme kimliği — makbuz/fatura başlığı */}
-      <form onSubmit={submit('business', () => saveBusinessInfo(b))} className="glass rounded-2xl p-5 sm:p-6">
+      <form id="kimlik" onSubmit={submit('business', () => saveBusinessInfo(b))} className="glass scroll-mt-24 rounded-2xl p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400">
             <Building2 className="h-4 w-4" />
@@ -150,7 +150,7 @@ export function SettingsForm({
       </form>
 
       {/* Vergi oranları — tüm hesaplamaları besler */}
-      <form onSubmit={submit('tax', () => saveTaxSettings(tax))} className="glass rounded-2xl p-5 sm:p-6">
+      <form id="vergi" onSubmit={submit('tax', () => saveTaxSettings(tax))} className="glass scroll-mt-24 rounded-2xl p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/12 text-amber-600 dark:text-amber-400">
             <Landmark className="h-4 w-4" />
@@ -181,14 +181,14 @@ export function SettingsForm({
       </form>
 
       {/* Aylık gelir hedefi — dashboard ilerleme bandı */}
-      <form onSubmit={submit('goal', () => saveIncomeGoal(goal))} className="glass rounded-2xl p-5 sm:p-6">
+      <form id="hedef" onSubmit={submit('goal', () => saveIncomeGoal(goal))} className="glass scroll-mt-24 rounded-2xl p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">
             <Target className="h-4 w-4" />
           </span>
           <div>
             <h2 className="font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-white">Aylık Gelir Hedefi</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Genel Bakış&apos;ta ilerleme çubuğu olarak görünür — 0 bırakırsan kapalı</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Genel Bakış&apos;ta ilerleme çubuğu olarak görünür. 0 yazarsan kapanır</p>
           </div>
         </div>
 
@@ -200,7 +200,7 @@ export function SettingsForm({
       </form>
 
       {/* Hatırlatma mesajı şablonu */}
-      <form onSubmit={submit('reminder', () => saveReminderTemplate(tpl, 'session'))} className="glass rounded-2xl p-5 sm:p-6">
+      <form id="hatirlatma" onSubmit={submit('reminder', () => saveReminderTemplate(tpl, 'session'))} className="glass scroll-mt-24 rounded-2xl p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">
             <MessageSquareText className="h-4 w-4" />
@@ -230,7 +230,7 @@ export function SettingsForm({
         <SaveRow section="reminder" busy={busy} saved={saved} error={error} />
       </form>
       {/* Tahsilat hatırlatması — seans hatırlatmasından AYRI şablon */}
-      <form onSubmit={submit('debt', () => saveReminderTemplate(debtTpl, 'debt'))} className="glass rounded-2xl p-5 sm:p-6">
+      <form id="tahsilat" onSubmit={submit('debt', () => saveReminderTemplate(debtTpl, 'debt'))} className="glass scroll-mt-24 rounded-2xl p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/12 text-amber-600 dark:text-amber-400">
             <HandCoins className="h-4 w-4" />
@@ -240,7 +240,7 @@ export function SettingsForm({
               Tahsilat Hatırlatması
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Bekleyen bakiye için gönderilen mesaj — Genel Bakış&apos;taki tahsilat kartından çıkar
+              Bekleyen bakiye için gönderilen mesaj. Genel Bakış&apos;taki tahsilat kartından gönderilir.
             </p>
           </div>
         </div>

@@ -43,7 +43,7 @@ export function NewDocumentDialog({ clientId }: { clientId: string }) {
         <Paperclip className="h-3.5 w-3.5" /> Belge Ekle
       </button>
 
-      <Modal open={open} onClose={() => setOpen(false)} title="Belge Bağlantısı" description="Dosya kendi deponda (Drive/iCloud) kalır — buraya yalnızca bağlantısını ekle">
+      <Modal open={open} onClose={() => setOpen(false)} title="Belge Bağlantısı" description="Dosya kendi deponda (Drive/iCloud) kalır, buraya yalnız bağlantısını ekle.">
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Belge Adı">

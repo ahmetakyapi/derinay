@@ -3,7 +3,7 @@ import { and, arrayContains, desc, eq, gte, ilike, lt, lte, or, sql } from 'driz
 import { unstable_noStore as noStore } from 'next/cache'
 import { db } from './db'
 import { clients, transactions, invoices, payments, sessions, clientNotes, settings, waitlist, sessionPackages, clientScores, clientDocuments, clientGoals } from './schema'
-import { monthKey, monthKeyToLabel } from './format'
+import { monthKey, monthKeyToLabel, wallClockNow } from './format'
 import { taxSeries, type PeriodInput } from './finance'
 import { REMINDER_TEMPLATE_DEFAULT, DEBT_REMINDER_TEMPLATE_DEFAULT, APP, BUSINESS, TAX, type BusinessInfo, type ClientStatus, type TxType, type TxScope } from './constants'
 
@@ -78,7 +78,7 @@ export async function getDashboard(monthsBack = 6) {
     getTaxSettings(),
   ])
 
-  const now = new Date()
+  const now = wallClockNow()
   const cur = monthKey(now)
   const prevDate = new Date(now.getFullYear(), now.getMonth() - 1, 1)
   const prev = monthKey(prevDate)
@@ -166,7 +166,7 @@ export async function listClients(opts?: { status?: ClientStatus; q?: string; ta
     db
       .select({ clientId: sessions.clientId, date: sessions.date })
       .from(sessions)
-      .where(and(eq(sessions.status, 'scheduled'), gte(sessions.date, new Date())))
+      .where(and(eq(sessions.status, 'scheduled'), gte(sessions.date, wallClockNow())))
       .orderBy(sessions.date),
   ])
   const nextByClient = new Map<string, Date>()
@@ -206,7 +206,9 @@ export async function getClientDetail(id: string) {
   const activePackage = latest
     ? (() => {
         const used = sess.filter(
-          (s) => s.status === 'completed' && String(s.date).slice(0, 10) >= String(latest.purchaseDate).slice(0, 10),
+          // `s.date` Date'tir: String() "Thu Dec 03" verir ve her tarihten "büyük" çıkardı,
+          // paket satın almadan ÖNCEKİ seansları da sayıyordu.
+          (s) => s.status === 'completed' && iso(new Date(s.date)) >= String(latest.purchaseDate).slice(0, 10),
         ).length
         return {
           id: latest.id,
@@ -250,7 +252,7 @@ export async function getClientDetail(id: string) {
 
 // ─── Devam & no-show istatistiği (son N ay) ──────────────────────────────────
 export async function getAttendanceStats(monthsBack = 12) {
-  const now = new Date()
+  const now = wallClockNow()
   const since = new Date(now.getFullYear(), now.getMonth() - (monthsBack - 1), 1)
   const rows = await db.select({ status: sessions.status, fee: sessions.fee, date: sessions.date }).from(sessions)
 
@@ -274,7 +276,7 @@ async function autoMarkOverdue() {
   await db
     .update(invoices)
     .set({ status: 'overdue' })
-    .where(and(eq(invoices.status, 'sent'), lt(invoices.dueDate, iso(new Date()))))
+    .where(and(eq(invoices.status, 'sent'), lt(invoices.dueDate, iso(wallClockNow()))))
 }
 
 export async function listInvoices() {
@@ -397,7 +399,7 @@ export async function getUpcomingBirthdays(daysAhead = 14) {
     .select({ id: clients.id, name: clients.name, birthDate: clients.birthDate, colorTag: clients.colorTag, avatarUrl: clients.avatarUrl })
     .from(clients)
 
-  const today = new Date()
+  const today = wallClockNow()
   today.setHours(0, 0, 0, 0)
 
   const upcoming = rows
@@ -418,7 +420,7 @@ export async function getUpcomingBirthdays(daysAhead = 14) {
 // ─── Dashboard hatırlatmaları (bugün + eksik not + biten paket + eski ölçüm) ──
 export async function getDashboardReminders() {
   noStore()
-  const now = new Date()
+  const now = wallClockNow()
   const pad = (n: number) => String(n).padStart(2, '0')
   const dkey = (d: Date | string) => iso(new Date(d))
   const todayKey = dkey(now)
@@ -578,7 +580,7 @@ export async function getOutstandingBalances() {
    * Ödemeler ayrı bir defterdir (tahsilat geçmişi, yöntem dağılımı).
    */
   const openStatuses = new Set(['sent', 'overdue'])
-  const today = iso(new Date())
+  const today = iso(wallClockNow())
   const byClient = new Map<string, { total: number; oldestDue: string | null }>()
 
   for (const i of invs) {
@@ -620,7 +622,7 @@ export async function getOutstandingBalances() {
 // ─── Kişisel harcamalar (gün bazlı takvim) ───────────────────────────────────
 export async function getPersonalMonth(month?: string) {
   noStore()
-  const base = month ? new Date(Number(month.split('-')[0]), Number(month.split('-')[1]) - 1, 1) : new Date()
+  const base = month ? new Date(Number(month.split('-')[0]), Number(month.split('-')[1]) - 1, 1) : wallClockNow()
   const start = iso(new Date(base.getFullYear(), base.getMonth(), 1))
   const end = iso(new Date(base.getFullYear(), base.getMonth() + 1, 0))
 
@@ -673,7 +675,7 @@ export async function getPersonalMonth(month?: string) {
 // ─── Haftalık seans takvimi (dashboard) ──────────────────────────────────────
 export async function getWeekSessions(weekOffset = 0) {
   noStore()
-  const now = new Date()
+  const now = wallClockNow()
   // Haftanın başlangıcı = Pazartesi
   const day = (now.getDay() + 6) % 7 // Pzt=0 … Paz=6
   const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day + weekOffset * 7)
@@ -770,7 +772,7 @@ export async function getTaxOverview(monthsBack = 6) {
     db.select().from(invoices),
     getTaxSettings(),
   ])
-  const now = new Date()
+  const now = wallClockNow()
 
   // Devreden KDV zinciri YILBAŞINDAN kurulur; yalnız gösterilen 6 ay üzerinden
   // kurulsaydı ilk ayın devreden bakiyesi hatalı biçimde sıfır sayılırdı.
@@ -838,7 +840,7 @@ export async function getYearAnalytics(year: number) {
   const totalTax = months.reduce((s, m) => s + m.totalDue, 0)
 
   // Ortalama: cari yılda geçen aylar, geçmiş yılda 12 ay
-  const now = new Date()
+  const now = wallClockNow()
   const elapsed = year === now.getFullYear() ? now.getMonth() + 1 : year < now.getFullYear() ? 12 : 1
   const bestMonthRaw = months.reduce((a, b) => (b.net > a.net ? b : a), months[0])
   const bestMonth = {
@@ -938,7 +940,7 @@ function mondayOf(d: Date) {
 
 /** Haftalık ajanda — anchor (YYYY-MM-DD) hangi haftaysa o hafta */
 export async function getAgendaWeek(anchor?: string) {
-  const base = anchor ? new Date(`${anchor}T12:00:00`) : new Date()
+  const base = anchor ? new Date(`${anchor}T12:00:00`) : wallClockNow()
   const monday = mondayOf(base)
   const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6, 23, 59, 59)
 
@@ -991,12 +993,12 @@ export async function getAgendaWeek(anchor?: string) {
 
   const prevAnchor = iso(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() - 7))
   const nextAnchor = iso(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 7))
-  return { days, todayKey: iso(new Date()), weekStart: iso(monday), prevAnchor, nextAnchor }
+  return { days, todayKey: iso(wallClockNow()), weekStart: iso(monday), prevAnchor, nextAnchor }
 }
 
 /** Aylık ajanda — gün → seans listesi */
 export async function getAgendaMonth(month?: string) {
-  const base = month ? new Date(Number(month.split('-')[0]), Number(month.split('-')[1]) - 1, 1) : new Date()
+  const base = month ? new Date(Number(month.split('-')[0]), Number(month.split('-')[1]) - 1, 1) : wallClockNow()
   const start = new Date(base.getFullYear(), base.getMonth(), 1)
   const end = new Date(base.getFullYear(), base.getMonth() + 1, 0, 23, 59, 59)
 
@@ -1034,7 +1036,7 @@ export async function getAgendaMonth(month?: string) {
     year: base.getFullYear(),
     month: base.getMonth(),
     byDay: Object.fromEntries(byDay),
-    todayKey: iso(new Date()),
+    todayKey: iso(wallClockNow()),
     total: rows.length,
   }
 }

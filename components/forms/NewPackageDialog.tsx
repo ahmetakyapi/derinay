@@ -51,7 +51,7 @@ export function NewPackageDialog({
         <PackagePlus className="h-3.5 w-3.5" /> {label}
       </button>
 
-      <Modal open={open} onClose={() => setOpen(false)} title="Seans Paketi" description="Ön ödemeli paket — kullanım tamamlanan seanslardan sayılır">
+      <Modal open={open} onClose={() => setOpen(false)} title="Seans Paketi" description="Ön ödemeli paket. Kullanım, tamamlanan seanslardan sayılır.">
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Seans Sayısı">

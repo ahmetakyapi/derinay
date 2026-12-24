@@ -3,14 +3,14 @@ import { Landmark, Receipt, TrendingUp, Info, FileDown, Scissors } from 'lucide-
 import { PageHeader } from '@/components/dashboard/PageHeader'
 import { TaxRadial, TaxBars } from '@/components/charts/lazy'
 import { getTaxOverview } from '@/lib/queries'
-import { formatTRY } from '@/lib/format'
+import { formatTRY, wallClockNow } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 export const metadata = { title: 'Vergiler' }
 
 export default async function TaxesPage() {
   const { months, current, taxRates } = await getTaxOverview()
-  const year = new Date().getFullYear()
+  const year = wallClockNow().getFullYear()
 
   // Tam ay adı. Son 6 aylık pencere yıl sınırını aşabilir — geçen yıla ait
   // satırlarda yıl da yazılır, yoksa "Aralık" hangi yıl belli olmaz.
@@ -89,7 +89,7 @@ export default async function TaxesPage() {
     <>
       <PageHeader
         title="Vergiler"
-        subtitle="Toplanan KDV ve Tahmini Gelir Vergisi — Muhasebecine Hazır"
+        subtitle="Toplanan KDV ve Tahmini Gelir Vergisi"
         action={
           <Link
             href={`/reports/${year}/print`}
@@ -130,36 +130,38 @@ export default async function TaxesPage() {
 
         {/* Kırılım — aksanlı kartlar */}
         <section className="lg:col-span-2">
-          <div className="grid h-full grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid h-full grid-cols-2 gap-3 sm:gap-4">
             {breakdown.map((b) => (
-              <div key={b.label} className="glass relative flex flex-col overflow-hidden rounded-2xl p-5">
-                <span className={cn('mb-3 flex h-10 w-10 items-center justify-center rounded-xl', b.bg, b.tone)}>
+              <div key={b.label} className="glass relative flex flex-col items-start gap-3 overflow-hidden rounded-2xl p-4 sm:flex-row sm:gap-4 sm:p-5">
+                <span className={cn('flex h-9 w-9 shrink-0 sm:h-11 sm:w-11 items-center justify-center rounded-xl', b.bg, b.tone)}>
                   <b.icon className="h-5 w-5" />
                 </span>
+                <div className="min-w-0">
                 <p className="text-[13px] font-medium text-slate-600 dark:text-slate-400">
                   {b.label}
                 </p>
-                <p className={cn('sensitive mt-1.5 font-display text-2xl font-semibold tracking-tight', b.tone)}>
+                <p className={cn('sensitive mt-1.5 whitespace-nowrap font-mono text-[1.1rem] font-bold sm:text-[1.35rem] leading-tight tracking-tight tabular-nums', b.tone)}>
                   {formatTRY(b.value)}
                 </p>
-                <p className="mt-auto pt-2 text-xs text-slate-500 dark:text-slate-400">{b.hint}</p>
+                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{b.hint}</p>
+                </div>
               </div>
             ))}
 
-            <div className="flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/6 p-4 sm:col-span-3">
+            <div className="flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/6 p-4 col-span-2">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400">
                 <Info className="h-4 w-4" />
               </span>
               <div className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
-                <p className="mb-0.5 font-semibold text-slate-800 dark:text-slate-100">Tahmini hesaplama</p>
+                <p className="mb-0.5 font-semibold text-slate-800 dark:text-slate-100">Tahmini Hesaplama</p>
                 <p>
                   Gelir vergisi, net kâr üzerinden <strong>%{taxRates.incomeTaxRate}</strong> ile
                   hesaplanan basitleştirilmiş bir tahmindir; resmi beyan yerine geçmez. KDV beyanı hesaplanan
                   eksi indirilecektir: kestiğin makbuzların KDV&apos;sinden, gider belgelerinde
                   ödediğin KDV düşülür; indirilecek fazlaysa fark ödenmez, sonraki aya
                   <strong> devreder</strong>. Makbuzlarında kesilen <strong>stopaj</strong>, o
-                  gelirin vergisinden peşin ödenmiş kısımdır ve bu tahminden düşülür — fazla kesinti
-                  varsa iade/mahsup konusu olduğu için buraya yazılmaz.
+                  gelirin vergisinden peşin ödenmiş kısımdır ve bu tahminden düşülür. Fazla kesinti
+                  varsa iade ya da mahsup konusudur, burada gösterilmez.
                   Oranları <strong>Ayarlar</strong>&apos;dan değiştirebilirsin.
                 </p>
               </div>

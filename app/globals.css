@@ -136,6 +136,7 @@
   --gold: 179, 137, 46;      /* okra altını */
   --clay: 187, 96, 62;       /* terracotta — gider */
   --mist: 94, 128, 163;      /* pus mavisi */
+  --moon: 243, 232, 200;     /* ay ve yıldız ışığı (gece sahneleri) */
 
   /* Light — kâğıt galeri. Zemin bir ton sıcak ve derin: beyaz kâğıt kartlar
      üstünde artık "bej üstüne bej" değil, ayrışarak durur. */
@@ -819,7 +820,7 @@ html.intro-seen .preloader { display: none; }
     color-mix(in oklab, var(--beam-color) 35%, transparent) 300deg,
     var(--beam-color) 360deg
   );
-  -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, radial-gradient(circle at 50% 0, #000 10px, transparent 10.5px) bottom / 22px 11px repeat-x;
   -webkit-mask-composite: xor;
   mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
   animation: beam-spin 4.5s linear infinite;
@@ -890,3 +891,64 @@ html.intro-seen { --intro-wait: 0.05s; }
 .hero-in { animation: hero-rise 1s var(--ease-out-expo) calc(var(--intro-wait) + var(--d, 0s)) backwards; }
 @keyframes hero-slide { from { translate: 0 20px; } }
 .hero-in-lcp { animation: hero-slide 1s var(--ease-out-expo) calc(var(--intro-wait) + var(--d, 0s)) backwards; }
+
+/* ─── Günün Ufku (Genel Bakış) ───────────────────────────────────────────
+   Tek seferlik kuruluş: tepeler yükselir, güneş ufuktan saatine çıkar, ufuk
+   çizgisi çekilir, seans ışıkları sırayla yanar. `translate`/`scale` ayrı
+   özellikler: sınıflardaki ötelemeyi ezmez, `backwards` ile iz bırakmaz. */
+@keyframes horizon-sun { from { opacity: 0; transform: translateY(90px); } }
+.horizon-sun { animation: horizon-sun 1.6s var(--ease-out-expo) 0.15s backwards; }
+.horizon-moon {
+  background: radial-gradient(circle at 68% 34%, transparent 58%, rgb(var(--moon)) 60%);
+  filter: drop-shadow(0 0 22px rgba(var(--moon), 0.45));
+}
+@keyframes horizon-hill { from { transform: translateY(45%); opacity: 0; } }
+.horizon-hill { animation: horizon-hill 1.3s var(--ease-out-expo) backwards; }
+@keyframes horizon-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.horizon-line { animation: horizon-line 1.2s var(--ease-in-out) 0.1s backwards; }
+@keyframes horizon-lamp { from { opacity: 0; transform: scale(0); } }
+.horizon-lamp { animation: horizon-lamp 0.6s var(--ease-out-expo) calc(0.7s + var(--i, 0) * 90ms) backwards; }
+
+/* ── Landing: su ışıltısı, makbuz kâğıdı, tutar sürgüsü ───────────────── */
+@keyframes water-glint { 0%, 100% { transform: scaleX(0.72); opacity: 0.45; } 50% { transform: scaleX(1); opacity: 1; } }
+.water-glint { animation: water-glint 5s ease-in-out infinite; }
+
+/* Koparılmış alt kenar — 22px'lik yarım daireler, maskeyle */
+.receipt-paper {
+  border-radius: 1.25rem 1.25rem 0 0;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, radial-gradient(circle at 50% 0, #000 10px, transparent 10.5px) bottom / 22px 11px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, radial-gradient(circle at 50% 0, #000 10px, transparent 10.5px) bottom / 22px 11px repeat-x;
+}
+
+.ink-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px; /* dokunma alanı; çizgi 8px */
+  background: linear-gradient(rgb(var(--pine)) 0 0) left / var(--fill, 50%) 8px no-repeat, linear-gradient(rgba(var(--line), 0.22) 0 0) center / 100% 8px no-repeat;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ink-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgb(var(--paper));
+  border: 7px solid rgb(var(--pine));
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s var(--ease-out-expo);
+}
+.ink-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.ink-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgb(var(--paper));
+  border: 7px solid rgb(var(--pine));
+}
+
+@keyframes cloud { from { transform: translateX(-6%); } to { transform: translateX(10%); } }
+.cloud { animation: cloud 26s ease-in-out infinite alternate; }
+@keyframes birds { from { transform: translate(-30%, 12%); } to { transform: translate(60%, -40%); } }
+.birds { animation: birds 38s ease-in-out infinite alternate; }

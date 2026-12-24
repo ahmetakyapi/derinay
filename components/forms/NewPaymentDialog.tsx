@@ -45,7 +45,12 @@ export function NewPaymentDialog({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition-all hover:bg-indigo-500"
+        // Danışan sayfasında birincil eylem "Makbuz Kes"; ödeme onun yanında ikincildir
+        className={
+          fixedClientId
+            ? 'inline-flex items-center gap-2 rounded-xl border border-slate-500/25 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-indigo-500/50 hover:text-indigo-700 dark:text-slate-200 dark:hover:text-indigo-300'
+            : 'inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition-all hover:bg-indigo-500'
+        }
       >
         <Plus className="h-4 w-4" /> {label}
       </button>

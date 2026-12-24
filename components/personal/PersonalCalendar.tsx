@@ -14,7 +14,7 @@ import { formatTRY, formatDate } from '@/lib/format'
 
 /** Telefon hücresi için simgesiz kısa sayı. minimumFractionDigits AÇIK: Node ile
  *  Chrome farklı varsayılan basıp hidrasyonu bozuyordu (CLAUDE.md §10). */
-const CELL_NUM = new Intl.NumberFormat('tr-TR', { notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1 })
+const CELL_NUM = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 })
 import { cn } from '@/lib/utils'
 
 type Item = { id: string; amount: number; category: string; description: string | null; date: string }

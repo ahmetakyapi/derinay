@@ -192,7 +192,7 @@ export default async function ClientFilePrintPage({
                 <div key={n.id} className="break-inside-avoid rounded-lg border border-slate-100 p-3.5">
                   <p className="mb-1 text-xs text-slate-500 dark:text-slate-400">
                     {formatDateTimeLong(String(n.createdAt))} · {NOTE_KIND_LABEL[n.kind]}
-                    {n.mood ? ` · duygu: ${MOOD_LABEL[n.mood]}` : ''}
+                    {n.mood ? ` · ruh hali: ${MOOD_LABEL[n.mood]}` : ''}
                   </p>
                   {n.title && <p className="wrap-break-word font-semibold">{n.title}</p>}
                   <p className="mt-0.5 whitespace-pre-wrap wrap-break-word text-sm leading-6 text-slate-700">{n.body}</p>

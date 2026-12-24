@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { formatTRY } from '@/lib/format'
+import { formatTRY, formatAxisTRY } from '@/lib/format'
 import { CHART } from '@/lib/palette'
 import { useMounted } from '@/hooks/useMounted'
 
@@ -28,8 +28,8 @@ export function MonthlyBar({ data }: { data: Point[] }) {
           tick={{ fill: CHART.axis, fontSize: 12 }}
           axisLine={false}
           tickLine={false}
-          width={56}
-          tickFormatter={(v) => formatTRY(v, { compact: true })}
+          width={68}
+          tickFormatter={formatAxisTRY}
         />
         <Tooltip
           formatter={(v: number) => [formatTRY(v), 'Net']}

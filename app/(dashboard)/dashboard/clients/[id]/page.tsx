@@ -51,7 +51,7 @@ import {
   CLIENT_COLOR_BG,
 } from '@/lib/constants'
 import { BloomArt } from '@/components/art/BloomArt'
-import { formatTRY, formatDate, formatDateShort, formatDateTime, formatDayMonth, durationSince } from '@/lib/format'
+import { formatTRY, formatDate, formatDateShort, formatDateTime, formatDayMonth, durationSince, wallClockNow } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 export const metadata = { title: 'Danışan Dosyası' }
@@ -104,13 +104,13 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
         </div>
 
         <div className="px-5 pb-5 sm:px-6">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
             {/* Avatar + kimlik */}
-            <div className="flex items-end gap-4">
-              <div className="-mt-14 shrink-0 rounded-[1.15rem] bg-(--bg) p-1 shadow-xl shadow-black/10">
+            <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:gap-5">
+              <div className="relative -mt-14 self-start shrink-0 rounded-[1.15rem] bg-(--bg) p-1 shadow-xl shadow-black/10">
                 <Avatar name={client.name} color={client.colorTag} src={client.avatarUrl} size="xl" />
               </div>
-              <div className="min-w-0 pb-0.5">
+              <div className="min-w-0 sm:pt-3">
                 <h1 className="sensitive truncate font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[1.7rem]">
                   {client.name}
                 </h1>
@@ -167,7 +167,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
             </div>
 
             {/* Aksiyonlar — birincil makbuz + ikincil ikon kümesi */}
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <div className="flex shrink-0 flex-wrap items-center gap-2 xl:pt-4">
               <NewInvoiceDialog clients={[]} fixedClientId={client.id} defaultKdvRate={taxRates.kdvRate} defaultStopajRate={taxRates.stopajRate} />
               <NewPaymentDialog clients={[]} fixedClientId={client.id} />
               <div className="flex items-center gap-1.5 rounded-xl border border-slate-500/15 bg-slate-500/3 p-1">
@@ -227,7 +227,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
         goals={goals}
         scores={scores}
         packagePurchase={activePackage?.purchaseDate}
-        now={new Date().toISOString()}
+        now={wallClockNow().toISOString()}
       />
 
       {/* Seans Paketi — ön ödemeli kullanım takibi */}
@@ -272,7 +272,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
               <span>{formatDate(activePackage.purchaseDate)} tarihli</span>
               {(pkgLow || pkgDone) && (
                 <span className={cn('font-semibold', pkgDone ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400')}>
-                  {pkgDone ? 'Paket tamamlandı — yenile' : 'Paket bitmek üzere'}
+                  {pkgDone ? 'Paket bitti, yenilemek ister misin?' : 'Paket bitmek üzere'}
                 </span>
               )}
             </div>
@@ -481,7 +481,7 @@ export default async function ClientDetailPage({ params: paramsPromise }: { para
               </ul>
             ) : (
               <p className="py-3 text-sm text-slate-500 dark:text-slate-400">
-                Belge bağlantısı yok. Onam formu, test veya rapor bağlantısını ekle — dosya kendi deponda kalır.
+                Belge bağlantısı yok. Onam formu, test veya rapor bağlantısını ekle. Dosya kendi deponda kalır.
               </p>
             )}
           </section>

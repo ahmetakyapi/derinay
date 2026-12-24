@@ -78,31 +78,31 @@ export function StatCard({
       className={cn(
         'stat-rise glass group relative overflow-hidden rounded-2xl p-4 sm:p-5',
         // Üstüne gelince kart hafifçe kalkar, köşedeki renk hâlesi büyür
-        'transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-2xl',
+        'transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-xl',
         'before:pointer-events-none before:absolute before:-right-8 before:-top-8 before:h-28 before:w-28 before:rounded-full before:blur-2xl before:content-[""]',
         'before:transition-transform before:duration-700 before:ease-[cubic-bezier(0.16,1,0.3,1)] hover:before:scale-[2.2]',
         a.glow,
       )}
     >
-      <div className="relative z-10 flex items-start justify-between">
-        <div>
-          <p className="text-[13px] font-medium text-slate-600 dark:text-slate-400">
-            {label}
-          </p>
-          {/* sensitive: gizlilik modunda tutarlar da bulanır */}
-          {/* font-mono ŞART: display ailesinin ₺ glifi yanlış (bkz. globals.css) */}
-          <p className="sensitive mt-2 font-mono text-[1.3rem] font-bold leading-none tracking-tight tabular-nums text-slate-900 dark:text-white sm:text-[1.6rem]">
-            {roll ? <RollingNumber value={value} /> : value}
-          </p>
+      {/* İkon ETİKETİN yanında, tutarın değil: telefonda iki sütunlu rafta
+          "₺25.500,00" ikonun altına giriyor ve son hanesi okunmuyordu. */}
+      <div className="relative z-10">
+        <div className="flex items-center justify-between gap-2">
+          <p className="min-w-0 truncate text-[13px] font-medium text-slate-600 dark:text-slate-400">{label}</p>
+          <span
+            className={cn(
+              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-110 sm:h-9 sm:w-9 sm:rounded-xl [&>svg]:h-4 [&>svg]:w-4 sm:[&>svg]:h-[18px] sm:[&>svg]:w-[18px]',
+              a.icon,
+            )}
+          >
+            {icon}
+          </span>
         </div>
-        <span
-          className={cn(
-            'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6 group-hover:scale-110 sm:h-10 sm:w-10',
-            a.icon,
-          )}
-        >
-          {icon}
-        </span>
+        {/* sensitive: gizlilik modunda tutarlar da bulanır */}
+        {/* font-mono ŞART: display ailesinin ₺ glifi yanlış (bkz. globals.css) */}
+        <p className="sensitive mt-2 whitespace-nowrap font-mono text-[clamp(1.05rem,5vw,1.3rem)] font-bold leading-none tracking-tight tabular-nums text-slate-900 dark:text-white sm:mt-2.5 sm:text-[1.6rem]">
+          {roll ? <RollingNumber value={value} /> : value}
+        </p>
       </div>
 
       {(change !== undefined && change !== null) || hint ? (
@@ -129,8 +129,8 @@ export function StatCard({
               values={trend.values}
               title={trend.title}
               width={72}
-              height={24}
-              className={cn('ml-auto hidden shrink-0 sm:block', INK[accent])}
+              height={30}
+              className={cn('-my-1 ml-auto hidden shrink-0 sm:block', INK[accent])}
             />
           )}
         </div>

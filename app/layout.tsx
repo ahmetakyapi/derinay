@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   // metadataBase — OG/canonical URL'lerin mutlak çözülmesi için (prod uyarısını da susturur)
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'),
   title: {
-    default: 'Derinay — Psikologlar için finans & danışan takibi',
+    default: 'Derinay · Psikologlar İçin Danışan ve Finans Takibi',
     template: '%s · Derinay',
   },
   description:

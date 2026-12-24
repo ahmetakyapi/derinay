@@ -44,7 +44,7 @@ export function NewScoreDialog({ clientId, lastLabel }: { clientId: string; last
         <Plus className="h-3.5 w-3.5" /> Ölçüm Ekle
       </button>
 
-      <Modal open={open} onClose={() => setOpen(false)} title="İlerleme Ölçümü" description="Bir ölçek puanı kaydet — zaman içindeki değişimi izle">
+      <Modal open={open} onClose={() => setOpen(false)} title="İlerleme Ölçümü" description="Bir ölçek puanı kaydet, zaman içindeki değişimi izle.">
         <form onSubmit={onSubmit} className="space-y-4">
           <Field label="Ölçek / Ölçüm">
             <Input name="label" required list="score-labels" autoComplete="off" defaultValue={lastLabel ?? ''} placeholder="İyilik hali" />

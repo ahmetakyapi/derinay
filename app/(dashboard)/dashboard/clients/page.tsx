@@ -109,27 +109,40 @@ export default async function ClientsPage({
               href={`/dashboard/clients/${c.id}`}
               className="glass group flex flex-col rounded-2xl p-5 transition-all hover:-translate-y-1 hover:shadow-xl"
             >
-              <div className="flex items-start justify-between">
+              <div className="flex items-start gap-3.5">
                 <Avatar name={c.name} color={c.colorTag} src={c.avatarUrl} size="lg" />
-                <div className="flex items-center gap-1.5">
-                  {!c.consentGiven && c.status === 'active' && (
-                    <span
-                      title="KVKK onamı eksik"
-                      className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500/12 text-amber-600 dark:text-amber-400"
-                    >
-                      <ShieldAlert className="h-3.5 w-3.5" aria-hidden />
-                      {/* title dokunmatikte görünmez, ekran okuyucuda güvenilmez */}
-                      <span className="sr-only">KVKK onamı eksik</span>
-                    </span>
-                  )}
-                  <ChevronRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+                <div className="min-w-0 flex-1 pt-0.5">
+                  <h3 className="sensitive truncate font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-white">{c.name}</h3>
+                  <p className="sensitive truncate text-[13px] text-slate-500 dark:text-slate-400">{c.email || c.phone || 'İletişim bilgisi yok'}</p>
                 </div>
+                {!c.consentGiven && c.status === 'active' && (
+                  <span
+                    title="KVKK onamı eksik"
+                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500/12 text-amber-600 dark:text-amber-400"
+                  >
+                    <ShieldAlert className="h-3.5 w-3.5" aria-hidden />
+                    {/* title dokunmatikte görünmez, ekran okuyucuda güvenilmez */}
+                    <span className="sr-only">KVKK onamı eksik</span>
+                  </span>
+                )}
               </div>
-              <h3 className="sensitive mt-3 truncate font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-white">{c.name}</h3>
-              <p className="sensitive truncate text-xs text-slate-500 dark:text-slate-400">{c.email || c.phone || '—'}</p>
+
+              {/* Kartın asıl cevabı: bu danışan bir daha ne zaman geliyor? */}
+              <div className="mt-4 flex items-center gap-2.5 rounded-xl bg-slate-500/6 px-3 py-2.5">
+                <CalendarClock className={cn('h-4 w-4 shrink-0', c.nextSession ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-400')} />
+                {c.nextSession ? (
+                  <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                    <span className="font-normal text-slate-500 dark:text-slate-400">Sıradaki </span>
+                    {formatDateTime(c.nextSession)}
+                  </span>
+                ) : (
+                  <span className="text-sm text-slate-500 dark:text-slate-400">Planlı seans yok</span>
+                )}
+                <ChevronRight className="ml-auto h-4 w-4 text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </div>
 
               {c.tags.length > 0 && (
-                <div className="mt-2.5 flex flex-wrap gap-1">
+                <div className="mt-3 flex flex-wrap gap-1">
                   {c.tags.slice(0, 3).map((t) => (
                     <span key={t} className="rounded-full bg-indigo-500/8 px-2 py-0.5 text-xs font-semibold text-indigo-700/80 dark:bg-indigo-400/10 dark:text-indigo-300/90">
                       #{t}
@@ -143,23 +156,10 @@ export default async function ClientsPage({
 
               {/* mt-auto: etiketi olmayan kartta da durum + sonraki seans satırı
                   kartın dibine oturur; aynı sıradaki kartların alt çizgileri hizalanır */}
-              <div className="mt-auto flex items-center justify-between pt-4">
+              <div className="mt-auto flex items-center gap-2.5 pt-4 text-[13px] text-slate-500 dark:text-slate-400">
                 <StatusBadge label={CLIENT_STATUS_LABEL[c.status]} tone={STATUS_TONE[c.status]} />
-                <span className="text-xs text-slate-500 dark:text-slate-400">{durationSince(c.startDate)}</span>
-              </div>
-
-              <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-500/10 pt-3 text-xs text-slate-500 dark:text-slate-400">
-                <span className="min-w-0 truncate">
-                  {c.nextSession ? (
-                    <span className="flex items-center gap-1 font-medium text-indigo-600 dark:text-indigo-300">
-                      <CalendarClock className="h-3.5 w-3.5 shrink-0" />
-                      {formatDateTime(c.nextSession)}
-                    </span>
-                  ) : (
-                    <span className="text-slate-500 dark:text-slate-400">Planlı seans yok</span>
-                  )}
-                </span>
-                <span className="sensitive shrink-0 font-mono font-semibold tabular-nums text-slate-700 dark:text-slate-200">{formatTRY(c.sessionFee)}</span>
+                <span>{durationSince(c.startDate)}</span>
+                <span className="sensitive ml-auto shrink-0 font-mono font-semibold tabular-nums text-slate-700 dark:text-slate-200">{formatTRY(c.sessionFee)}</span>
               </div>
             </Link>
           ))}

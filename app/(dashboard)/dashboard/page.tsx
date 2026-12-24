@@ -24,7 +24,8 @@ import {
 import { PageHeader } from '@/components/dashboard/PageHeader'
 import { Avatar } from '@/components/ui/Avatar'
 import { QuickAddMenu } from '@/components/forms/QuickAddMenu'
-import { QuoteCard } from '@/components/dashboard/QuoteCard'
+import { DayHorizon } from '@/components/dashboard/DayHorizon'
+import { ReminderList, type ReminderItem } from '@/components/dashboard/ReminderList'
 import { StatCard } from '@/components/ui/StatCard'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { WeekCalendar } from '@/components/dashboard/WeekCalendar'
@@ -32,7 +33,7 @@ import { AreaTrendChart, CategoryDonut, MonthlyBar } from '@/components/charts/l
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { ReminderButton } from '@/components/clients/ReminderButton'
 import { getDashboard, getWeekSessions, getOutstandingBalances, getUpcomingBirthdays, getDashboardReminders, getReminderConfig, getIncomeGoal, getOwnerIdentity, clientOptions } from '@/lib/queries'
-import { formatTRY, formatDateShort, formatWeekdayLong, pctChange } from '@/lib/format'
+import { formatTRY, formatDateShort, formatMinutes, formatWeekdayLong, pctChange, wallClockNow } from '@/lib/format'
 import { SESSION_STATUS_LABEL, STATUS_TONE } from '@/lib/constants'
 import { greetingNow, quoteOfTheDay } from '@/lib/quotes'
 import { cn } from '@/lib/utils'
@@ -61,13 +62,45 @@ export default async function DashboardPage({
     clientOptions(),
   ])
   const goalPct = incomeGoal > 0 ? Math.min(Math.round((d.kpis.income / incomeGoal) * 100), 100) : 0
-  const reminderCount =
-    rem.missingNotes.length +
-    rem.endingPackages.length +
-    rem.staleScores.length +
-    rem.missingConsent.length +
-    rem.silentClients.length +
-    (rem.backupStale ? 1 : 0)
+  // Hatırlatmalar önem sırasıyla: önce para, sonra danışan, en sonda bakım.
+  const firstNames = (names: string[]) => [...new Set(names)].slice(0, 3).join(', ')
+  const reminders: ReminderItem[] = [
+    out.overdueCount > 0 && {
+      key: 'overdue', icon: AlertTriangle, tone: 'rose', href: '/dashboard/invoices',
+      title: `${out.overdueCount} gecikmiş makbuz`,
+      detail: `Toplam ${formatTRY(out.overdueTotal, { compact: true })}`, sensitive: true,
+    },
+    rem.missingNotes.length > 0 && {
+      key: 'notes', icon: StickyNote, tone: 'amber', href: `/dashboard/clients/${rem.missingNotes[0].clientId}`,
+      title: `${rem.missingNotes.length} seansın notu eksik`,
+      detail: firstNames(rem.missingNotes.map((m) => m.clientName)), sensitive: true,
+    },
+    rem.endingPackages.length > 0 && {
+      key: 'packages', icon: Package, tone: 'rose', href: `/dashboard/clients/${rem.endingPackages[0].clientId}`,
+      title: `${rem.endingPackages.length} danışanın paketi bitiyor`,
+      detail: rem.endingPackages.slice(0, 3).map((p) => `${p.clientName} (${p.remaining} seans)`).join(', '), sensitive: true,
+    },
+    rem.silentClients.length > 0 && {
+      key: 'silent', icon: UserMinus, tone: 'amber', href: `/dashboard/clients/${rem.silentClients[0].clientId}`,
+      title: `${rem.silentClients.length} danışan bir süredir gelmiyor`,
+      detail: rem.silentClients.slice(0, 3).map((c) => `${c.clientName} (${c.daysSince} gün)`).join(', '), sensitive: true,
+    },
+    rem.staleScores.length > 0 && {
+      key: 'scores', icon: Activity, tone: 'emerald', href: `/dashboard/clients/${rem.staleScores[0].clientId}`,
+      title: `${rem.staleScores.length} danışanda ölçüm zamanı`,
+      detail: rem.staleScores.slice(0, 3).map((x) => `${x.clientName} (${x.daysSince} gün)`).join(', '), sensitive: true,
+    },
+    rem.missingConsent.length > 0 && {
+      key: 'consent', icon: ShieldAlert, tone: 'sky', href: `/dashboard/clients/${rem.missingConsent[0].clientId}`,
+      title: `${rem.missingConsent.length} danışanda onam eksik`,
+      detail: firstNames(rem.missingConsent.map((c) => c.clientName)), sensitive: true,
+    },
+    rem.backupStale && {
+      key: 'backup', icon: DatabaseBackup, tone: 'violet', href: '/dashboard/backup',
+      title: 'Yedek alma zamanı',
+      detail: rem.backupStale.daysAgo === null ? 'Henüz hiç tam yedek alınmadı' : `Son yedek ${rem.backupStale.daysAgo} gün önce`,
+    },
+  ].filter((r) => !!r) as ReminderItem[]
   const k = d.kpis
   const weekTotal = week.days.reduce((s, day) => s + day.items.length, 0)
   const weekRange = `${formatDateShort(week.days[0].key)} – ${formatDateShort(week.days[6].key)}`
@@ -75,8 +108,9 @@ export default async function DashboardPage({
   const quote = quoteOfTheDay()
 
   // Bugünün akışı: süren seans ışık kenarı alır, sıradaki "N dk sonra" der.
-  // Saat dilimi bağımsız: ISO anlarını karşılaştırır.
-  const nowMs = new Date().getTime()
+  // `now` İstanbul duvar saati (bkz. wallClockNow); seans saatleriyle aynı eksende.
+  const now = wallClockNow()
+  const nowMs = now.getTime()
   const startOf = (s: { dateIso: string }) => new Date(s.dateIso).getTime()
   const live = rem.todaySessions.find(
     (s) => s.status !== 'cancelled' && s.status !== 'no_show' && startOf(s) <= nowMs && nowMs < startOf(s) + s.durationMin * 60_000,
@@ -97,32 +131,99 @@ export default async function DashboardPage({
             greetingNow()
           )
         }
-        subtitle={`${formatWeekdayLong(new Date())} · ${d.activeClientCount} Aktif Danışan · Bu Hafta ${weekTotal} Seans`}
+        subtitle={`${formatWeekdayLong(now)} · ${d.activeClientCount} Aktif Danışan · Bu Hafta ${weekTotal} Seans`}
         action={<QuickAddMenu clients={clients} />}
       />
 
-      {/* Günün Sözü — üstte, vurgulu bant */}
-      <QuoteCard quote={quote} />
+      <DayHorizon sessions={rem.todaySessions} now={now} live={live} next={next} quote={quote} weekCount={weekTotal} />
 
-      {/* Gecikmiş fatura uyarısı */}
-      {out.overdueCount > 0 && (
-        <Link
-          href="/dashboard/invoices"
-          className="mb-6 flex items-center gap-3 rounded-2xl border border-rose-500/25 bg-rose-500/[0.07] px-4 py-3 transition-colors hover:border-rose-500/40"
-        >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400">
-            <AlertTriangle className="h-4 w-4" />
-          </span>
-          <p className="min-w-0 flex-1 text-sm text-slate-700 dark:text-slate-200">
-            <span className="font-bold">{out.overdueCount} gecikmiş makbuz</span>
-            <span className="text-slate-500 dark:text-slate-400"> · toplam </span>
-            <span className="sensitive font-mono font-semibold tabular-nums text-rose-600 dark:text-rose-400">
-              {formatTRY(out.overdueTotal, { compact: true })}
-            </span>
-          </p>
-          <span className="shrink-0 text-xs font-semibold text-rose-600 dark:text-rose-400">İncele →</span>
-        </Link>
-      )}
+      {/* Bugün + Hatırlatmalar */}
+      <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {/* Bugünkü program */}
+        <section className="glass rounded-2xl p-5">
+          <h2 className="mb-4 flex items-center gap-2 text-[15px] font-semibold text-slate-700 dark:text-slate-200">
+            <CalendarClock className="h-4 w-4 text-indigo-500 dark:text-indigo-400" /> Bugün
+          </h2>
+          {rem.todaySessions.length ? (
+            <ul className="space-y-2">
+              {rem.todaySessions.map((s) => (
+                <li
+                  key={s.id}
+                  className={cn(
+                    'group flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors',
+                    s.id === live?.id
+                      ? 'beam border-indigo-500/25 bg-indigo-500/6'
+                      : s.id === next?.id
+                        ? 'border-indigo-500/25 border-dashed hover:border-indigo-500/45'
+                        : 'border-slate-500/10 hover:border-indigo-500/40',
+                  )}
+                >
+                  <span className="w-10 shrink-0 font-mono text-xs font-bold text-slate-500 dark:text-slate-400">{s.time}</span>
+                  <Avatar name={s.clientName} color={s.colorTag} src={s.avatarUrl} size="sm" />
+                  {/* Kalan süre adın ALTINDA: yanında dururken telefonda adı tamamen ekrandan siliyordu */}
+                  <span className="min-w-0 flex-1 text-sm font-medium leading-tight text-slate-800 dark:text-slate-100">
+                    {s.clientId ? (
+                      <Link href={`/dashboard/clients/${s.clientId}`} className="sensitive block truncate transition-colors hover:text-indigo-600 dark:hover:text-indigo-300">
+                        {s.clientName}
+                      </Link>
+                    ) : (
+                      <span className="sensitive block truncate">{s.clientName}</span>
+                    )}
+                    {s.id === next?.id && (
+                      <span className="mt-0.5 block truncate text-xs text-indigo-700 dark:text-indigo-300">{formatMinutes(untilNext)} sonra</span>
+                    )}
+                  </span>
+                  {s.id === live?.id && (
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                      <span className="relative flex h-2 w-2">
+                        <span className="absolute inset-0 animate-ping rounded-full bg-indigo-500/60 motion-reduce:hidden" />
+                        <span className="relative h-2 w-2 rounded-full bg-indigo-500" />
+                      </span>
+                      Şu An
+                    </span>
+                  )}
+                  {s.status === 'scheduled' && (
+                    <ReminderButton clientName={s.clientName} phone={s.clientPhone} date={s.dateIso} template={reminder.template} therapist={reminder.therapist} />
+                  )}
+                  {/* Telefonda planlı seansın rozeti gizli: hatırlatma düğmesi zaten onu söylüyor, yer ada kalır */}
+                  <StatusBadge label={SESSION_STATUS_LABEL[s.status]} tone={STATUS_TONE[s.status]} className={cn('shrink-0', s.status === 'scheduled' && 'max-sm:hidden')} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">Bugün planlı seans yok.</p>
+          )}
+
+          {/* Yarın — tek tık WhatsApp hatırlatması (no-show kıran ritüel) */}
+          {rem.tomorrowSessions.length > 0 && (
+            <div className="mt-4 border-t border-slate-500/10 pt-3.5">
+              <p className="mb-2 text-[13px] font-medium text-slate-600 dark:text-slate-400">
+                Yarın · Hatırlatma Gönder
+              </p>
+              <ul className="space-y-1.5">
+                {rem.tomorrowSessions.map((s) => (
+                  <li key={s.id} className="flex items-center gap-2.5 rounded-lg px-1.5 py-1">
+                    <span className="w-11 shrink-0 font-mono text-xs font-bold text-slate-500 dark:text-slate-400">{s.time}</span>
+                    <span className="sensitive min-w-0 flex-1 truncate text-[13px] text-slate-600 dark:text-slate-300">{s.clientName}</span>
+                    <ReminderButton clientName={s.clientName} phone={s.clientPhone} date={s.dateIso} template={reminder.template} therapist={reminder.therapist} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+
+        {/* Hatırlatmalar */}
+        <section className="glass flex flex-col rounded-2xl p-5">
+          <h2 className="mb-4 flex items-center justify-between text-[15px] font-semibold text-slate-700 dark:text-slate-200">
+            <span className="flex items-center gap-2"><Activity className="h-4 w-4 text-amber-500 dark:text-amber-400" /> Hatırlatmalar</span>
+            {reminders.length > 0 && (
+              <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-300">{reminders.length}</span>
+            )}
+          </h2>
+          <ReminderList items={reminders} />
+        </section>
+      </div>
 
       {/* Yaklaşan doğum günleri — sıcak hatırlatma */}
       {birthdays.length > 0 && (
@@ -135,7 +236,7 @@ export default async function DashboardPage({
               </span>
               <div className="leading-tight">
                 <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Yaklaşan Doğum Günü</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Küçük bir mesaj sevindirir 🌿</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Küçük bir mesaj sevindirir.</p>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -153,7 +254,7 @@ export default async function DashboardPage({
                       ? 'bg-amber-500 text-white'
                       : 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
                   )}>
-                    {b.daysUntil === 0 ? 'bugün 🎂' : b.daysUntil === 1 ? 'yarın' : `${b.daysUntil} gün`}
+                    {b.daysUntil === 0 ? 'bugün' : b.daysUntil === 1 ? 'yarın' : `${b.daysUntil} gün`}
                   </span>
                 </Link>
               ))}
@@ -177,7 +278,7 @@ export default async function DashboardPage({
           icon={<TrendingUp className="h-5 w-5" />}
           accent="emerald"
           change={pctChange(k.income, k.prevIncome)}
-          hint="geçen aya göre"
+          hint="geçen aydan"
         />
         <StatCard
           label="Aylık Gider"
@@ -188,7 +289,7 @@ export default async function DashboardPage({
           accent="rose"
           change={pctChange(k.expense, k.prevExpense)}
           goodDirection="down"
-          hint="geçen aya göre"
+          hint="geçen aydan"
         />
         <StatCard
           label="Net Kâr"
@@ -198,7 +299,7 @@ export default async function DashboardPage({
           icon={<Wallet className="h-5 w-5" />}
           accent="indigo"
           change={pctChange(k.net, k.prevNet)}
-          hint="geçen aya göre"
+          hint="geçen aydan"
         />
         <StatCard
           label="Ödenecek Vergi"
@@ -206,7 +307,7 @@ export default async function DashboardPage({
           roll
           icon={<Landmark className="h-5 w-5" />}
           accent="amber"
-          hint={`KDV ${formatTRY(d.tax.kdvPayable, { compact: true })} + gelir v.`}
+          hint="KDV ve gelir vergisi"
         />
       </div>
 
@@ -242,7 +343,7 @@ export default async function DashboardPage({
           </div>
           {goalPct >= 100 && (
             <p className="mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              Hedef tamamlandı — harika bir ay ✨
+              Bu ayın hedefi tamamlandı.
             </p>
           )}
         </div>
@@ -285,185 +386,6 @@ export default async function DashboardPage({
         </div>
         <WeekCalendar days={week.days} todayKey={week.todayKey} />
       </section>
-
-      {/* Bugün + Hatırlatmalar */}
-      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {/* Bugünkü program */}
-        <section className="glass rounded-2xl p-5">
-          <h2 className="mb-4 flex items-center gap-2 text-[15px] font-semibold text-slate-700 dark:text-slate-200">
-            <CalendarClock className="h-4 w-4 text-indigo-500 dark:text-indigo-400" /> Bugün
-          </h2>
-          {rem.todaySessions.length ? (
-            <ul className="space-y-2">
-              {rem.todaySessions.map((s) => (
-                <li
-                  key={s.id}
-                  className={cn(
-                    'group flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors',
-                    s.id === live?.id
-                      ? 'beam border-indigo-500/25 bg-indigo-500/6'
-                      : s.id === next?.id
-                        ? 'border-indigo-500/25 border-dashed hover:border-indigo-500/45'
-                        : 'border-slate-500/10 hover:border-indigo-500/40',
-                  )}
-                >
-                  <span className="w-10 shrink-0 font-mono text-xs font-bold text-slate-500 dark:text-slate-400">{s.time}</span>
-                  <Avatar name={s.clientName} color={s.colorTag} src={s.avatarUrl} size="sm" />
-                  {s.clientId ? (
-                    <Link
-                      href={`/dashboard/clients/${s.clientId}`}
-                      className="min-w-0 flex-1 truncate text-sm font-medium text-slate-800 transition-colors hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-300"
-                    >
-                      <span className="sensitive">{s.clientName}</span>
-                    </Link>
-                  ) : (
-                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-800 dark:text-slate-100">
-                      <span className="sensitive">{s.clientName}</span>
-                    </span>
-                  )}
-                  {s.id === live?.id && (
-                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
-                      <span className="relative flex h-2 w-2">
-                        <span className="absolute inset-0 animate-ping rounded-full bg-indigo-500/60 motion-reduce:hidden" />
-                        <span className="relative h-2 w-2 rounded-full bg-indigo-500" />
-                      </span>
-                      Şu An
-                    </span>
-                  )}
-                  {s.id === next?.id && (
-                    <span className="shrink-0 font-mono text-xs font-medium text-indigo-700 dark:text-indigo-300">
-                      {untilNext < 60 ? `${untilNext} dk sonra` : `${Math.floor(untilNext / 60)} sa ${untilNext % 60} dk sonra`}
-                    </span>
-                  )}
-                  {s.status === 'scheduled' && (
-                    <ReminderButton clientName={s.clientName} phone={s.clientPhone} date={s.dateIso} template={reminder.template} therapist={reminder.therapist} />
-                  )}
-                  <StatusBadge label={SESSION_STATUS_LABEL[s.status]} tone={STATUS_TONE[s.status]} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">Bugün planlı seans yok — sakin bir gün ✨</p>
-          )}
-
-          {/* Yarın — tek tık WhatsApp hatırlatması (no-show kıran ritüel) */}
-          {rem.tomorrowSessions.length > 0 && (
-            <div className="mt-4 border-t border-slate-500/10 pt-3.5">
-              <p className="mb-2 text-[13px] font-medium text-slate-600 dark:text-slate-400">
-                Yarın · Hatırlatma Gönder
-              </p>
-              <ul className="space-y-1.5">
-                {rem.tomorrowSessions.map((s) => (
-                  <li key={s.id} className="flex items-center gap-2.5 rounded-lg px-1.5 py-1">
-                    <span className="w-11 shrink-0 font-mono text-xs font-bold text-slate-500 dark:text-slate-400">{s.time}</span>
-                    <span className="sensitive min-w-0 flex-1 truncate text-[13px] text-slate-600 dark:text-slate-300">{s.clientName}</span>
-                    <ReminderButton clientName={s.clientName} phone={s.clientPhone} date={s.dateIso} template={reminder.template} therapist={reminder.therapist} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
-
-        {/* Hatırlatmalar */}
-        <section className="glass rounded-2xl p-5">
-          <h2 className="mb-4 flex items-center justify-between text-[15px] font-semibold text-slate-700 dark:text-slate-200">
-            <span className="flex items-center gap-2"><Activity className="h-4 w-4 text-amber-500 dark:text-amber-400" /> Hatırlatmalar</span>
-            {reminderCount > 0 && (
-              <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-300">{reminderCount}</span>
-            )}
-          </h2>
-          {reminderCount ? (
-            <ul className="space-y-2">
-              {rem.missingNotes.length > 0 && (
-                <li>
-                  <Link href={`/dashboard/clients/${rem.missingNotes[0].clientId}`} className="flex items-center gap-3 rounded-xl border border-slate-500/10 px-3 py-2.5 transition-all hover:border-amber-500/40">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400"><StickyNote className="h-4 w-4" /></span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{rem.missingNotes.length} seansın notu eksik</p>
-                      <p className="sensitive truncate text-xs text-slate-500 dark:text-slate-400">{[...new Set(rem.missingNotes.map((m) => m.clientName))].slice(0, 3).join(', ')}</p>
-                    </div>
-                    <span className="shrink-0 text-xs font-semibold text-amber-600 dark:text-amber-400">→</span>
-                  </Link>
-                </li>
-              )}
-              {rem.endingPackages.length > 0 && (
-                <li>
-                  <Link href={`/dashboard/clients/${rem.endingPackages[0].clientId}`} className="flex items-center gap-3 rounded-xl border border-slate-500/10 px-3 py-2.5 transition-all hover:border-rose-500/40">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400"><Package className="h-4 w-4" /></span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{rem.endingPackages.length} danışanın paketi bitiyor</p>
-                      <p className="sensitive truncate text-xs text-slate-500 dark:text-slate-400">{rem.endingPackages.slice(0, 3).map((p) => `${p.clientName} (${p.remaining})`).join(', ')}</p>
-                    </div>
-                    <span className="shrink-0 text-xs font-semibold text-rose-600 dark:text-rose-400">→</span>
-                  </Link>
-                </li>
-              )}
-              {rem.staleScores.length > 0 && (
-                <li>
-                  <Link href={`/dashboard/clients/${rem.staleScores[0].clientId}`} className="flex items-center gap-3 rounded-xl border border-slate-500/10 px-3 py-2.5 transition-all hover:border-emerald-500/40">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><Activity className="h-4 w-4" /></span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{rem.staleScores.length} danışanda ölçüm zamanı</p>
-                      <p className="sensitive truncate text-xs text-slate-500 dark:text-slate-400">{rem.staleScores.slice(0, 3).map((s) => `${s.clientName} (${s.daysSince}g)`).join(', ')}</p>
-                    </div>
-                    <span className="shrink-0 text-xs font-semibold text-emerald-600 dark:text-emerald-400">→</span>
-                  </Link>
-                </li>
-              )}
-              {rem.missingConsent.length > 0 && (
-                <li>
-                  <Link href={`/dashboard/clients/${rem.missingConsent[0].clientId}`} className="flex items-center gap-3 rounded-xl border border-slate-500/10 px-3 py-2.5 transition-all hover:border-sky-500/40">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400"><ShieldAlert className="h-4 w-4" /></span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{rem.missingConsent.length} danışanda onam eksik</p>
-                      <p className="sensitive truncate text-xs text-slate-500 dark:text-slate-400">{rem.missingConsent.slice(0, 3).map((c) => c.clientName).join(', ')}</p>
-                    </div>
-                    <span className="shrink-0 text-xs font-semibold text-sky-600 dark:text-sky-400">→</span>
-                  </Link>
-                </li>
-              )}
-              {rem.silentClients.length > 0 && (
-                <li>
-                  <Link
-                    href={`/dashboard/clients/${rem.silentClients[0].clientId}`}
-                    className="flex items-center gap-3 rounded-xl border border-slate-500/10 px-3 py-2.5 transition-all hover:border-amber-500/40"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                      <UserMinus className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                        {rem.silentClients.length} danışan bir süredir gelmiyor
-                      </p>
-                      <p className="sensitive truncate text-xs text-slate-500 dark:text-slate-400">
-                        {rem.silentClients.slice(0, 3).map((c) => `${c.clientName} (${c.daysSince}g)`).join(', ')}
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-xs font-semibold text-amber-600 dark:text-amber-400">→</span>
-                  </Link>
-                </li>
-              )}
-              {rem.backupStale && (
-                <li>
-                  <Link href="/dashboard/backup" className="flex items-center gap-3 rounded-xl border border-slate-500/10 px-3 py-2.5 transition-all hover:border-violet-500/40">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400"><DatabaseBackup className="h-4 w-4" /></span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">Yedek alma zamanı</p>
-                      <p className="truncate text-xs text-slate-500 dark:text-slate-400">
-                        {rem.backupStale.daysAgo === null ? 'henüz hiç tam yedek alınmadı' : `son yedek ${rem.backupStale.daysAgo} gün önce`}
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-xs font-semibold text-violet-600 dark:text-violet-400">→</span>
-                  </Link>
-                </li>
-              )}
-            </ul>
-          ) : (
-            <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">Her şey güncel — defter temiz ✨</p>
-          )}
-        </section>
-      </div>
 
       {/* Grafikler */}
       <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -555,7 +477,7 @@ export default async function DashboardPage({
         </h2>
         {out.balances.length ? (
           <>
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={cn('grid grid-cols-1 gap-2.5 sm:grid-cols-2', out.balances.length % 3 === 0 && 'lg:grid-cols-3')}>
               {out.balances.map((b) => (
                 <div
                   key={b.id}
@@ -605,7 +527,7 @@ export default async function DashboardPage({
           </>
         ) : (
           <p className="py-4 text-center text-sm text-slate-500 dark:text-slate-400">
-            Tüm tahsilatlar tamamlandı — defter temiz ✨
+            Bekleyen tahsilat yok.
           </p>
         )}
       </section>

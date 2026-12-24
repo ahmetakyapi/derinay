@@ -4,22 +4,22 @@ import { LOCALE, CURRENCY } from './constants'
 export function formatTRY(value: number | string, opts?: { compact?: boolean }): string {
   const n = typeof value === 'string' ? Number(value) : value
   if (opts?.compact && Math.abs(n) >= 1000) {
-    return new Intl.NumberFormat(LOCALE, {
-      style: 'currency',
-      currency: CURRENCY,
-      notation: 'compact',
-      // minimumFractionDigits AÇIKÇA 0: verilmezse varsayılan motora göre
-      // değişiyor — sunucudaki Node 1000'i "1,0 B ₺", Chrome "1 B ₺" yazıyordu.
-      // İstemci bileşeninde (Kişisel takvim) bu hidrasyon hatası üretiyordu.
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 1,
-    }).format(n)
+    // "₺16 B" DEĞİL: `B` Türkçede "bin" mi "billion" mı belirsizdi ve mono
+    // yüzde iki rakam yuvası boşlukla ayrı duruyordu. Birim açık yazılır.
+    const [unit, word] = Math.abs(n) >= 999_950 ? [1_000_000, 'mn'] : [1000, 'bin']
+    const short = new Intl.NumberFormat(LOCALE, { minimumFractionDigits: 0, maximumFractionDigits: 1 }).format(Math.abs(n) / unit)
+    return `${n < 0 ? '-' : ''}₺${short} ${word}`
   }
   return new Intl.NumberFormat(LOCALE, {
     style: 'currency',
     currency: CURRENCY,
     maximumFractionDigits: 2,
   }).format(n)
+}
+
+/** Grafik ekseni: "₺22,5 bin" — boşluk bölünmez (SVG etiketi iki satıra kırılıyordu), sıfır kuruşsuz */
+export function formatAxisTRY(value: number): string {
+  return value === 0 ? '₺0' : formatTRY(value, { compact: true }).replace(' ', '\u00a0').replace(/,00$/, '')
 }
 
 /** "15 Mart 2026" */
@@ -120,4 +120,30 @@ export function durationSince(start: Date | string): string {
 export function pctChange(current: number, previous: number): number | null {
   if (previous === 0) return null
   return ((current - previous) / Math.abs(previous)) * 100
+}
+
+/**
+ * İstanbul duvar saati, sunucunun yerel saatiyle kurulmuş `Date` olarak.
+ *
+ * Seans saatleri formdan "2026-12-24T17:00" olarak gelir ve sunucunun yerel
+ * saatinde yorumlanır (Vercel'de UTC): kayıt 17:00 yazar, 17:00 okunur. Ama
+ * `new Date()` gerçek andır; UTC sunucuda seansla karşılaştırınca "2 saat
+ * sonra" 5 saat görünüyordu. "Şu an"ı seansla karşılaştıran her yer bunu kullanır.
+ */
+export function wallClockNow(at = new Date()): Date {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Europe/Istanbul', hourCycle: 'h23',
+      year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric',
+    }).formatToParts(at).map((x) => [x.type, Number(x.value)]),
+  )
+  return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second)
+}
+
+/** 47 → "47 dk", 128 → "2 sa 8 dk", 120 → "2 sa" */
+export function formatMinutes(total: number): string {
+  const h = Math.floor(total / 60)
+  const min = total % 60
+  if (!h) return `${min} dk`
+  return min ? `${h} sa ${min} dk` : `${h} sa`
 }

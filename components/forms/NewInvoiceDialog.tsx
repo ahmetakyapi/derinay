@@ -68,12 +68,12 @@ export function NewInvoiceDialog({
         <FilePlus className="h-4 w-4" /> {label}
       </button>
 
-      <Modal open={open} onClose={() => setOpen(false)} title="Yeni Makbuz" description="Serbest meslek makbuzu — KDV ve stopaj otomatik hesaplanır">
+      <Modal open={open} onClose={() => setOpen(false)} title="Yeni Makbuz" description="Serbest meslek makbuzu. KDV ve stopaj kendiliğinden hesaplanır.">
         <form onSubmit={onSubmit} className="space-y-4">
           {!fixedClientId && (
             <Field label="Danışan">
               <Select name="clientId" defaultValue="">
-                <option value="">— (genel)</option>
+                <option value="">Genel</option>
                 {clients.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
@@ -164,7 +164,7 @@ export function NewInvoiceDialog({
         open={previewId !== null}
         onClose={() => setPreviewId(null)}
         title="Makbuz Hazır"
-        description="Önizle — istersen PDF olarak kaydet"
+        description="Önizle, istersen PDF olarak kaydet."
         size="2xl"
       >
         {previewId && (
