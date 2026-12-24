@@ -145,7 +145,7 @@ function GalleryWindow({ play, progress }: { play: boolean; progress: MotionValu
       ref={box}
       onPointerMove={onMove}
       onPointerLeave={reset}
-      className="relative mx-auto aspect-4/5 w-full max-w-76 sm:max-w-100 lg:max-w-md"
+      className="relative mx-auto aspect-4/5 w-full max-w-76 sm:max-w-100 lg:max-w-[30rem]"
     >
       {/* Pencerenin arkasındaki altın hâle */}
       <m.div
@@ -159,7 +159,8 @@ function GalleryWindow({ play, progress }: { play: boolean; progress: MotionValu
       {/* Kemer — aşağıdan yukarı perde gibi açılır */}
       <m.div
         initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
-        animate={play ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
+        // Son hâl EKSİ paylı: inset(0) gölgeyi köşeli kesip pencerenin altında kare iz bırakıyordu
+        animate={play ? { clipPath: 'inset(-10% -20% -30% -20%)' } : undefined}
         transition={{ duration: 1.4, ease: EASE_IN_OUT, delay: 0.35 }}
         /* Kemer yarıçapı ÖLÇÜYLE: rounded-t-full (9999px) yazınca tarayıcı tüm köşeleri
            orantılı küçültüyor ve alt köşeler kare kalıyordu. Kutu 4:5 → yatay %50, dikey %40. */
@@ -194,6 +195,20 @@ function GalleryWindow({ play, progress }: { play: boolean; progress: MotionValu
         </m.div>
         </m.div>
 
+        {/* Bulutlar ve kuşlar: yavaş, sessiz; ışık alan kenarları altın */}
+        <div aria-hidden className="absolute inset-x-0 top-[24%] h-[26%]">
+          <span className="cloud absolute left-[-6%] top-[8%] h-[16%] w-[52%] rounded-full bg-linear-to-b from-amber-100/45 to-transparent blur-md" />
+          <span className="cloud absolute right-[-10%] top-[46%] h-[13%] w-[58%] rounded-full bg-linear-to-b from-amber-100/35 to-transparent blur-md [animation-delay:-9s]" />
+        </div>
+        <svg aria-hidden viewBox="0 0 60 24" className="birds absolute left-[56%] top-[26%] w-[18%] text-amber-50/80" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
+          <path d="M2 12q4-6 8 0q4-6 8 0M26 5q3-4.5 6 0q3-4.5 6 0M42 16q3-4.5 6 0q3-4.5 6 0" />
+        </svg>
+        {/* Uzak tepeler — güneş arkalarına iner */}
+        <svg aria-hidden viewBox="0 0 400 100" preserveAspectRatio="none" className="absolute inset-x-0 top-[51%] h-[15.4%] w-full text-indigo-950">
+          <path fill="currentColor" opacity="0.32" d="M0 100V46C46 18 92 22 132 48C172 74 214 78 252 56C292 32 346 14 400 40V100Z" />
+          <path fill="currentColor" opacity="0.6" d="M0 100V74C60 54 112 66 168 84C220 98 268 92 312 76C346 64 374 62 400 70V100Z" />
+        </svg>
+
         {/* Su — ufuk ve yansıma çizgileri */}
         <div className="absolute inset-x-0 bottom-0 top-[66%] bg-linear-to-b from-indigo-950/90 to-indigo-950">
           {[0, 1, 2, 3, 4, 5].map((n) => (
@@ -205,8 +220,10 @@ function GalleryWindow({ play, progress }: { play: boolean; progress: MotionValu
               transition={{ duration: 1.2, ease: EASE_OUT_EXPO, delay: 1.2 + n * 0.08 }}
               // Yatay ortalama `left` ile: Framer'ın scaleX transform'u translate sınıfını ezerdi
               style={{ top: `${10 + n * 14}%`, width: `${46 - n * 6}%`, left: `${27 + n * 3}%` }}
-              className="absolute h-[2px] rounded-full bg-amber-300/50"
-            />
+              className="absolute h-[2px]"
+            >
+              <span className="water-glint block h-full rounded-full bg-amber-300/60" style={{ animationDelay: `${n * -0.8}s` }} />
+            </m.span>
           ))}
         </div>
         {/* Suya düşen ışık sütunu — güneş battıkça uzar */}

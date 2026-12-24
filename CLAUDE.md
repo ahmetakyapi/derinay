@@ -55,6 +55,7 @@ npm run db:dump -- yedek.json      # ham JSON yedek (select *) — şema değiş
 npm run db:restore -- yedek.json   # CLI geri yükleme (tek db.batch)
 npm run db:seed        # demo veri — TÜM tabloları siler; dolu DB'de `-- --force` ister
 npm run db:studio
+SHOTS_DEMO=1 node scripts/capture-shots.mjs   # landing görüntüleri (yalnız localhost + demo DB)
 npm run db:reset-owner # settings'teki kişi adını sil (`-- --all` = tüm kimlik)
 ```
 
@@ -79,8 +80,8 @@ npm run db:reset-owner # settings'teki kişi adını sil (`-- --all` = tüm kiml
 ## 5. Nerede Ne Var
 
 - `app/page.tsx` — landing; yalnız **bileşim** (bölümler `components/landing/`, Header/Footer
-  `components/layout/`). Sıra: açılış → kahraman → hız bandı → vitrin → `#panel` → `#gun`
-  → `#defter` → `#finans` → `#guven` → kapanış → altlık. Yeni bölüm → Header `NAV_LINKS`'e çapa.
+  `components/layout/`). Sıra: açılış → kahraman → vitrin → `#panel` → `#gun` → `#defter`
+  → `#finans` → `#guven` → kapanış → altlık. Yeni bölüm → Header `NAV_LINKS`'e çapa.
 - `app/(dashboard)/dashboard/*` — panel sayfaları (her birinin `loading.tsx`'i var).
   Sayfa listesi = `DashboardShell` → `NAV_GROUPS`.
 - `app/{invoices,clients,reports}/[…]/print` — kabuk DIŞI yazdırma sayfaları (makbuz,
@@ -91,8 +92,8 @@ npm run db:reset-owner # settings'teki kişi adını sil (`-- --all` = tüm kiml
   etiket sözlükleri + `STATUS_TONE` + `TAX` + `BUSINESS` varsayılanları), `format`,
   `palette` (grafik renkleri), `variants` (motion), `revalidate`, `quotes`, `auth`, `db`.
 - `components/ui/` — ortak primitifler (§7 Envanter). `components/motion/` — hareket
-  sistemi. `components/marketing/` — landing'deki panel kesitleri.
-- `scripts/` — seed, dump, restore, check-schema, reset-owner (`db-env.ts`: `DATABASE_URL`
+  sistemi. `public/shots/` + `lib/shots.json` — landing'in gerçek panel görüntüleri (§10).
+- `scripts/` — seed, dump, restore, check-schema, reset-owner, capture-shots (`db-env.ts`: `DATABASE_URL`
   yoksa yığın izi yerine ne yapılacağını yazar).
 
 ## 6. Veri Modeli ve İş Kuralları (`lib/schema.ts`)
@@ -236,8 +237,14 @@ suluboya yıkamaları + grain. Dark "gece galerisi": `--bg #04070d`.
 - `EmptyState icon title description action` — server bileşeni, `icon` lucide bileşeni alır.
 - Grafikler `charts/lazy.tsx` üzerinden (dynamic + iskelet): AreaTrendChart, CategoryDonut,
   MonthlyBar, CumulativeArea, TaxRadial, TaxBars, ScoreTrend. Yeni grafik → bileşen + lazy export.
-- `components/marketing/*Preview` — rakam/etiket uygulamanın kendi kaynağından türer
-  (`calcMakbuz`, `MOOD_*`, `NOTE_KIND_LABEL`); elle sayı yazma (§10 sahte ekran görüntüsü).
+- `DayHorizon` (Genel Bakış'ın tepesi): günün ufku; güneş saate göre yerinde, seanslar çizgide
+  nokta, cümle sıradaki seansı söyler. `ReminderList` tüm hatırlatmaları tek listede toplar
+  (alıntı kartı kaldırıldı). `MoodTrail`: beş düzeyli ruh hali çizgisi.
+- `landing/Shot name alt sizes theme?` — `lib/shots.json`'dan gerçek ekran görüntüsü (iki tema,
+  lazy). Gizli sekmedeki `Shot`'ı bölüm görünene kadar BASMA (`warm` deseni, Showcase):
+  hepsi baştan inince telefonda ilk yük 583 KB'tı, 183 KB oldu.
+- Para ekseni `formatAxisTRY`; "şu an" gereken her yerde `wallClockNow()` (Vercel UTC'de koşar,
+  `new Date()` günü ve saati 3 saat geri gösterir). Süreç saat dilimini değiştirme.
 
 ### Marka ve Yerleşim
 - **Marka**: mürekkep damgası — `bg-slate-900` kare + orkide `BloomMark` + altın nokta
@@ -256,9 +263,12 @@ suluboya yıkamaları + grain. Dark "gece galerisi": `--bg #04070d`.
   "galeri penceresi" + bölüm adlı cam çipler (uydurma rakam YOK).
 - **Vurgu sözcüğü tek yerde** (`text-indigo-700 dark:text-indigo-300`, fırçayla) — her başlıkta tik olur.
 - **Landing bölüm düzeni tekrar etmez**: her bölüm yapısını ve hareketini içeriğinden alır
-  (vitrin genişleyen gece adası, `#panel` numaralı sergi dizini, `#gun` yatay kayan sahne —
-  telefonda dikey, `#defter`/`#finans` aynalı ikili kesit, `#guven` `<dl>` taahhüt satırları).
-  Var olan düzeni üçüncü kez kullanma. Açık tema ritmi: kâğıt / gece / kum (`#gun`, `#finans` `.band-sand`).
+  (vitrin sekmeli gece adası, `#panel` satır listesi + yapışkan ekran — telefonda akordiyon,
+  `#gun` sabit gökyüzünde sabahtan geceye üç an, `#defter` soldan açılan yolculuk çizgisi,
+  `#finans` ziyaretçinin denediği makbuz (`calcMakbuz`), `#guven` çalışan gizlilik anahtarı).
+  Var olan düzeni üçüncü kez kullanma. Açık tema ritmi: kâğıt / gece / kum (`#finans` `.band-sand`).
+  Kapanış ile altlık TEK gece manzarası: aralarına kenar ya da paralaks koyma.
+- **Eylem rengi tek**: çam (`indigo-600`); gece zemininde açık altın. Siyah birincil düğme yok.
 - **Giriş kişinin seçimi**: landing çağrıları `/login`'e ("Giriş Yap"); PWA `start_url` `/`.
 - **Gizlilik modu**: `html.privacy` + `.sensitive` — yalnız kimlik alanları bulanır. İsim/iletişim
   basan yeni bileşene `sensitive` ekle (bkz. §10 öznitelik ve iki katman tuzakları).
@@ -399,7 +409,7 @@ Para/tarih hep `lib/format.ts` (`formatTRY`, `formatDate*`); KDV/vergi hep `lib/
 - Kaydırmaya bağlı `style` değerleri `MotionConfig reducedMotion`'dan etkilenmez. Style'ı HER
   ZAMAN ver, durağanlığı CSS kursun: `motion-reduce:transform-none!`, `motion-reduce:[clip-path:none]!`
   (v4'te `!` sona yazılır; `transform-none` `translate-*` sınıflarını sıfırlamaz)
-  (Hero, Showcase, Scenes, Footer, DayScroll). `still ? undefined : {…}` YAZMA: sunucu hareket
+  (Hero, Showcase, Scenes, DaySky). `still ? undefined : {…}` YAZMA: sunucu hareket
   tercihini bilmez, kaydırma-0 hâlini satır içi yazar ve hidrasyon bunu düzeltmez — vitrin
   kırpık/yatık donuyor, telefonda etiketlerin baş harfi kesiliyordu (Ekim 2026).
 - Yeni tam ekran bölge → `RouteTransition` `zoneOf()`'a ekle, yoksa perde oynamaz. Panel içi
@@ -407,10 +417,14 @@ Para/tarih hep `lib/format.ts` (`formatTRY`, `formatDate*`); KDV/vergi hep `lib/
 - Modal efekt bağımlılığına `onClose` koyma (her render yeni closure → odak ilk öğeye kaçar);
   ref'te tut, bağımlılık `[open]`.
 
-**Sahte ekran görüntüsü borcu** — `components/marketing/*Preview` ürünü `<div>`'lerle çizer;
-taste-skill gerçek yakalanmış görüntü ister (Mimio: `scripts/capture-app-shots.mjs`). Derinay'da
-yapılmadı çünkü `db:seed` TÜM tabloları siliyor, önce ayrı demo DB gerekir. Bu kesitlere yeni
-sahte veri EKLEME.
+**Kaydırma aralığı**
+- `useTransform(scrollYProgress, aralık, …)` aralığı 0–1 DIŞINA taşmaz: motion bunu yerel
+  kaydırma animasyonuna çevirir, tarayıcı `Offsets must be monotonically non-decreasing`
+  fırlatır ve bütün sayfa hata ekranına düşer.
+
+**Landing görüntüleri** — `scripts/capture-shots.mjs` çalışan uygulamadan çeker; yalnız
+localhost ve `SHOTS_DEMO=1` ile. AYRI bir demo DB kullan (`db:seed` tüm tabloları siler),
+gerçek danışan verisiyle ASLA çekme. Panel görünümü değişince yeniden çek.
 
 ## 11. Deploy
 

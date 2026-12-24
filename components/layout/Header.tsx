@@ -18,7 +18,7 @@ const HIDE_AFTER = 480
 // menü satırı sessizce hiçbir şey yapmaz (eski #features/#how böyleydi).
 const NAV_LINKS = [
   { label: 'Neler Var', href: '#panel' },
-  { label: 'Nasıl Çalışır', href: '#gun' },
+  { label: 'Bir Gün', href: '#gun' },
   { label: 'Seans Defteri', href: '#defter' },
   { label: 'Finans', href: '#finans' },
   { label: 'Güvenlik', href: '#guven' },
@@ -130,7 +130,7 @@ export default function Header() {
 
             <Link
               href="/login"
-              className="group hidden items-center gap-1.5 rounded-full bg-slate-900 py-2 pl-4 pr-3 text-[13px] font-semibold text-slate-50 transition-colors hover:bg-indigo-700 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-indigo-200 sm:inline-flex"
+              className="group hidden items-center gap-1.5 rounded-full bg-indigo-600 py-2.5 pl-4 pr-3 text-[13px] font-semibold text-white transition-colors hover:bg-indigo-700 sm:inline-flex"
             >
               <span className="roll">
                 <span data-t="Giriş Yap">Giriş Yap</span>
@@ -145,7 +145,7 @@ export default function Header() {
               aria-label={menuOpen ? 'Menüyü kapat' : 'Menü'}
               aria-expanded={menuOpen}
               aria-controls="landing-mobile-menu"
-              className="relative flex h-9 w-9 items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 lg:hidden"
+              className="relative flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 lg:hidden"
             >
               <span
                 className={`absolute h-[1.5px] w-5 bg-current transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
@@ -193,9 +193,6 @@ export default function Header() {
                     className="flex items-baseline justify-between py-4 font-display text-[2.4rem] font-bold leading-none tracking-tighter text-slate-900 dark:text-white"
                   >
                     {link.label}
-                    <span className="font-mono text-xs font-medium tracking-normal text-slate-500 dark:text-slate-400">
-                      0{i + 1}
-                    </span>
                   </m.a>
                 </span>
               ))}

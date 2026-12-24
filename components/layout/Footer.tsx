@@ -1,29 +1,20 @@
-'use client'
-
-import { useRef } from 'react'
 import Link from 'next/link'
-import { m, useScroll, useTransform } from 'motion/react'
 import { ArrowUp } from 'lucide-react'
 import { BloomMark } from '@/components/brand/BloomMark'
 
 /**
  * Landing altlığı — sayfanın imzası.
  *
- * Marka işareti + tek satır tanım + bağlantılar. İçerik kaydırmaya bağlı
- * hafif bir paralaksla aşağıdan "açılır" — sayfanın sonunda kapak kalkar gibi.
+ * Marka işareti + tek satır tanım + bağlantılar. Kapanışın gece manzarasıyla
+ * AYNI zemin: aralarında kenar ya da paralaks yok, su altlığa karışır.
  *
  * Ekranı dolduran dev "Derinay" sözcüğü KALDIRILDI (Kasım 2026, sahibinin
  * isteği) — geri ekleme. Marka burada küçük damga + ad olarak durur.
  */
 export default function Footer() {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['-30%', '0%'])
-
   return (
-    <footer ref={ref} className="dark relative z-10 overflow-hidden bg-indigo-950 text-slate-100">
-      {/* Hareket azaltmada durağanlık CSS'ten (bkz. Showcase.tsx notu) */}
-      <m.div style={{ y }} className="motion-reduce:transform-none! mx-auto max-w-7xl px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-20 sm:px-10">
+    <footer className="dark relative z-10 overflow-hidden bg-indigo-950 text-slate-100">
+      <div className="mx-auto max-w-7xl px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-12 sm:px-10">
         <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-12">
           <div className="sm:col-span-6">
             <div className="flex items-center gap-3">
@@ -68,7 +59,7 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} Derinay</span>
           <span>Tüm Hakları Saklıdır</span>
         </div>
-      </m.div>
+      </div>
     </footer>
   )
 }

@@ -1,162 +1,167 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { m, useScroll, useTransform } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
-import { BloomMark } from '@/components/brand/BloomMark'
-import { PreviewFrame } from '@/components/marketing/PreviewFrame'
-import { NotePreview } from '@/components/marketing/NotePreview'
-import { ReceiptPreview } from '@/components/marketing/ReceiptPreview'
+import { ArrowUpRight, DatabaseBackup, Eye, EyeOff, FolderLock, Lock } from 'lucide-react'
+import { MakbuzTry } from '@/components/landing/MakbuzTry'
+import { Shot } from '@/components/landing/Shot'
 import { RevealText } from '@/components/motion/RevealText'
 import { Reveal } from '@/components/motion/Reveal'
-import { Magnetic } from '@/components/motion/Magnetic'
-import { lineDraw } from '@/lib/variants'
+import { cn } from '@/lib/utils'
 
-const H2_SCENE =
-  'font-display text-[clamp(2.2rem,3.6vw,3.2rem)] font-bold leading-[1.06] tracking-tighter text-slate-900 dark:text-white'
+const H2 = 'font-display text-[clamp(2.3rem,5vw,4.4rem)] font-bold leading-[1.04] tracking-tighter text-slate-900 dark:text-white'
 
-/**
- * Kesit kaydırmayla kendi hızında süzülür. DÖNMEZ: döndürülen kesitteki
- * küçük metin dinlenme hâlinde bile yumuşak/bulanık rasterleşiyordu.
- */
-function FloatingFrame({ children }: { children: React.ReactNode }) {
+/** Kart kaydırmayla kendi hızında süzülür; DÖNMEZ (küçük metin bulanık rasterleşir) */
+function Drift({ children, by, className }: { children: React.ReactNode; by: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [90, -90])
-  // Hareket azaltmada durağanlık CSS'ten (bkz. Showcase.tsx notu)
+  const y = useTransform(scrollYProgress, [0, 1], [by, -by])
   return (
-    <m.div ref={ref} style={{ y }} className="motion-reduce:transform-none!">
-      <Reveal variant="clip">{children}</Reveal>
+    <m.div ref={ref} style={{ y }} className={cn('motion-reduce:transform-none!', className)}>
+      {children}
     </m.div>
   )
 }
 
-/** Seans Defteri — kesit solda, metin sağda */
-export function NotebookScene() {
-  return (
-    <section id="defter" className="relative z-10 scroll-mt-24 px-6 py-28 sm:px-10 sm:py-40">
-      <div className="mx-auto max-w-7xl lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-20">
-        <div className="lg:col-span-6">
-          <FloatingFrame>
-            <PreviewFrame caption="Derinay · Seans Defteri">
-              <NotePreview />
-            </PreviewFrame>
-          </FloatingFrame>
-        </div>
+const CARD = 'overflow-hidden rounded-3xl shadow-2xl shadow-slate-900/12 ring-1 ring-slate-500/15 dark:shadow-black/50'
 
-        <div className="mt-16 lg:col-span-6 lg:mt-0">
-          <h2 className={H2_SCENE}>
-            <RevealText text="Her Seansın Bir Sayfası Var" />
+/**
+ * Seans Defteri — bir danışanın yolu. Üstte ilk seanstan bugüne çizgi soldan
+ * sağa açılır (kaydırmaya bağlı), altında o yolun üç okuması: ruh hali, ölçüm,
+ * hedefler. Hepsi panelin gerçek kartı.
+ */
+export function NotebookScene() {
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 92%', 'start 35%'] })
+  const clip = useTransform(scrollYProgress, [0, 1], ['inset(-10% 100% -20% -4%)', 'inset(-10% -4% -20% -4%)'])
+
+  return (
+    <section id="defter" className="relative z-10 scroll-mt-16 px-6 py-28 sm:px-10 sm:py-36">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-12">
+          <h2 className={cn(H2, 'lg:col-span-7')}>
+            <RevealText text="Danışanın Nereden Nereye Geldiğini Gör" stagger={0.05} />
           </h2>
-          <Reveal delay={0.15} className="mt-7 space-y-4 text-[15.5px] leading-[1.75] text-slate-600 dark:text-slate-400">
-            <p>
-              Her nota türünü ve danışanın ruh halini eklersin. SOAP, ilk görüşme ve BDT şablonları hazır; yarım kalan not otomatik kaydedilir, sayfayı kapatsan bile kaybolmaz.
-            </p>
-            <p>
-              Haftalar geçtikçe ruh hali notları bir grafiğe dönüşür. Tedavi hedefleri ve test puanları da aynı sayfada. Danışanın nasıl ilerlediğini aklında tutmak zorunda kalmazsın.
+          <Reveal delay={0.15} className="lg:col-span-5">
+            <p className="max-w-md text-[15.5px] leading-[1.75] text-slate-600 dark:text-slate-400">
+              Her seansa not yazar, ruh halini işaretlersin. Haftalar geçtikçe bunlar tek bir çizgide birleşir; ilerlemeyi aklında tutmak zorunda kalmazsın.
             </p>
           </Reveal>
+        </div>
+
+        <div ref={ref} className="mt-14 sm:mt-20">
+          <m.div style={{ clipPath: clip }} className="motion-reduce:[clip-path:none]!">
+            {/* Telefonda çizgi okunur boyda kalır, yana kaydırılır */}
+            <div tabIndex={0} role="group" aria-label="Seans Yolculuğu kartı, yana kaydırılabilir" className={cn(CARD, 'overflow-x-auto')}>
+              <div className="min-w-184">
+                <Shot name="kart-yolculuk" alt="Seans Yolculuğu: ilk seanstan bugüne her seans bir nokta, renkler o günün ruh halini gösterir" sizes="(min-width: 1280px) 1200px, (min-width: 768px) 92vw, 736px" />
+              </div>
+            </div>
+          </m.div>
+        </div>
+
+        <div className="mt-5 grid items-start gap-5 sm:mt-8 sm:gap-8 md:grid-cols-12">
+          <Drift by={26} className="md:col-span-7">
+            <Reveal className={CARD}>
+              <Shot name="kart-ruh-hali" alt="Ruh Hali Takibi: zorludan çok iyiye yükselen çizgi" sizes="(min-width: 1280px) 690px, (min-width: 768px) 55vw, 90vw" />
+            </Reveal>
+          </Drift>
+          <Drift by={54} className="md:col-span-5 md:mt-16">
+            <Reveal delay={0.1} className={CARD}>
+              <Shot name="kart-hedefler" alt="Tedavi Hedefleri: iki hedeften biri tamamlandı" sizes="(min-width: 1280px) 480px, (min-width: 768px) 40vw, 90vw" />
+            </Reveal>
+            <Reveal delay={0.2}>
+              <p className="mt-6 max-w-sm text-[15px] leading-[1.7] text-slate-600 dark:text-slate-400">
+                SOAP, ilk görüşme ve BDT şablonları hazır gelir. Yarım kalan not otomatik kaydedilir, sayfayı kapatsan bile kaybolmaz.
+              </p>
+            </Reveal>
+          </Drift>
         </div>
       </div>
     </section>
   )
 }
 
-/** Finans — ayna: metin solda, kesit sağda */
+/** Finans — ziyaretçinin kendi rakamıyla yazılan makbuz */
 export function FinanceScene() {
   return (
-    <section id="finans" className="band-sand relative z-10 scroll-mt-24 px-6 py-28 sm:px-10 sm:py-40">
-      <div className="mx-auto max-w-7xl lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-20">
-        <div className="lg:col-span-6">
-          <h2 className={H2_SCENE}>
-            <RevealText text="Hesapları Panel Yapar" />
+    <section id="finans" className="band-sand relative z-10 scroll-mt-16 px-6 py-28 sm:px-10 sm:py-36">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-14 max-w-3xl sm:mb-20">
+          <h2 className={H2}>
+            <RevealText text="Hesabı Panel Yapsın" />
           </h2>
-          <Reveal delay={0.15} className="mt-7 space-y-4 text-[15.5px] leading-[1.75] text-slate-600 dark:text-slate-400">
-            <p>
-              Danışanı seç, ücreti yaz. Makbuz tek ekranda hazırlanır, numarası otomatik verilir; Yazdır’a bastığında PDF olarak iner. Ayrıca bir program kurman gerekmez.
-            </p>
-            <p>
-              KDV, stopaj ve tahmini gelir vergisi arka planda kendiliğinden hesaplanır. Ödemesi geciken makbuzlar otomatik işaretlenir; ayrıca takip etmen gerekmez.
+          <Reveal delay={0.15}>
+            <p className="mt-5 max-w-xl text-[17px] leading-[1.7] text-slate-600 dark:text-slate-400">
+              Seans ücretini yaz, gerisi kendiliğinden hesaplansın. İstersen burada dene.
             </p>
           </Reveal>
         </div>
-
-        <div className="mt-16 lg:col-span-6 lg:mt-0">
-          <FloatingFrame>
-            <PreviewFrame caption="Derinay · Yeni Makbuz">
-              <ReceiptPreview />
-            </PreviewFrame>
-          </FloatingFrame>
-        </div>
+        <MakbuzTry />
       </div>
     </section>
   )
 }
 
 const TRUST = [
-  { title: 'Şifre Koruması', body: 'Panel şifreyle açılır. Giriş yapılmadan danışan bilgilerine hiçbir şekilde ulaşılamaz.' },
-  { title: 'Gizlilik Modu', body: 'Tek tuşla isimler, iletişim bilgileri ve tutarlar bulanıklaşır. Yanında biri varken ekranı rahatça gösterebilirsin.' },
-  { title: 'Yedek ve Geri Yükleme', body: 'Tüm verilerini tek dosya olarak ya da Excel’de açılan CSV dosyaları olarak indirebilirsin. Geri yükleme yarım kalmaz: ya hepsi yüklenir ya hiçbiri.' },
-  { title: 'Belgeler Senin Elinde', body: 'Onam formları ve raporlar panele yüklenmez; yalnızca Google Drive veya iCloud’daki bağlantıları saklanır.' },
+  { icon: Lock, title: 'Şifreyle Açılır', body: 'Giriş yapılmadan danışan bilgilerine hiçbir şekilde ulaşılamaz.' },
+  { icon: DatabaseBackup, title: 'Yedeği Sende Durur', body: 'Bütün verini tek dosya olarak indirir, gerektiğinde geri yüklersin. Yükleme yarım kalmaz: ya hepsi gelir ya hiçbiri.' },
+  { icon: FolderLock, title: 'Belgeler Panele Yüklenmez', body: 'Onam formları ve raporlar kendi Google Drive ya da iCloud hesabında kalır, panel yalnız bağlantısını tutar.' },
 ] as const
 
 /**
- * Emanet — ikinci gece adası. Taahhüt satırları: terim solda, karşılığı
- * sağda. Arkada dev orkide kaydırmayla döner — imzalanmış bir mühür gibi.
+ * Güven — anlatmak yerine göstermek: gizlilik modu anahtarı burada çalışır.
+ * İki görüntü de panelin aynı kartıdır; biri mod açıkken çekildi.
  */
 export function TrustScene() {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const rotate = useTransform(scrollYProgress, [0, 1], [-30, 60])
-
+  const [hidden, setHidden] = useState(false)
+  const Icon = hidden ? EyeOff : Eye
   return (
-    <section
-      id="guven"
-      ref={ref}
-      className="dark relative z-10 scroll-mt-0 overflow-hidden bg-indigo-950 px-6 py-28 text-(--ink) sm:px-10 sm:py-40"
-    >
-      {/* Ortalama dış kapta (Tailwind translate), dönüş içte: Framer'ın satır
-          içi transform'u aynı öğedeki translate sınıfını ezerdi. Hareket
-          azaltmada dönüş CSS ile sıfırlanır (bkz. Showcase.tsx notu). */}
-      <div aria-hidden className="pointer-events-none absolute -right-40 top-1/2 h-184 w-184 -translate-y-1/2 text-white/[0.035]">
-        <m.div style={{ rotate }} className="h-full w-full motion-reduce:transform-none!">
-          <BloomMark className="h-full w-full" />
-        </m.div>
-      </div>
+    <section id="guven" className="relative z-10 scroll-mt-16 px-6 py-28 sm:px-10 sm:py-36">
+      <div className="mx-auto grid max-w-7xl gap-x-20 gap-y-14 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <h2 className={H2}>
+            <RevealText text="Yanında Biri Varken de Rahat Ol" stagger={0.05} />
+          </h2>
+          <Reveal delay={0.15}>
+            <p className="mt-6 max-w-md text-[15.5px] leading-[1.75] text-slate-600 dark:text-slate-400">
+              Gizlilik modunu açtığında isimler, iletişim bilgileri ve tutarlar bulanıklaşır. Düğmeye dokunup dene.
+            </p>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={hidden}
+              onClick={() => setHidden((v) => !v)}
+              className="mt-7 inline-flex min-h-14 items-center gap-3.5 rounded-2xl border border-slate-500/20 bg-[rgb(var(--paper))] px-4 text-[15px] font-semibold text-slate-800 shadow-lg shadow-slate-900/5 transition-transform duration-200 active:scale-[0.98] dark:text-slate-100"
+            >
+              <Icon aria-hidden className="h-5 w-5 text-indigo-600 dark:text-indigo-300" />
+              Gizlilik Modu
+              <span aria-hidden className={cn('relative h-7 w-12 rounded-full transition-colors duration-300', hidden ? 'bg-indigo-600' : 'bg-slate-500/30')}>
+                <span className={cn('absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]', hidden && 'translate-x-5')} />
+              </span>
+            </button>
+          </Reveal>
+        </div>
 
-      <div className="relative mx-auto max-w-7xl">
-        <h2 className="max-w-4xl font-display text-[clamp(2.8rem,7vw,6.5rem)] font-bold leading-none tracking-[-0.06em] text-slate-50">
-          <RevealText text="Bilgilerin Güvende" />
-        </h2>
-        <Reveal delay={0.15}>
-          <p className="mt-7 max-w-xl text-[15.5px] leading-[1.75] text-slate-300">
-            Danışan Bilgileri En Hassas Bilgilerdir. Derinay Onları Korumak İçin Tasarlandı.
-          </p>
-        </Reveal>
-
-        <dl className="mt-20">
-          {TRUST.map((t, i) => (
-            <div key={t.title} className="relative grid gap-3 py-9 sm:grid-cols-12 sm:gap-10">
-              {/* <dl> satırında yalnız dt/dd olabilir: çizgi ve numara dt'nin içinde */}
-              <dt className="flex items-baseline gap-6 font-display text-[1.6rem] font-bold leading-tight tracking-[-0.04em] text-slate-50 sm:col-span-5 sm:gap-10 sm:text-[1.9rem]">
-                <m.span
-                  aria-hidden
-                  variants={lineDraw}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-                  className="absolute inset-x-0 top-0 h-px origin-left bg-white/15"
-                />
-                <span aria-hidden className="w-6 shrink-0 font-mono text-xs font-normal tracking-normal text-amber-300/80">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <RevealText text={t.title} />
-              </dt>
-              <dd className="text-[15.5px] leading-[1.75] text-slate-300 sm:col-span-7">
-                <Reveal delay={0.1}>{t.body}</Reveal>
-              </dd>
+        <Drift by={34} className="lg:col-span-6">
+          <div className={cn(CARD, 'relative mx-auto max-w-xl')}>
+            <Shot name="kart-bugun" alt="Bugünün seansları, isimler görünür" sizes="(min-width: 640px) 576px, 90vw" />
+            <div aria-hidden={!hidden} className={cn('absolute inset-0 transition-opacity duration-500', hidden ? 'opacity-100' : 'opacity-0')}>
+              <Shot name="kart-bugun-gizli" alt="Aynı liste, isimler bulanık" sizes="(min-width: 640px) 576px, 90vw" />
             </div>
+          </div>
+        </Drift>
+
+        <dl className="grid gap-x-10 gap-y-8 border-t border-slate-500/20 pt-10 md:grid-cols-3 lg:col-span-12">
+          {TRUST.map((t, i) => (
+            <Reveal key={t.title} delay={i * 0.08}>
+              <dt className="flex items-center gap-3 font-display text-lg font-bold text-slate-900 dark:text-white">
+                <t.icon aria-hidden className="h-5 w-5 shrink-0 text-indigo-600 dark:text-indigo-300" />
+                {t.title}
+              </dt>
+              <dd className="mt-2.5 text-[15px] leading-[1.7] text-slate-600 dark:text-slate-400">{t.body}</dd>
+            </Reveal>
           ))}
         </dl>
       </div>
@@ -164,41 +169,73 @@ export function TrustScene() {
   )
 }
 
-/** Kapanış — dev çağrı + mıknatıslı yuvarlak düğme */
-export function Closing() {
-  return (
-    <section className="relative z-10 px-6 py-32 sm:px-10 sm:py-48">
-      <div className="mx-auto flex max-w-7xl flex-col items-start gap-14 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h2 className="max-w-4xl font-display text-[clamp(2.8rem,7.4vw,7.2rem)] font-bold leading-none tracking-[-0.06em] text-slate-900 dark:text-white">
-            <RevealText text="Düzenini Kurmaya" />
-            <br />
-            <RevealText text="Bugün Başla" delay={0.12} />
-          </h2>
-          <Reveal delay={0.2}>
-            <p className="mt-7 max-w-md text-[15.5px] leading-[1.75] text-slate-600 dark:text-slate-400">
-              Danışanlarını Ekle, İlk Seansını Planla; Gerisini Panel Halleder.
-            </p>
-          </Reveal>
-        </div>
+const NIGHT_STARS: readonly (readonly [number, number, number])[] = [
+  [5, 22, 2], [11, 40, 1.5], [18, 15, 1.5], [26, 32, 2], [33, 12, 1.5], [41, 24, 1.5], [59, 14, 2], [66, 34, 1.5], [72, 18, 1.5], [80, 44, 2], [88, 20, 1.5], [94, 36, 2], [48, 38, 1.5],
+]
 
-        <Reveal variant="scale" delay={0.25} className="shrink-0">
-          <Magnetic strength={0.4}>
-            <Link
-              href="/login"
-              className="group relative flex h-40 w-40 items-center justify-center overflow-hidden rounded-full bg-indigo-600 text-white shadow-2xl shadow-indigo-600/30 sm:h-48 sm:w-48"
-            >
-              <span
-                aria-hidden
-                className="absolute inset-0 origin-bottom scale-y-0 rounded-full bg-amber-500 transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-y-100"
-              />
-              <span className="relative flex flex-col items-center gap-2 text-sm font-semibold transition-colors duration-500 group-hover:text-slate-900">
-                <ArrowUpRight className="h-6 w-6 transition-transform duration-700 group-hover:rotate-45" />
-                Giriş Yap
-              </span>
-            </Link>
-          </Magnetic>
+/**
+ * Kapanış — kahramanda batan güneşin gecesi. Ay doğar, su sakindir, tek çağrı
+ * ortada durur; zemin altlıkla aynı renkte biter, arada sınır yoktur.
+ */
+export function Closing() {
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
+  const moon = useTransform(scrollYProgress, [0.15, 1], ['55%', '0%'])
+  const hills = useTransform(scrollYProgress, [0, 1], ['30%', '0%'])
+  return (
+    <section ref={ref} className="dark relative z-10 flex min-h-[47rem] flex-col overflow-hidden bg-linear-to-b from-indigo-950 via-indigo-900 to-indigo-700 px-6 pt-36 text-center text-(--ink) sm:min-h-[62rem] sm:pt-44">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-2/3">
+        {NIGHT_STARS.map(([x, y, r], n) => (
+          <span
+            key={n}
+            className="absolute animate-[twinkle_4s_ease-in-out_infinite] rounded-full bg-amber-100"
+            style={{ left: `${x}%`, top: `${y}%`, width: r, height: r, animationDelay: `${n * -0.7}s` }}
+          />
+        ))}
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-4xl">
+        <h2 className="font-display text-[clamp(2.2rem,7.6vw,6.6rem)] font-bold leading-[1.02] tracking-[-0.06em] text-slate-50">
+          <RevealText text="Düzenini Kurmaya" />
+          <br />
+          <RevealText text="Bugün Başla" delay={0.12} className="text-amber-200" />
+        </h2>
+        <Reveal delay={0.2}>
+          <p className="mx-auto mt-6 max-w-md text-[17px] leading-[1.65] text-slate-200">
+            İlk danışanını ekle, ilk seansını planla. Gerisi kendiliğinden yerine oturur.
+          </p>
+          <Link
+            href="/login"
+            className="group mt-9 inline-flex min-h-14 items-center gap-3 rounded-full bg-amber-200 py-2 pl-7 pr-3 text-[15px] font-semibold text-slate-950 shadow-2xl shadow-black/30 transition-[transform,background-color] duration-300 hover:bg-amber-100 active:scale-[0.97]"
+          >
+            Giriş Yap
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/10">
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
+            </span>
+          </Link>
         </Reveal>
+      </div>
+
+      {/* Manzara: ay, tepeler, su */}
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[36%]">
+        <m.div style={{ y: moon }} className="absolute inset-x-0 top-0 flex justify-center motion-reduce:transform-none!">
+          <span className="horizon-moon h-24 w-24 rounded-full sm:h-32 sm:w-32" />
+        </m.div>
+        <m.svg style={{ y: hills }} viewBox="0 0 1600 240" preserveAspectRatio="none" className="absolute inset-x-0 bottom-[34%] h-[58%] w-full text-indigo-950 motion-reduce:transform-none!">
+          <path fill="currentColor" opacity="0.35" d="M0 240V112C140 60 260 70 400 110C540 150 640 176 800 170C960 164 1050 120 1190 84C1330 48 1480 74 1600 110V240Z" />
+          <path fill="currentColor" opacity="0.65" d="M0 240V160C180 116 330 150 520 190C680 220 900 224 1080 190C1270 154 1430 130 1600 164V240Z" />
+        </m.svg>
+        <div className="absolute inset-x-0 bottom-0 h-[35%] bg-linear-to-b from-indigo-900 to-indigo-950">
+          <div className="absolute left-1/2 top-0 h-full w-64 -translate-x-1/2">
+            {[88, 64, 78, 46, 58, 30].map((w, n) => (
+              <span
+                key={n}
+                className="water-glint absolute left-1/2 h-[2px] rounded-full bg-amber-100/50"
+                style={{ top: `${8 + n * 15}%`, width: `${w}%`, marginLeft: `${-w / 2}%`, animationDelay: `${n * -0.9}s` }}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

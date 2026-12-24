@@ -1,0 +1,306 @@
+{
+ "ajanda-dark": {
+  "w": 2160,
+  "h": 1350,
+  "sizes": [
+   960,
+   1920
+  ]
+ },
+ "ajanda-light": {
+  "w": 2160,
+  "h": 1350,
+  "sizes": [
+   960,
+   1920
+  ]
+ },
+ "analiz-dark": {
+  "w": 2160,
+  "h": 1350,
+  "sizes": [
+   960,
+   1920
+  ]
+ },
+ "analiz-light": {
+  "w": 2160,
+  "h": 1350,
+  "sizes": [
+   960,
+   1920
+  ]
+ },
+ "danisan-dark": {
+  "w": 2160,
+  "h": 1350,
+  "sizes": [
+   960,
+   1920
+  ]
+ },
+ "danisan-light": {
+  "w": 2160,
+  "h": 1350,
+  "sizes": [
+   960,
+   1920
+  ]
+ },
+ "dizin-ajanda-dark": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "dizin-ajanda-light": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "dizin-analiz-dark": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "dizin-analiz-light": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "dizin-danisan-dark": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "dizin-danisan-light": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "dizin-defter-dark": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "dizin-defter-light": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "dizin-gelir-dark": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "dizin-gelir-light": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "dizin-makbuz-dark": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "dizin-makbuz-light": {
+  "w": 1808,
+  "h": 1446,
+  "sizes": [
+   640,
+   1280
+  ]
+ },
+ "genel-dark": {
+  "w": 2160,
+  "h": 1350,
+  "sizes": [
+   960,
+   1920
+  ]
+ },
+ "genel-light": {
+  "w": 2160,
+  "h": 1350,
+  "sizes": [
+   960,
+   1920
+  ]
+ },
+ "kart-bugun-dark": {
+  "w": 904,
+  "h": 882,
+  "sizes": [
+   560,
+   904
+  ]
+ },
+ "kart-bugun-gizli-dark": {
+  "w": 904,
+  "h": 882,
+  "sizes": [
+   560,
+   904
+  ]
+ },
+ "kart-bugun-gizli-light": {
+  "w": 904,
+  "h": 882,
+  "sizes": [
+   560,
+   904
+  ]
+ },
+ "kart-bugun-light": {
+  "w": 904,
+  "h": 882,
+  "sizes": [
+   560,
+   904
+  ]
+ },
+ "kart-hedefler-dark": {
+  "w": 896,
+  "h": 470,
+  "sizes": [
+   560,
+   896
+  ]
+ },
+ "kart-hedefler-light": {
+  "w": 896,
+  "h": 470,
+  "sizes": [
+   560,
+   896
+  ]
+ },
+ "kart-not-dark": {
+  "w": 778,
+  "h": 1264,
+  "sizes": [
+   560,
+   778
+  ]
+ },
+ "kart-not-light": {
+  "w": 778,
+  "h": 1264,
+  "sizes": [
+   560,
+   778
+  ]
+ },
+ "kart-olcum-dark": {
+  "w": 896,
+  "h": 994,
+  "sizes": [
+   560,
+   896
+  ]
+ },
+ "kart-olcum-light": {
+  "w": 896,
+  "h": 994,
+  "sizes": [
+   560,
+   896
+  ]
+ },
+ "kart-ruh-hali-dark": {
+  "w": 896,
+  "h": 498,
+  "sizes": [
+   560,
+   896
+  ]
+ },
+ "kart-ruh-hali-light": {
+  "w": 896,
+  "h": 498,
+  "sizes": [
+   560,
+   896
+  ]
+ },
+ "kart-tahsilat-dark": {
+  "w": 716,
+  "h": 806,
+  "sizes": [
+   390,
+   716
+  ]
+ },
+ "kart-tahsilat-light": {
+  "w": 716,
+  "h": 806,
+  "sizes": [
+   390,
+   716
+  ]
+ },
+ "kart-yolculuk-dark": {
+  "w": 1840,
+  "h": 474,
+  "sizes": [
+   960,
+   1840
+  ]
+ },
+ "kart-yolculuk-light": {
+  "w": 1840,
+  "h": 474,
+  "sizes": [
+   960,
+   1840
+  ]
+ },
+ "telefon-dark": {
+  "w": 780,
+  "h": 1688,
+  "sizes": [
+   390,
+   780
+  ]
+ },
+ "telefon-light": {
+  "w": 780,
+  "h": 1688,
+  "sizes": [
+   390,
+   780
+  ]
+ }
+}
