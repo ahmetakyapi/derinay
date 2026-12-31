@@ -53,6 +53,7 @@ export function CapabilityIndex() {
                   <m.span
                     aria-hidden
                     variants={lineDraw}
+                    data-enter
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: '0px 0px -8% 0px' }}

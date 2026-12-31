@@ -1,24 +1,27 @@
 'use client'
 
-import { LazyMotion } from 'motion/react'
+import { useEffect } from 'react'
+import { LazyMotion, domMax } from 'motion/react'
 
 /**
- * Hareket özellikleri GECİKMELİ yüklenir (dev-starter guides/04 §1).
+ * Hareket özellikleri ilk paketin İÇİNDE (Aralık 2026).
  *
- * Bileşenler `motion.*` değil `m.*` kullanır; animasyon/jest/düzen
- * özellikleri (`domMax` — panelde `layoutId` var) ayrı bir parçada, ilk
- * boyamadan SONRA iner. Eskiden tam `motion` paketi (~130 KB ham) ilk JS'in
- * içindeydi ve telefonda hidrasyonu uzatıyordu. `strict`: gözden kaçan bir
- * `motion.div` geliştirmede hemen hata verir.
+ * Eskiden `import()` ile ayrı parçadan geliyordu. Ölçüldü: Turbopack asıl kodu
+ * zaten ilk pakete koyuyor, ayrı parça 283 baytlık bir yönlendirmeydi. Kazancı
+ * yoktu, ama o küçük dosya inmezse `m.*` öğeleri `initial` hâlinde (görünmez)
+ * kalıyor, rota perdesi kapanamadığı için "Giriş Yap" da çalışmıyordu.
  *
- * Özellikler inene kadar `m.*` öğeleri `initial` hâlinde durur; o yüzden
- * ilk ekranda görünmesi ŞART olan şey (kahraman başlığı, kabuk) CSS ile girer.
+ * Bileşenler yine `m.*` kullanır; `strict` gözden kaçan `motion.div`i yakalar.
+ *
+ * `data-motion="on"`: JS'in çalıştığını layout'taki emniyet zamanlayıcısına
+ * bildirir. Bildirim gelmezse `html.motion-off` sayfayı durağan gösterir.
  */
-const loadFeatures = () => import('./motion-features').then((mod) => mod.default)
-
 export function MotionProvider({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    document.documentElement.dataset.motion = 'on'
+  }, [])
   return (
-    <LazyMotion features={loadFeatures} strict>
+    <LazyMotion features={domMax} strict>
       {children}
     </LazyMotion>
   )

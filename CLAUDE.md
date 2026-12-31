@@ -316,10 +316,14 @@ Eğriler: `EASE_OUT_EXPO [0.16,1,0.3,1]` giriş, `EASE_IN_OUT [0.76,0,0.24,1]` p
   `overflow-hidden`). Filtre (`feTurbulence`) durağan, yalnız sarmalayıcı `transform`u oynar.
 - **Kahraman gün batımı**: kaydırdıkça güneş suya iner, gök koyulaşır, yıldızlar yanar
   (`GalleryWindow progress`). Hareket azaltmada gündüz hâli durur (CSS `!` sınıfları).
-- **LazyMotion** (Kasım 2026): kökte `MotionProvider` (`LazyMotion strict`, `domMax` ayrı
-  parçada, ilk boyamadan SONRA iner). Bileşenler `m.*` kullanır — `motion.div` `strict`
-  yüzünden hata verir. Özellikler inene kadar `m.*` `initial`'da durur: ilk ekranda görünmesi
-  ŞART olan şey CSS ile girer. Dosyada `m` adlı değişken/prop açma (JSX `m.div`'i gölgeler).
+- **LazyMotion** (`MotionProvider`): bileşenler `m.*` kullanır — `motion.div` `strict` yüzünden
+  hata verir. `domMax` ilk pakette; `import()` ile AYIRMA: Turbopack asıl kodu yine ilk pakete
+  koyuyor, ayrı parça 283 baytlık yönlendirmeydi ve inmeyince landing boş kalıp "Giriş Yap"
+  çalışmıyordu (Aralık 2026). İlk ekranda görünmesi ŞART olan şey yine CSS ile girer.
+  Dosyada `m` adlı değişken/prop açma (JSX `m.div`'i gölgeler).
+- **JS emniyeti** (`html.motion-off`): JS 6 sn'de çalışmazsa layout'taki satır içi script koyar;
+  `data-enter` taşıyan öğeler ve `motion-reduce:` sınıfları son/durağan hâline geçer. SSR'da
+  basılan, `initial`ı gizleyen her yeni landing öğesine `data-enter` ekle.
 - **Kahraman girişi CSS** (LCP): başlık kelimeleri `RevealText cssDelay` (`.reveal-word`),
   paragraf `.hero-in-lcp` (opaklıksız — Chrome opacity 0 öğeyi LCP saymaz), düğmeler `.hero-in`.
   Hepsi `--intro-wait`e bağlı (perde ≈1,43 sn; `html.intro-seen` → hemen). Preloader

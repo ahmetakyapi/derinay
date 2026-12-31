@@ -95,6 +95,7 @@ export function RevealText({
             <span className="mb-[-0.14em] inline-block pb-[0.14em] align-top [clip-path:inset(-0.5em_-0.25em_0_-0.25em)]">
               <m.span
                 className={cn('inline-block', wordClassName?.(w, i))}
+                data-enter
                 initial={{ y: '110%' }}
                 animate={{ y: show ? '0%' : '110%' }}
                 transition={{ duration, ease: EASE_OUT_EXPO, delay: show ? delay + i * stagger : 0 }}

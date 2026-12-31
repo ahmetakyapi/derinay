@@ -31,6 +31,14 @@
    dokununca açılıyor). Davranış aynı kalsın diye v3 tanımı. */
 @custom-variant hover (&:hover);
 
+/* `motion-reduce:` işletim sistemi tercihine ek olarak `html.motion-off`ta da
+   geçerli: JS çalışmadıysa kaydırmaya bağlı sahneler (DaySky, Showcase) aynı
+   durağan düzene döner (sınıfı app/layout.tsx'teki zamanlayıcı koyar). */
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) { @slot; }
+  html.motion-off & { @slot; }
+}
+
 /* v3 preflight farkları: v4 varsayılan kenarlık rengini currentColor yaptı
    (v3: gray-200), düğmelerden el imlecini kaldırdı, yer tutucuyu
    currentColor %50 yaptı (v3: gray-400). */
@@ -639,6 +647,16 @@ html.intro-seen .preloader { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .preloader { display: none; }
 }
+/* JS çalışmadıysa girişini bekleyen öğeler (`data-enter`) son hâlinde durur:
+   motion `initial`ı satır içi yazdığı için `!important` şart. */
+html.motion-off [data-enter] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+/* Kaydırınca zemin alması JS'e bağlı: JS yoksa saydam başlık içeriğin üstüne
+   binmesin, sayfayla birlikte kaysın. */
+html.motion-off:not([data-motion]) header[data-enter] { position: absolute; }
 /* Sahnenin kurulumu saf CSS: ilk boyamada başlar, hidrasyonu beklemez.
    Yalnız transform / opacity / clip-path / stroke-dashoffset oynar.
    Çıkışı (kemer deliği) Preloader.tsx yönetir. Sayaç YOK — geri ekleme. */

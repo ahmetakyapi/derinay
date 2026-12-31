@@ -90,6 +90,7 @@ function Chip({
   return (
     <m.div style={{ x, y }} className={`absolute z-20 ${chip.pos}`}>
       <m.div
+        data-enter
         initial={{ opacity: 0, scale: 0.7, y: 24 }}
         animate={play ? { opacity: 1, scale: 1, y: 0 } : undefined}
         transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 1.1 + i * 0.12 }}
@@ -150,6 +151,7 @@ function GalleryWindow({ play, progress }: { play: boolean; progress: MotionValu
       {/* Pencerenin arkasındaki altın hâle */}
       <m.div
         aria-hidden
+        data-enter
         initial={{ opacity: 0, scale: 0.8 }}
         animate={play ? { opacity: 1, scale: 1 } : undefined}
         transition={{ duration: 1.6, ease: EASE_OUT_EXPO, delay: 0.5 }}
@@ -158,6 +160,7 @@ function GalleryWindow({ play, progress }: { play: boolean; progress: MotionValu
 
       {/* Kemer — aşağıdan yukarı perde gibi açılır */}
       <m.div
+        data-enter
         initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
         // Son hâl EKSİ paylı: inset(0) gölgeyi köşeli kesip pencerenin altında kare iz bırakıyordu
         animate={play ? { clipPath: 'inset(-10% -20% -30% -20%)' } : undefined}
@@ -187,6 +190,7 @@ function GalleryWindow({ play, progress }: { play: boolean; progress: MotionValu
         <m.div style={{ y: sunset }} className="absolute inset-0 motion-reduce:transform-none!">
         <m.div style={sun} className="absolute inset-0">
           <m.div
+            data-enter
             initial={{ y: '-60%', opacity: 0 }}
             animate={play ? { y: '0%', opacity: 1 } : undefined}
             transition={{ duration: 2.2, ease: EASE_OUT_EXPO, delay: 0.7 }}
@@ -215,6 +219,7 @@ function GalleryWindow({ play, progress }: { play: boolean; progress: MotionValu
             <m.span
               key={n}
               aria-hidden
+              data-enter
               initial={{ scaleX: 0, opacity: 0 }}
               animate={play ? { scaleX: 1, opacity: 1 } : undefined}
               transition={{ duration: 1.2, ease: EASE_OUT_EXPO, delay: 1.2 + n * 0.08 }}
@@ -291,6 +296,7 @@ export function Hero() {
               <span className="relative inline-block">
                 <m.span
                   aria-hidden
+                  data-enter
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: play ? 1 : 0 }}
                   transition={{ duration: 1, ease: EASE_IN_OUT, delay: 1.05 }}

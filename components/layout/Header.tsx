@@ -86,6 +86,7 @@ export default function Header() {
           Safari durum çubuğunun altına kendi "kenar efektini" uyguluyor ve
           altından geçen içeriği bulanıklaştırıyordu. Masaüstünde saydam kalıyor. */}
       <m.header
+        data-enter
         initial={{ y: '-100%' }}
         // Gizliyken saydamlaşır da: `.glass` gölgesi ekranın üst kenarından
         // aşağı sızıp gri bir şerit bırakıyordu.

@@ -48,6 +48,7 @@ export function Reveal({
   return (
     <Comp
       className={className}
+      data-enter
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: '0px 0px -12% 0px' }}

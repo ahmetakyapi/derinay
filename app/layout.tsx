@@ -82,7 +82,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             // İkinci parça: açılış perdesi oturumda bir kez — görüldüyse
             // `intro-seen` ilk boyamadan önce perdeyi CSS ile gizler.
-            __html: `try{if(localStorage.getItem('derinay:privacy')==='1')document.documentElement.classList.add('privacy')}catch(e){}try{if(sessionStorage.getItem('derinay:intro'))document.documentElement.classList.add('intro-seen')}catch(e){}`,
+            // Üçüncü parça: JS 6 sn'de çalışmadıysa (dosya inmedi, ağ koptu)
+            // `motion-off` girişini bekleyen her şeyi durağan gösterir.
+            __html: `try{if(localStorage.getItem('derinay:privacy')==='1')document.documentElement.classList.add('privacy')}catch(e){}try{if(sessionStorage.getItem('derinay:intro'))document.documentElement.classList.add('intro-seen')}catch(e){}setTimeout(function(){var h=document.documentElement;if(h.dataset.motion!=='on')h.classList.add('motion-off')},6000)`,
           }}
         />
       </head>
